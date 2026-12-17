@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 18: The Broken Toolbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: warm, clear, a little adventurous; seniors, not kids
+   IDEA a field guide to founding a community: each lesson is a page you work through, starting on an island
+   PICTURE the island camp drawn large; it changes (water, cove, wall, store) as students decide
+   COLOUR deep sea teal ground band, sand paper, signal red accent for choices that matter
+   TYPE Libre Franklin (civic signage) + Source Serif 4 for reading
+   LAYOUT top band with title + part switch; step rail left on laptops, dots on phones; one stage card */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6ea,#0e1a1d);--paper:light-dark(#ffffff,#152427);--ink:light-dark(#14211f,#ecf1ee);
+--soft:light-dark(#5a6a66,#a9b9b4);--sea:light-dark(#0d5c63,#0b4a50);--sea2:light-dark(#5fb3b0,#3d8f8c);
+--sand:light-dark(#f1dfb6,#3a3423);--red:light-dark(#c6283a,#ff6b78);--line:light-dark(#e2d8c2,#28393c);
+--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e3f4ea,#173326);--nobg:light-dark(#fbe6e8,#3a1c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,.lab,.rail,.meter,.chip{font-family:"Libre Franklin",system-ui,sans-serif}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--sea2)}
+.top{background:var(--sea);color:#fff;padding:22px max(4vw,16px) 18px}
+.top .meta{font:600 15px "Libre Franklin",sans-serif;opacity:.85;margin-bottom:6px}
+.parts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.parts button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+.parts button[aria-pressed=true]{background:#fff;color:var(--sea);border-color:#fff}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+.rail{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.rail button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;font-size:15px;color:var(--soft)}
+.rail button .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;font-weight:700}
+.rail button.done .n{background:var(--sea2);border-color:var(--sea2);color:#fff}
+.rail button.on{background:var(--paper);color:var(--ink);font-weight:700}
+.rail button.on .n{border-color:var(--red);color:var(--red)}
+.rail button:focus-visible{outline:3px solid var(--red)}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);min-height:520px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{font-weight:700;font-size:16px;border-radius:12px;padding:12px 20px;min-height:44px;cursor:pointer;border:2px solid var(--sea);background:var(--sea);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lab{font-size:14px;font-weight:700;color:var(--red);margin-bottom:6px}
+.note{font-size:15px;color:var(--soft)}
+.slot{border:2px dashed var(--sea2);border-radius:14px;padding:18px;background:color-mix(in srgb,var(--sea2) 8%,transparent)}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b2f33;color:#cfe;display:grid;place-items:center;text-align:center;padding:16px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.scene{width:100%;height:auto;display:block;border-radius:14px}
+.big{font-size:clamp(20px,2.4vw,24px);line-height:1.35;font-weight:600}
+.reader{background:var(--bg);border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
+.reader .s{border-radius:4px;transition:background .2s}
+.reader .s.hl{background:color-mix(in srgb,var(--sea2) 35%,transparent)}
+.player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.player audio{width:min(100%,360px)}
+.q{margin:18px 0 8px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--paper);font-family:"Libre Franklin",sans-serif;font-size:16px;min-height:22px}
+.opt:hover{border-color:var(--sea2)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.picked{border-color:var(--sea2);background:color-mix(in srgb,var(--sea2) 14%,transparent)}
+.opt.wrong{border-color:var(--red);background:var(--nobg)}
+.fb{margin-top:8px;font-size:16px;min-height:1.4em}
+.sim{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.meters{display:grid;gap:8px;margin-top:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sea2);transition:width .5s}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sand);color:var(--ink);margin:0 6px 6px 0}
+.outcome{border-left:4px solid var(--red);padding:10px 14px;background:var(--bg);border-radius:0 10px 10px 0;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.card{cursor:pointer;border:2px solid var(--line);border-radius:14px;padding:16px;min-height:150px;background:var(--bg);display:flex;flex-direction:column;justify-content:center;font-family:"Libre Franklin",sans-serif}
+.card .t{font-size:20px;font-weight:800}
+.card .d{display:none;font-family:"Source Serif 4",serif;font-size:16px}
+.card.flip{background:var(--paper);border-color:var(--sea2)}
+.card.flip .t{font-size:15px;color:var(--sea2)}
+.card.flip .d{display:block}
+.sortq{font:800 22px "Libre Franklin",sans-serif;margin:8px 0 14px;min-height:2.4em}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;font-size:15px}
+.tally div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.tally ul{margin:4px 0 0;padding-left:18px}
+.ps{margin:14px 0;padding:18px 20px 16px;border-radius:6px;background:light-dark(#f6ecd2,#2e2718);border:1px solid light-dark(#d9c49a,#5a4b2e);box-shadow:inset 0 0 0 4px light-dark(#fbf4e2,#262013)}
+.pslab{font:800 13px "Libre Franklin",sans-serif;color:light-dark(#7a4b12,#e7c27d);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.oa .pslab::before{clip-path:none;border-radius:50%;width:16px;height:16px;box-shadow:inset 0 0 0 4px light-dark(#f6ecd2,#2e2718)}
+.pslab::before{content:"";width:18px;height:22px;background:currentColor;clip-path:polygon(0 0,70% 0,100% 25%,100% 100%,0 100%)}
+.ps .reader{background:transparent;border:0;padding:4px 0 0 0;font-size:19px;font-style:italic;line-height:1.6}
+.ps .reader::before{content:"\201C";font:700 54px/0 "Source Serif 4",serif;color:light-dark(#b0864a,#c9a465);vertical-align:-.42em;margin-right:4px}
+.ps .reader::after{content:"\201D";font:700 54px/0 "Source Serif 4",serif;color:light-dark(#b0864a,#c9a465);vertical-align:-.42em;margin-left:2px}
+.ps figcaption{margin-top:10px;font:600 15px "Libre Franklin",sans-serif}
+.ps figcaption .cite{margin:4px 0 0;font-weight:400}
+blockquote{margin:0;padding:18px 20px;background:var(--sand);border-radius:14px;font-size:19px;line-height:1.5}
+.cite{font-size:14px;color:var(--soft);margin-top:8px}
+.gloss{border-bottom:2px dotted var(--sea2);cursor:help}
+.tip{display:block;font:15px "Libre Franklin",sans-serif;color:var(--sea2);margin-top:4px}
+textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.takeaways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
+.takeaways div{background:var(--bg);border-radius:14px;padding:16px;border-top:6px solid var(--sea2)}
+.takeaways b{font:800 18px "Libre Franklin",sans-serif;display:block;margin-bottom:4px}
+.canvas{background:var(--sea);color:#fff;border-radius:14px;padding:16px 18px;font-family:"Libre Franklin",sans-serif}
+.gate{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font:600 15px "Libre Franklin",sans-serif}
+.gate ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.gate li::before{content:"\25CB";display:inline-block;width:1.4em;color:var(--red)}
+.gate li.ok{color:var(--soft)}.gate li.ok::before{content:"\2713";color:var(--ok)}
+.gate.all{border-color:var(--ok);background:var(--okbg)}
+.rail button:disabled{opacity:.45;cursor:not-allowed}
+.check{display:flex;gap:10px;align-items:center;font:600 16px "Libre Franklin",sans-serif;margin-top:14px;cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--sea)}
+.code{position:fixed;right:10px;bottom:8px;font:600 12px "Libre Franklin",monospace;letter-spacing:.06em;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 7px;z-index:5;user-select:all}
+.osx{margin:14px 0;padding:18px 20px;border-radius:10px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--sea2)}
+.oslab{font:800 13px "Libre Franklin",sans-serif;color:var(--sea2);margin-bottom:8px}
+.osr p{margin:0 0 12px}
+.osx figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.deeper summary{cursor:pointer;font:700 16px "Libre Franklin",sans-serif;color:var(--sea2);min-height:44px;display:flex;align-items:center}
+.ktw{position:relative;display:inline}
+.kt{all:unset;cursor:pointer;font-weight:600;border-bottom:2px solid var(--sea2);border-radius:3px;padding:0 2px;transition:background .4s,color .4s}
+.kt.lit{background:color-mix(in srgb,var(--red) 18%,transparent);border-color:var(--red)}
+.kt:focus-visible{outline:3px solid var(--red)}
+.kdef{position:absolute;left:0;top:1.6em;z-index:6;width:max-content;max-width:min(280px,70vw);background:var(--ink);color:var(--bg);font:500 15px/1.4 "Libre Franklin",sans-serif;padding:10px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dots{display:none}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.rail{display:none}.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--red)}.dots i.done{background:var(--sea2)}}
+@media(max-width:700px){.hero,.sim{grid-template-columns:minmax(0,1fr)}.bins,.tally{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--sea:light-dark(#3b4a2a,#262f1b);--sea2:light-dark(#7a8f3c,#b5cc6a)} .tb{border-radius:18px;border:2px solid var(--line);padding:16px;margin-top:10px;background:var(--paper)}.crisis{display:flex;gap:14px;align-items:flex-start}.crisis .em{font-size:40px;line-height:1}.crisis p{margin:0;font:500 18px/1.45 "Source Serif 4",serif}.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}.tool{border:2px solid var(--line);border-radius:14px;padding:10px;background:transparent;color:inherit;text-align:left;cursor:pointer;font:600 14px/1.3 "Libre Franklin",sans-serif}.tool .ic{font-size:20px;margin-right:6px}.tool.no{border-color:var(--red);opacity:.55;text-decoration:line-through}.tool.yes{border-color:#7a8f3c;background:light-dark(#eef4dc,#2a3318)}.why{font:500 14px "Libre Franklin",sans-serif;color:var(--red);margin:8px 0 0}.stab{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font:700 14px "Libre Franklin",sans-serif;margin:8px 0}.stab .bar{height:14px;border-radius:8px;background:var(--line);overflow:hidden}.stab .bar i{display:block;height:100%;transition:width .6s}.step2{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+</style>
+</head>
+<body>
+<!-- ===== Citizen Basics game layer: XP, levels, streaks, badges, brain breaks. Shared by every lesson. ===== -->
+<style>
+#hud{position:fixed;top:10px;right:10px;z-index:50;display:flex;align-items:center;gap:8px;background:light-dark(rgba(255,255,255,.94),rgba(20,30,32,.94));color:var(--ink,#222);border:1px solid var(--line,#ddd);border-radius:999px;padding:6px 8px 6px 12px;font:700 13px "Libre Franklin",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+#hud .lv{white-space:nowrap}#hud .bar{width:84px;height:8px;border-radius:6px;background:var(--line,#ddd);overflow:hidden}#hud .bar i{display:block;height:100%;background:linear-gradient(90deg,#f5b700,#f08a24);transition:width .5s}
+#hud .xp{min-width:52px;text-align:right}#hud .st{color:#e8590c}#hud button{all:unset;cursor:pointer;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:15px}#hud button:focus-visible{outline:2px solid var(--red,#c00)}
+.gpop{position:fixed;z-index:60;pointer-events:none;font:800 18px "Libre Franklin",sans-serif;color:#e8890c;text-shadow:0 1px 0 #fff,0 0 8px rgba(255,255,255,.8);animation:gup 1.1s ease-out forwards}
+@keyframes gup{0%{opacity:0;transform:translate(-50%,0) scale(.7)}15%{opacity:1;transform:translate(-50%,-8px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-56px) scale(1)}}
+.gbit{position:fixed;z-index:59;pointer-events:none;font-size:18px;animation:gbit .9s ease-out forwards}
+@keyframes gbit{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}
+.gtoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:61;background:#1d2b2e;color:#fff;border-radius:14px;padding:12px 18px;font:700 15px "Libre Franklin",sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center;animation:gin .35s ease-out}
+.gtoast button{all:unset;cursor:pointer;background:#f5b700;color:#222;border-radius:10px;padding:6px 12px}
+@keyframes gin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.gmodal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;animation:gfade .25s}
+.gmodal .box{background:var(--paper,#fff);color:var(--ink,#222);border-radius:18px;max-width:640px;width:100%;padding:22px;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.4)}
+.gmodal .big{font-size:56px;line-height:1.1}.gmodal h2{margin:8px 0}.gmodal video,.gmodal iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+@keyframes gfade{from{opacity:0}to{opacity:1}}
+.gsum{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}.gsum div{border:2px solid var(--line,#ddd);border-radius:14px;padding:10px 16px;font:700 15px "Libre Franklin",sans-serif}.gsum b{display:block;font-size:24px}
+.gbadges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.gbadges span{border-radius:999px;padding:4px 12px;background:light-dark(#fff4d6,#3a3218);font:700 13px "Libre Franklin",sans-serif}.gbadges span.off{opacity:.35;filter:grayscale(1)}
+.gtime{display:inline-block;margin-left:8px;font:700 12px "Libre Franklin",sans-serif;color:var(--muted,#777);vertical-align:middle}
+@media(max-width:620px){#hud{top:auto;bottom:10px;right:10px}#hud .bar{width:56px}}
+@media(prefers-reduced-motion:reduce){.gpop,.gtoast,.gmodal{animation:none}.gbit{display:none}}
+</style>
+<script>
+const GAME=(()=>{
+  const LK='L18', SK='cb-game-v1';
+  const LEVELS=[[0,'Resident','🏠'],[150,'Neighbor','🤝'],[400,'Citizen','🪪'],[750,'Voter','🗳️'],[1200,'Juror','⚖️'],[1800,'Volunteer','🙋'],[2600,'Council Member','🏛️'],[3600,'Mayor','🏙️'],[4800,'State Representative','⭐'],[6200,'State Senator','🌟'],[8000,'Governor','🤠'],[10000,'Member of Congress','🦅'],[12500,'U.S. Senator','🏛️'],[15500,'Justice','👩‍⚖️'],[19000,'President','🇺🇸'],[23000,'Founder','📜']];
+  const BADGES={first:['🎓','First lesson finished'],five:['📚','Five lessons finished'],ten:['🏅','Ten lessons finished'],flawless:['💎','Flawless: a lesson with no wrong answers'],streak10:['🔥','Hot streak: 10 right in a row'],cards50:['🃏','Card shark: 50 word cards flipped'],breaks3:['🧠','Brain breaker: 3 brain breaks opened']};
+  let G={xp:0,streak:0,best:0,cards:0,breaks:0,sound:true,badges:[],L:{}};
+  try{Object.assign(G,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
+  const me=()=>G.L[LK]||(G.L[LK]={k:[],miss:0,xp:0,fin:false,bb:[]});
+  const save=()=>{try{localStorage.setItem(SK,JSON.stringify(G))}catch(e){}};
+  const lv=x=>{let i=0;while(i<LEVELS.length-1&&x>=LEVELS[i+1][0])i++;return i};
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let X=innerWidth/2,Y=innerHeight/2;
+  addEventListener('pointerdown',e=>{X=e.clientX;Y=e.clientY},true);
+  let AC=null;
+  function tone(notes){if(!G.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;notes.forEach(([f,d,s],i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+s);g.gain.linearRampToValueAtTime(.09,t+s+.015);g.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(g).connect(AC.destination);o.start(t+s);o.stop(t+s+d+.05)})}catch(e){}}
+  let lastC=0;const chime=()=>{lastC=Date.now();tone([[784,.18,0],[1175,.28,.08]])};
+  const fanfare=()=>tone([[523,.2,0],[659,.2,.12],[784,.2,.24],[1047,.5,.36]]);
+  function pop(text,x=X,y=Y){const d=document.createElement('div');d.className='gpop';d.textContent=text;d.style.left=x+'px';d.style.top=(y-18)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1150)}
+  function burst(n=10,x=X,y=Y,set='⭐✨🎉💫'){if(reduce())return;const em=[...set];for(let i=0;i<n;i++){const b=document.createElement('span');b.className='gbit';b.textContent=em[i%em.length];const a=Math.random()*Math.PI*2,r=40+Math.random()*70;b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--dx',Math.cos(a)*r+'px');b.style.setProperty('--dy',Math.sin(a)*r-20+'px');b.style.setProperty('--r',(Math.random()*120-60)+'deg');document.body.appendChild(b);setTimeout(()=>b.remove(),950)}}
+  function toast(html,ms=3200){document.querySelectorAll('.gtoast').forEach(t=>t.remove());const t=document.createElement('div');t.className='gtoast';t.setAttribute('role','status');t.innerHTML=html;document.body.appendChild(t);if(ms)setTimeout(()=>t.remove(),ms);return t}
+  function modal(html){const m=document.createElement('div');m.className='gmodal';m.innerHTML=`<div class="box" role="dialog" aria-modal="true">${html}<p style="margin-top:14px"><button class="btn" data-gclose>Back to the lesson</button></p></div>`;m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-gclose]')){m.querySelectorAll('video,audio').forEach(v=>v.pause());m.remove()}});document.body.appendChild(m);m.querySelector('[data-gclose]').focus();return m}
+  function hud(){let h=document.getElementById('hud');if(!h){h=document.createElement('div');h.id='hud';document.body.appendChild(h)}
+    const i=lv(G.xp),[a,name,ic]=LEVELS[i],nx=LEVELS[i+1],pct=nx?Math.round(100*(G.xp-a)/(nx[0]-a)):100;
+    h.innerHTML=`<span class="lv" title="Level ${i+1}: ${name}">${ic} Lv ${i+1}</span><span class="bar" title="${nx?`${nx[0]-G.xp} XP to ${nx[1]}`:'Top level!'}"><i style="width:${pct}%"></i></span><span class="xp">${G.xp} XP</span>${G.streak>=2?`<span class="st" title="Right on the first try, in a row">🔥${G.streak}</span>`:''}<button data-gme title="My level and badges" aria-label="My level and badges">🏆</button><button data-gsnd title="Sound ${G.sound?'on':'off'}" aria-label="Sound ${G.sound?'on':'off'}">${G.sound?'🔊':'🔇'}</button>`}
+  function badge(id){if(G.badges.includes(id))return;G.badges.push(id);save();const [ic,l]=BADGES[id];setTimeout(()=>{toast(`<span style="font-size:26px">${ic}</span> Badge earned: ${l}`,4200);fanfare()},900)}
+  function add(n,label){if(!n)return;const before=lv(G.xp);G.xp+=n;me().xp+=n;save();pop(`+${n} XP${label?' '+label:''}`);hud();
+    const after=lv(G.xp);if(after>before){const [,name,ic]=LEVELS[after];setTimeout(()=>{fanfare();burst(24,innerWidth/2,innerHeight/2,'🎉⭐🎊✨');modal(`<div class="big">${ic}</div><h2>Level up!</h2><p class="big" style="font-size:20px">You're now <b>Level ${after+1}: ${name}</b></p>`)},700)}}
+  const val=k=>/^[qp]:/.test(k)?10:/^card:/.test(k)?2:/^(audio|video|read):/.test(k)?5:/^sort:/.test(k)?20:k==='finished'?0:30;
+  const missed=new Set();
+  return {
+    done(k){const L=me();if(L.k.includes(k))return;L.k.push(k);let n=val(k),label='';
+      if(/^[qp]:/.test(k)){if(!missed.has(k)){n+=5;G.streak++;G.best=Math.max(G.best,G.streak);label=G.streak>=3?`· 🔥${G.streak}`:'';
+          if([3,5,10,15,20].includes(G.streak)){const sv=G.streak;setTimeout(()=>{toast(`🔥 ${sv} in a row! +${sv} bonus XP`);add(sv,'· streak')},650)}
+          if(G.streak>=10)badge('streak10')}
+        chime();burst(8)}
+      else if(/^card:/.test(k)){G.cards++;if(G.cards>=50)badge('cards50')}
+      else if(/^(sort|audio|video)/.test(k)||val(k)===30){chime();burst(12)}
+      save();add(n,label)},
+    miss(k){if(k)missed.add(k);me().miss++;G.streak=0;save();hud()},
+    cheer(){if(Date.now()-lastC<400)return;chime();burst(6)},
+    toggleSound(){G.sound=!G.sound;save();hud();if(G.sound)chime()},
+    finish(){const L=me();if(L.fin)return;L.fin=true;save();add(50,'· lesson done');fanfare();burst(30,innerWidth/2,innerHeight/3,'🎉🎊⭐✨🏆');
+      const n=Object.values(G.L).filter(l=>l.fin).length;badge('first');if(n>=5)badge('five');if(n>=10)badge('ten');
+      if(L.miss===0){setTimeout(()=>add(25,'· flawless'),900);badge('flawless')}},
+    summary(){const L=me(),i=lv(G.xp),[,name,ic]=LEVELS[i];return `<div class="gsum"><div><b>+${L.xp}</b>XP this lesson</div><div><b>${ic} ${i+1}</b>${name}</div><div><b>${G.xp}</b>total XP</div><div><b>🔥${G.best}</b>best streak</div></div><div class="gbadges">${Object.entries(BADGES).map(([id,[b,l]])=>`<span class="${G.badges.includes(id)?'':'off'}" title="${l}">${b} ${l.split(':')[0]}</span>`).join('')}</div>`},
+    /* brain breaks: lesson may define BRAINBREAKS=[{after:stepIndex, title, blurb, src|yt, credit}] -> unlocks once step `after` is complete */
+    step(stepIdx,ok){const BB=window.__BB;if(!BB||!ok)return;const L=me();BB.forEach((b,i)=>{if(b.after===stepIdx&&!L.bb.includes(i)){L.bb.push(i);save();setTimeout(()=>{const t=toast(`🎁 Brain break unlocked! <button data-gbb="${i}">Open it</button>`,9000);fanfare()},500)}})},
+    openBreak(i){const b=(window.__BB||[])[i];if(!b)return;const media=b.src?`<video controls playsinline preload="metadata" src="${b.src}" ${b.poster?`poster="${b.poster}"`:''}></video>`:b.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${b.yt}?rel=0" title="${b.title}" allow="encrypted-media" allowfullscreen></iframe>`:'';
+      modal(`<div class="lab">🎁 Brain break</div><h2>${b.title}</h2><p>${b.blurb||''}</p>${media}${b.fact?`<p class="big" style="font-size:18px">${b.fact}</p>`:''}<p class="note">${b.credit||''}</p>`);
+      const L=me(),k='bb:'+i;if(!L.k.includes(k)){L.k.push(k);G.breaks++;save();add(10,'· brain break');if(G.breaks>=3)badge('breaks3')}},
+    me(){const i=lv(G.xp),[,name,ic]=LEVELS[i],nx=LEVELS[i+1];modal(`<div class="big">${ic}</div><h2>Level ${i+1}: ${name}</h2><p>${G.xp} XP${nx?` · ${nx[0]-G.xp} XP to ${nx[2]} ${nx[1]}`:' · Top level!'}</p>${this.summary()}<p class="note">Earn XP by answering questions (bonus for getting it on the first try), flipping word cards, listening to sources, finishing activities, and finishing lessons. Your XP follows you from lesson to lesson.</p>`)},
+    hud, time(el){/* rough minutes for a screen: reading at ~150 wpm plus 20 s per question */const w=(el.innerText||'').split(/\s+/).length,q=el.querySelectorAll('.qb').length;return Math.max(1,Math.round(w/150+q/3))}
+  };
+})();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gsnd],[data-gme],[data-gbb]');if(!b)return;e.stopPropagation();
+  if(b.hasAttribute('data-gsnd'))GAME.toggleSound();
+  if(b.hasAttribute('data-gme'))GAME.me();
+  if(b.hasAttribute('data-gbb')){b.closest('.gtoast')?.remove();GAME.openBreak(+b.dataset.gbb)}},true);
+addEventListener('DOMContentLoaded',()=>GAME.hud());
+</script>
+<!-- ===== end game layer ===== -->
+
+<header class="top">
+  <div class="meta" id="meta">Unit 1 · Foundations of American Democracy · Lesson 18</div><form id="unlock" hidden style="margin:6px 0"><input id="ucode" type="password" aria-label="Teacher code" style="font-size:16px;padding:6px 10px;border-radius:8px;border:0"> <button class="btn ghost" style="color:#fff;border-color:#fff;min-height:36px;padding:6px 12px">Unlock</button> <button type="button" id="ureset" class="btn ghost" style="color:#fff;border-color:#fff;min-height:36px;padding:6px 12px">Reset my progress</button></form>
+  <h1>The broken toolbox</h1>
+  
+</header>
+<div class="wrap">
+  <nav class="rail" id="rail" aria-label="Steps"></nav>
+  <main>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <section class="stage" id="stage" aria-live="polite"></section>
+  </main>
+</div>
+
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+
+function video(k,label){const id=LESSON.videos[k];return `<div class="video">${id?`<iframe data-vk="${k}" src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0&enablejsapi=1" title="${esc(label)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`:`<div><b style="font:800 18px Libre Franklin">Teacher video</b><br><span class="note" style="color:#cfe">${esc(label)}</span></div>`}</div>`}
+/* ---------- island scene (SVG) ---------- */
+/* ---------- read-aloud: MP3 if provided, otherwise browser voice with sentence highlight ---------- */
+function reader(id, text, audioKey, opt){
+  const sents = text.match(/(?:\b(?:No|Mr|Mrs|Dr|St)\.\s|[^.!?])+[.!?]+["”’]?\s*/g) || [text];
+  const tu=new Set(), tm=(h)=>{((opt&&opt.terms)||[]).forEach(([t,d],k)=>{if(tu.has(k))return;const re=new RegExp('\\b'+t.replace(/[-]/g,'\\-')+'\\b','i');const m=h.match(re);if(!m)return;tu.add(k);h=h.replace(re,`<span class="ktw"><button class="kt" data-kt="${k}">${m[0]}</button><span class="kdef" hidden><b>${esc(t)}</b>: ${esc(d)}</span></span>`)});return h};
+  const sp=i=>`<span class="s" data-i="${i}">${tm(esc(sents[i]))}</span>`;
+  let body=sents.map((s,i)=>sp(i)).join('');
+  if(opt&&opt.list){ tu.clear(); /* opt.list = [[sentence idx,...],...], opt.labels = [html,...]: render those sentences as a bulleted list */
+    const first=opt.list[0][0], last=opt.list[opt.list.length-1].slice(-1)[0], r=(a,b)=>Array.from({length:Math.max(0,b-a)},(_,k)=>sp(a+k)).join('');
+    body=`<p style="margin:0 0 8px">${r(0,first)}</p><ul class="rlist">${opt.list.map((g,j)=>`<li>${opt.labels&&opt.labels[j]?`<b class="rlab">${opt.labels[j]}</b> `:''}${g.map(sp).join('')}</li>`).join('')}</ul><p style="margin:8px 0 0">${r(last+1,sents.length)}</p>`;
+  }
+  const mp3 = LESSON.audio[audioKey];
+  return `<div class="player">${mp3?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${audioKey}" src="${esc(mp3)}"></audio>`:
+    `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
+    <div class="reader" id="${id}">${body}</div>`;
+}
+function source(id,text,ak,who,work,date,fc,link){
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+}
+function paraReader(id,text,ak){
+  const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
+  const body=text.split(/\n\s*\n/).map(pa=>`<p>${(pa.match(/(?:\b(?:No|Mr|Mrs|Dr|St)\.\s|[^.!?])+[.!?]+["\u201d\u2019)]?\s*/g)||[pa]).map(s=>{
+    let html=esc(s);
+    KEYTERMS.forEach(([t,d],k)=>{if(used.has(k))return;const re=new RegExp('\\b'+t.replace(/[-]/g,'\\-')+'\\b','i');const m=html.match(re);if(!m)return;used.add(k);
+      const at=pos+s.indexOf(m[0]);
+      html=html.replace(re,`<span class="ktw"><button class="kt" data-kt="${k}" data-at="${at}">${m[0]}</button><span class="kdef" hidden><b>${esc(t)}</b>: ${esc(d)}</span></span>`)});
+    const out=`<span class="s" data-i="${n++}" data-c0="${pos}">${html}</span>`; pos+=s.length; return out}).join('')}</p>`).join('');
+  return `<div class="player">${mp3?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${ak}" data-sync="${id}" data-len="${pos}" src="${esc(mp3)}"></audio>`:`<button class="btn" data-say="${id}" data-ak="${ak}" data-voice="female">\u25b6 Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div><p class="note" style="margin:0 0 8px">Key words light up as you listen. Tap any of them for a quick definition.</p><div class="reader osr" id="${id}">${body}</div>`;
+}
+function speak(id,ak){
+  if(!('speechSynthesis' in window)){alert0('This browser cannot read aloud. Read along on your own.');return}
+  speechSynthesis.cancel();
+  const spans=[...$(id).querySelectorAll('.s')];
+  const voices=speechSynthesis.getVoices();
+  const fem=($(id).dataset.voice||document.querySelector(`[data-say="${id}"]`)?.dataset.voice)==='female';
+  const F=/Samantha|Victoria|Karen|Moira|Tessa|Serena|Allison|Ava|Susan|Zira|Aria|Jenny|Michelle|Female|Google US English/i;
+  const v=(fem&&(voices.find(v=>/^en/.test(v.lang)&&v.localService&&F.test(v.name))||voices.find(v=>/^en/.test(v.lang)&&F.test(v.name))))||voices.find(v=>/Google US English/.test(v.name))||voices.find(v=>/en-US/.test(v.lang)&&/Natural|Samantha|Aria|Jenny/.test(v.name))||voices.find(v=>/^en/.test(v.lang));
+  spans.forEach((sp,i)=>{const u=new SpeechSynthesisUtterance(sp.textContent);if(v)u.voice=v;u.rate=.97;
+    u.onstart=()=>{spans.forEach(x=>x.classList.remove('hl'));sp.classList.add('hl');sp.querySelectorAll('.kt').forEach(b=>b.classList.add('lit'))};
+    u.onend=()=>{if(i===spans.length-1){sp.classList.remove('hl');markDone('audio:'+ak)}};speechSynthesis.speak(u)});
+}
+function alert0(m){const f=document.createElement('p');f.className='note';f.textContent=m;$('stage').prepend(f)}
+
+/* ---------- quiz block (retry until right) ---------- */
+function quiz(qs, key){
+  return qs.map((q,qi)=>`<div class="qb" data-q="${key}-${qi}"><p class="q">${qi+1}. ${q.q}</p><div class="opts">${q.o.map((o,oi)=>{const d=DONE.has(`q:${key}-${qi}`);return `<button class="opt ${d&&oi===q.a?'right':''}" data-qk="${key}" data-qi="${qi}" data-oi="${oi}" ${d?'disabled':''}>${o}</button>`}).join('')}</div><div class="fb" id="fb-${key}-${qi}">${DONE.has(`q:${key}-${qi}`)?`<b style="color:var(--ok)">Yes.</b> ${q.why}`:''}</div></div>`).join('');
+}
+const QUIZ = {};
+function answer(btn){
+  const q=QUIZ[btn.dataset.qk][+btn.dataset.qi], oi=+btn.dataset.oi, fb=$(`fb-${btn.dataset.qk}-${btn.dataset.qi}`);
+  if(oi===q.a){btn.classList.add('right');btn.parentNode.querySelectorAll('.opt').forEach(b=>b.disabled=true);fb.innerHTML=`<b style="color:var(--ok)">Yes.</b> ${q.why}`;markDone(`q:${btn.dataset.qk}-${btn.dataset.qi}`)}
+  else{GAME.miss(`q:${btn.dataset.qk}-${btn.dataset.qi}`);btn.classList.add('wrong');fb.innerHTML=`<b style="color:var(--red)">Not quite.</b> ${q.hint||'Try another answer.'}`}
+}
+/* ---------- reusable pieces ---------- */
+/* original historical audio: origAudio(key, {src:"file or https URL .mp3" | yt:"YouTube id", who, what, date, intro, transcript, credit, link})
+   gate key: 'audio:'+key (mp3) or 'video:'+key (YouTube). No file yet -> transcript shown with a note. */
+function origAudio(k,o){
+  const vid=o.src&&/\.mp4$/i.test(o.src);
+  const media=vid?`<video controls preload="metadata" playsinline controlslist="noplaybackrate nodownload" data-ak="${k}" src="${esc(o.src)}" ${o.poster?`poster="${esc(o.poster)}"`:""} style="width:100%;max-width:640px;border-radius:10px;background:#000;display:block"></video>`:o.src?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${k}" src="${esc(o.src)}"></audio>`:o.yt?`<div class="video" style="max-width:560px"><iframe data-vk="${k}" src="https://www.youtube-nocookie.com/embed/${esc(o.yt)}?rel=0&enablejsapi=1" title="${esc(o.what)}" allow="encrypted-media" allowfullscreen></iframe></div>`:`<p class="note">Recording coming soon. Read the transcript for now.</p>`;
+  return `<figure class="ps oa"><div class="pslab">Original ${vid?'video':'audio'} · ${o.date}</div><p style="font:600 16px 'Libre Franklin',sans-serif;margin:0 0 10px">${o.intro}</p>${media}
+   <details class="deeper" ${o.src||o.yt?'':'open'}><summary>Transcript</summary><div class="reader" style="font-style:italic">${o.transcript}</div></details>
+   <figcaption>— ${o.who}, ${o.what}, ${o.date}<p class="cite">${o.credit||''} ${o.link?`<a href="${o.link}" target="_blank" rel="noopener">Source</a>`:''}</p></figcaption></figure>`;
+}
+
+const S={sorts:{}};
+/* flip cards: CARDS=[{t,d}] ; workbook fill-in prompt is lesson text */
+function cards(list){return `<div class="cards">${list.map((c,i)=>`<button class="card ${DONE.has('card:'+i)?'flip':''}" data-card="${i}"><span class="t">${c.t}</span><span class="d">${c.d}</span></button>`).join('')}</div>`}
+/* sorter: items=[[text,binKey,why]], bins=[[key,label]] ; done key = 'sort:'+key */
+function sorter(key,items,bins,doneMsg,wrongMsg){
+  const s=S.sorts[key]||(S.sorts[key]={i:0,placed:{}}), done=s.i>=items.length, cur=items[s.i];
+  return `${done?`<p class="big">${doneMsg||'All sorted.'}</p>`:`<div class="sortq">${cur[0]}</div><div class="bins" style="grid-template-columns:repeat(${bins.length===6?3:Math.min(bins.length,4)},minmax(0,1fr))">${bins.map(([k,l])=>`<button class="opt" data-sk="${key}" data-bin="${k}">${l}</button>`).join('')}</div><div class="fb" id="sfb-${key}">${s.last?`<b style="color:var(--ok)">Right.</b> ${s.last}`:''}</div>`}
+   <div class="tally" style="grid-template-columns:repeat(${bins.length===6?3:Math.min(bins.length,4)},minmax(0,1fr))">${bins.map(([k,l])=>`<div><b>${l}</b><ul>${(s.placed[k]||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+   ${done?`<button class="btn ghost" data-sreset="${key}" style="margin-top:14px">Sort again</button>`:''}`;
+}
+const SORTS={}; /* lesson registers: SORTS[key]={items,wrong} */
+function readCheck(){return `<label class="check"><input type="checkbox" id="readck" ${DONE.has('read:textbook')?'checked disabled':''}> I read the whole reading</label>`}
+
+/* ==== LESSON CONTENT ==== */
+//@title Lesson 18: The Broken Toolbox
+//@meta Unit 1 · Foundations of American Democracy · Lesson 18
+//@h1 The broken toolbox
+//@key L18
+//@css :root{--sea:light-dark(#3b4a2a,#262f1b);--sea2:light-dark(#7a8f3c,#b5cc6a)} .tb{border-radius:18px;border:2px solid var(--line);padding:16px;margin-top:10px;background:var(--paper)}.crisis{display:flex;gap:14px;align-items:flex-start}.crisis .em{font-size:40px;line-height:1}.crisis p{margin:0;font:500 18px/1.45 "Source Serif 4",serif}.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}.tool{border:2px solid var(--line);border-radius:14px;padding:10px;background:transparent;color:inherit;text-align:left;cursor:pointer;font:600 14px/1.3 "Libre Franklin",sans-serif}.tool .ic{font-size:20px;margin-right:6px}.tool.no{border-color:var(--red);opacity:.55;text-decoration:line-through}.tool.yes{border-color:#7a8f3c;background:light-dark(#eef4dc,#2a3318)}.why{font:500 14px "Libre Franklin",sans-serif;color:var(--red);margin:8px 0 0}.stab{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font:700 14px "Libre Franklin",sans-serif;margin:8px 0}.stab .bar{height:14px;border-radius:8px;background:var(--line);overflow:hidden}.stab .bar i{display:block;height:100%;transition:width .6s}.step2{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+const LESSON = {
+  videos: { intro: "", recap: "" },   // "Lesson 18 Intro" and "Lesson 18 Recap" YouTube IDs
+  audio: {
+    intro: "Lesson-18.mp3",      // Quentin: a government built to be weak
+    articles: "Lesson-18-articles.mp3",   // Christopher: Articles of Confederation excerpts
+    reading1: "Lesson-18-reading-1.mp3",   // Hope: main reading, part 1
+    reading2: "Lesson-18-reading-2.mp3"    // Hope: main reading, part 2
+  },
+  unlockCode: "civics"
+};
+QUIZ.flash=[
+ {q:"In Federalist No. 10, what did Madison say was the best way to control faction?",o:["Destroy liberty","Give everyone the same opinions","A large republic with many competing interests","Let the largest faction rule"],a:2,why:"Extend the sphere. (Lesson 17)",hint:"Build a majority game."},
+ {q:"Interest groups competing and compromising describes which model of democracy?",o:["Pluralist","Elite","Participatory","Monarchy"],a:0,why:"Groups. (Lesson 16)",hint:"City council, scene 2."},
+ {q:"Churches, clubs, charities, and neighborhood groups outside government make up…",o:["Civil society","The cabinet","The Electoral College","The judiciary"],a:0,why:"The groups where citizens practice democracy. (Lesson 16)",hint:"Not part of government."}
+];
+const INTRO="Before the Constitution, the United States had a different plan of government, the Articles of Confederation. Americans had just fought a war against a king, so they were terrified of a strong central government. They built one that was weak on purpose. The Articles created a league of friendship among thirteen states that kept most of the power for themselves. There was a Congress, but no president to carry out laws and no national courts to settle disputes. Congress could not collect taxes, could not regulate trade between the states, and could only ask the states for money and soldiers. Changing the Articles required every single state to agree. For a few years it worked well enough. Then the debts piled up, the states started fighting over trade, and in 1786, angry farmers in Massachusetts picked up their muskets. Today you will take over the Confederation Congress and try to fix its problems with the tools it actually had.";
+const ARTICLES="Each state retains its sovereignty, freedom, and independence, and every power, jurisdiction, and right, which is not by this Confederation expressly delegated to the United States, in Congress assembled. The said States hereby severally enter into a firm league of friendship with each other, for their common defence, the security of their liberties, and their mutual and general welfare. Nor shall any alteration at any time hereafter be made in any of them; unless such alteration be agreed to in a Congress of the United States, and be afterwards confirmed by the legislatures of every State.";
+QUIZ.art=[
+ {q:"According to Article II, who kept every power not clearly given to Congress?",o:["The president","Each state","The Supreme Court","The king"],a:1,why:"“Each state retains its sovereignty.”",hint:"First sentence."},
+ {q:"Article III calls the union a…",o:["“firm league of friendship”","“more perfect union”","“national government”","“kingdom”"],a:0,why:"A loose alliance, not a nation.",hint:"Second sentence."},
+ {q:"To change the Articles, who had to agree?",o:["A majority of voters","Nine states","The legislatures of every state","Congress alone"],a:2,why:"Unanimity. One state could block any change.",hint:"“every State.”"}
+];
+const CARDS=[
+ {t:"Articles of Confederation",d:"The first U.S. constitution (1781–1789): a weak league of sovereign states."},
+ {t:"Sovereignty",d:"Supreme power to govern. Under the Articles, each state kept its own."},
+ {t:"Requisition",d:"A request from Congress to the states for money or troops. States could ignore it."},
+ {t:"Unanimous",d:"Every member agrees. Amending the Articles required all 13 states."},
+ {t:"Shays' Rebellion",d:"1786–1787 uprising of Massachusetts farmers over debts and taxes, led by veteran Daniel Shays."}
+];
+const READING1="The Articles of Confederation were written during the Revolution and went into effect in 1781. Their authors feared that a powerful central government would become as oppressive as the British king and Parliament. So the Articles left the states sovereign and created only a weak national government.\n\nThe national government was a single-house Congress in which each state had one vote, no matter its population. Important laws needed the approval of nine of the thirteen states, and amending the Articles required all thirteen. There was no executive branch to enforce laws and no national court system to settle disputes between states. Most important, Congress had no power to tax. It could only send requisitions asking the states for money, and states often paid little or nothing. Congress also had no power to regulate commerce between the states or with foreign nations, and it could not draft soldiers. Congress also had no exclusive power to coin money, so states issued their own currencies, which made trade between states confusing and unreliable.\n\nThe Articles did have successes. The Confederation government won the war, negotiated the peace treaty with Britain in 1783, and passed the Northwest Ordinance of 1787, which set up a plan for new territories to become equal states and banned slavery in the Northwest Territory.";
+const READING2="By the mid-1780s, the weaknesses were impossible to ignore. The national government owed huge debts to soldiers and foreign lenders and had no reliable way to pay them. States printed their own money and taxed each other's goods, starting trade wars. Foreign nations had little respect for a government that could not enforce its own treaties.\n\nThe crisis came to a head in Massachusetts. Farmers, many of them Revolutionary War veterans, faced heavy state taxes and debts they could not pay in hard money. Courts were seizing their farms. In 1786, led by a former Continental Army captain named Daniel Shays, armed farmers shut down courthouses. In January 1787, they marched on the federal arsenal at Springfield. Congress could not raise an army to respond. The state militia, paid for largely by wealthy merchants, put down the rebellion.\n\nShays' Rebellion frightened many leaders, including George Washington. If the national government could not protect even its own arsenal, how could it protect the nation? In February 1787, Congress called a convention to meet in Philadelphia in May for the purpose of revising the Articles. The delegates would end up replacing them entirely.";
+QUIZ.r1=[
+ {q:"Why did the authors of the Articles create a weak national government?",o:["They wanted a king","They feared a central government would become oppressive like Britain's","The states asked for a strong one","They copied France"],a:1,why:"They had just fought a war against a powerful central government.",hint:"First paragraph."},
+ {q:"How did Congress get money under the Articles?",o:["It collected income taxes","It taxed imports","It sent requisitions asking the states for money","It sold land to Britain"],a:2,why:"States often paid little or nothing.",hint:"Look for “requisitions.”"},
+ {q:"Which was a success of the Confederation government?",o:["The Northwest Ordinance of 1787","A strong national army","A national court system","A national income tax"],a:0,why:"It planned how territories would become equal states.",hint:"Last paragraph."}
+];
+QUIZ.r2=[
+ {q:"Why did Massachusetts farmers rebel in 1786?",o:["They wanted a king","Heavy taxes and debts were costing them their farms","Britain invaded","They wanted to end slavery"],a:1,why:"Courts were seizing farms over debts.",hint:"Second paragraph."},
+ {q:"Who put down Shays' Rebellion?",o:["The Continental Army","A state militia paid for largely by merchants","British troops","The Supreme Court"],a:1,why:"Congress could not raise an army.",hint:"Who paid?"},
+ {q:"What was the original purpose of the convention called for Philadelphia in 1787?",o:["To declare independence","To elect a king","To revise the Articles of Confederation","To end the Revolutionary War"],a:2,why:"The delegates ended up replacing them entirely.",hint:"Last paragraph."}
+];
+const KEYTERMS=[
+ ["sovereign","holding supreme power to govern"],
+ ["executive branch","the branch that carries out laws"],
+ ["requisitions","requests to the states for money"],
+ ["regulate commerce","make rules for trade"],
+ ["Northwest Ordinance","1787 plan to turn territories into equal states"],
+ ["hard money","gold and silver coins"],
+ ["Daniel Shays","veteran who led the 1786 uprising"],
+ ["arsenal","a place where weapons are stored"],
+ ["militia","citizen soldiers organized by a state"],
+ ["revising","changing or updating"]];
+/* ---------- broken toolbox ---------- */
+const TOOLS={
+ tax:["💰","Collect taxes","Congress had no power to tax. It could only ask."],
+ army:["🪖","Raise a national army","Congress couldn't draft soldiers. It could only ask states for troops."],
+ court:["⚖️","Send it to a national court","There were no national courts."],
+ pres:["🏛️","Have the president handle it","There was no president or executive branch."],
+ trade:["🚢","Regulate trade between states","Each state controlled its own trade."],
+ ask:["📨","Request money or troops from the states",""],
+ law:["📜","Pass a resolution (9 of 13 states)",""],
+ amend:["✍️","Amend the Articles","All 13 states must agree, and they never do."]};
+const MISS={tax:"The power to tax",trade:"The power to regulate trade",army:"The power to raise an army",court:"A national court system",pres:"An executive (a president)",amend:"An easier way to amend"};
+const CR=[
+ {em:"💸",t:"1784: The United States owes millions to its soldiers and to France. Congress needs money now.",use:"ask",out:"You ask the states for money. They send only a small fraction of it. The debts keep growing.",miss:"tax",opts:["tax","pres","court","trade"]},
+ {em:"🚢",t:"1785: New York charges a fee on boats carrying firewood and vegetables from New Jersey. New Jersey strikes back with a tax on a New York lighthouse.",use:"law",out:"You pass a resolution asking them to stop. Both states ignore it, and nobody can make them listen.",miss:"trade",opts:["army","trade","tax","amend"]},
+ {em:"🇬🇧",t:"1785: British troops stay in forts on American soil. Britain says American courts are blocking British merchants from collecting prewar debts.",use:"law",out:"You pass a resolution telling states to honor the treaty. State courts keep ruling their own way, and the British stay.",miss:"court",opts:["court","trade","pres","tax"]},
+ {em:"🧭",t:"1786: Spain closes the Mississippi River to American boats. Western farmers can't get crops to market.",use:"law",out:"Your negotiator's deal needs nine states. Northern and Southern states split, and nothing passes. Nobody speaks for the whole nation.",miss:"pres",opts:["amend","army","pres","court"]},
+ {em:"⚔️",t:"January 1787: Armed farmers led by Daniel Shays march on the federal arsenal at Springfield, Massachusetts.",use:"ask",out:"You request troops. Almost no states send any. Massachusetts merchants pay for a private militia to stop the rebels.",miss:"army",opts:["tax","army","trade","pres"]},
+ {em:"✍️",t:"Congress proposes an amendment letting it collect a 5% tax on imports to pay the debts.",use:"amend",out:"Twelve states agree. Rhode Island says no. Because every state must agree, the amendment dies.",miss:"amend",opts:["court","amend","army","trade"]}
+];
+S.tb={i:0,no:[],found:false,id:null,bad:[],st:100,last:null};
+function tbHTML(){
+  const s=S.tb;
+  const stab=`<div class="stab"><span>🏚️ Union strength</span><span class="bar"><i style="width:${s.st}%;background:${s.st>55?'#7a8f3c':s.st>30?'#e0a100':'#c92a2a'}"></i></span><span>${s.st}%</span></div>`;
+  if(s.i>=CR.length) return `<div class="lab">Broken toolbox · complete</div><h2>Time for a new toolbox</h2>${stab}<p class="big">Six crises, and the Articles couldn't fix any of them.</p><p>In February 1787, Congress called a convention in Philadelphia to revise the Articles. The delegates would build a whole new toolbox. List the six missing tools on workbook page 3.</p><div class="takeaways">${Object.values(MISS).map(m=>`<div><b>🔧</b>${m}</div>`).join('')}</div><button class="btn ghost" id="tbreset" style="margin-top:12px">Play again</button>`;
+  const c=CR[s.i];
+  return `<div class="lab">Broken toolbox · crisis ${s.i+1} of ${CR.length}</div><h2>You run the Confederation Congress</h2><p>A crisis lands on your desk. Find the tool the Articles actually let you use, then name the power that was missing.</p>${stab}
+  <div class="tb"><div class="crisis"><div class="em" aria-hidden="true">${c.em}</div><p>${c.t}</p></div>
+  <div class="step2"><b>1. Pick a tool</b><div class="tools">${Object.entries(TOOLS).map(([k,[ic,l]])=>{const no=s.no.includes(k),yes=s.found&&k===c.use;return `<button class="tool ${no?'no':''} ${yes?'yes':''} ${s.last===k&&no?'shake':''}" data-tb="${k}" ${no||s.found?'disabled':''}><span class="ic">${ic}</span>${l}</button>`}).join('')}</div>
+   ${s.last&&s.no.includes(s.last)?`<p class="why">🔒 ${TOOLS[s.last][2]}</p>`:''}</div>
+  ${s.found?`<div class="outcome" style="margin-top:12px">${c.out}</div><div class="step2"><b>2. What power was Congress missing?</b><div class="opts" style="margin-top:8px">${c.opts.map(k=>`<button class="opt ${s.id===k?'right':''} ${s.bad.includes(k)?'wrong':''}" data-tbm="${k}" ${s.id?'disabled':''}>${MISS[k]}</button>`).join('')}</div></div>`:''}
+  ${s.id?`<button class="btn" id="tbnext" style="margin-top:12px">${s.i<CR.length-1?'Next crisis':'See what happens'}</button>`:''}</div>`;
+}
+function ONCLICK(t){
+  const s=S.tb,c=CR[s.i];
+  if(t.dataset.tb&&c&&!s.found){const k=t.dataset.tb;s.last=k;if(k===c.use){s.found=true}else if(!s.no.includes(k)){s.no.push(k)}render();return true}
+  if(t.dataset.tbm&&c&&!s.id){const k=t.dataset.tbm;if(k===c.miss){s.id=k;s.st=Math.max(5,s.st-15);GAME.done('p:tb-'+s.i)}else{if(!s.bad.includes(k))s.bad.push(k);GAME.miss('p:tb-'+s.i)}render();return true}
+  if(t.id==='tbnext'){Object.assign(s,{i:s.i+1,no:[],found:false,id:null,bad:[],last:null});if(s.i>=CR.length)markDone('toolbox');render();window.scrollTo({top:0});return true}
+  if(t.id==='tbreset'){S.tb={i:0,no:[],found:false,id:null,bad:[],st:100,last:null};render();return true}
+}
+const STEPS={class:[
+ {code:"1CCS3B",name:"Start",html:()=>`<div class="hero"><div><div class="lab">In class · about 50 minutes</div><p class="big">What happens when a government is too weak to work?</p><p>By the end of class you should be able to name the weaknesses of the Articles of Confederation and explain how Shays' Rebellion pushed the nation toward a new Constitution.</p></div><div>${video("intro","Lesson 18 Intro: a government built to be weak")}</div></div>`},
+ {code:"1CCF7J",name:"Flashback",html:()=>`<div class="lab">Flashback · 3 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
+ {code:"1CCQ5R",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>A government built to be weak</h2>${reader('r-intro',INTRO,'intro',{list:[[4],[5],[6]],labels:['🚫 No president, no national courts','💰 No taxes, no trade rules','✋ Every state must agree'],terms:[['Articles of Confederation','the first plan of U.S. government'],['league of friendship','a loose alliance of states']]})}`},
+ {code:"1CCT2W",name:"The source",html:()=>`<div class="lab">Original source</div><h2>The Articles in their own words</h2><p>These three sentences come from Articles II, III, and XIII. Listen as you read, and use the word help below.</p>${source('r-art',ARTICLES,'articles','Continental Congress','Articles of Confederation, Articles II, III, and XIII','1777 (ratified 1781)','Text from the National Archives, Articles of Confederation (1777).','https://www.archives.gov/milestone-documents/articles-of-confederation')}
+   <p class="note"><span class="gloss">retains</span><span class="tip">keeps</span> <span class="gloss">expressly delegated</span><span class="tip">clearly handed over</span> <span class="gloss">severally</span><span class="tip">each one separately</span> <span class="gloss">alteration</span><span class="tip">change</span> <span class="gloss">confirmed</span><span class="tip">approved</span></p>${quiz(QUIZ.art,'art')}`},
+ {code:"1CCN8D",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Words for a weak union</h2><p>Tap each card, then fill in the blanks on workbook page 1.</p>${cards(CARDS)}`},
+ {code:"1CCR1K",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>How the Articles worked</h2><p>Listen and read along. Then answer the questions below, and copy each full answer into your workbook.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
+ {code:"1CCR2P",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Crisis in Massachusetts</h2><p>Listen and read along. Then answer the questions below, and copy each full answer into your workbook.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
+ {code:"1CCB4M",name:"Broken toolbox",html:tbHTML},
+ {code:"1CCZ6X",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>Too weak to work</h2><p>An informed citizen can say this: <b>the Articles of Confederation created a national government too weak to tax, regulate trade, raise an army, or enforce its laws, and Shays' Rebellion convinced leaders to call the convention that wrote the Constitution.</b></p>
+   <div class="takeaways"><div><b>🏚️ Weak by design</b>States sovereign, Congress begs for money</div><div><b>⚔️ The spark</b>Shays' Rebellion, 1786–1787</div><div><b>📜 The result</b>Philadelphia Convention, 1787</div></div>
+   <p>Tomorrow at home: not everyone wanted a stronger government. Meet Brutus, the Anti-Federalist who warned that a big national government would swallow the states.</p>
+   <h3>Recap video</h3><div style="max-width:560px;margin:0 0 18px">${video("recap","Lesson 18 Recap: too weak to work")}</div><div class="canvas"><b>Before you leave:</b> Finish the corresponding workbook pages and record your answers in Canvas: <b>Lesson 18 Check-in</b>.</div>`}
+]};
+const REQ={class:[
+ ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
+ ()=>QUIZ.flash.map((q,i)=>['q:flash-'+i,`Answer question ${i+1}`]),
+ ()=>[['audio:intro','Listen all the way through']],
+ ()=>[['audio:articles','Listen to the Articles all the way through'],...QUIZ.art.map((q,i)=>['q:art-'+i,`Answer question ${i+1}`])],
+ ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
+ ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],
+ ()=>[['toolbox','Handle all six crises']],
+ ()=>LESSON.videos.recap?[['video:recap','Watch the recap video to the end']]:[]
+]};
+
+window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
+/* ==== END LESSON CONTENT ==== */
+const RESETKEYS=['cb-L18-done','cb-L18-unlock','cb-L18'];
+function resetAll(){try{RESETKEYS.forEach(k=>localStorage.removeItem(k))}catch(e){}}
+if(/[?&#]reset=1/.test(location.search+location.hash)){resetAll()}
+document.addEventListener('click',e=>{if(e.target.id==='ureset'){resetAll();location.reload()}});
+let DONE=new Set(), UNLOCKED=false;
+try{DONE=new Set(JSON.parse(localStorage.getItem('cb-L18-done')||'[]'));UNLOCKED=localStorage.getItem('cb-L18-unlock')==='1'}catch(e){}
+function save(){try{localStorage.setItem('cb-L18-done',JSON.stringify([...DONE]))}catch(e){}}
+function markDone(k){if(DONE.has(k))return;DONE.add(k);save();GAME.done(k);gate()}
+const reqs=(pt,i)=>REQ[pt][i]();
+const met=(pt,i)=>UNLOCKED||reqs(pt,i).every(([k])=>DONE.has(k));
+function reach(pt){let i=0;while(i<STEPS[pt].length-1&&met(pt,i))i++;return i}
+
+const part='class'; let step=0;
+try{const sv=JSON.parse(localStorage.getItem('cb-L18')||'{}');if(Number.isInteger(sv.step))step=sv.step}catch(e){}
+function gate(){
+  const list=STEPS[part], r=reach(part);
+  $('rail').innerHTML=list.map((s,i)=>`<button data-go="${i}" class="${i===step?'on':''} ${i!==step&&met(part,i)&&i<r?'done':''}" ${i===step?'aria-current="step"':''} ${i>r?'disabled':''}><span class="n">${i+1}</span>${s.name}</button>`).join('');
+  $('dots').innerHTML=list.map((s,i)=>`<i class="${i===step?'on':i<r?'done':''}"></i>`).join('');
+  const items=reqs(part,step), ok=met(part,step), g=$('gate'), nx=$('next');
+  if(g){g.hidden=!items.length;g.className='gate'+(ok?' all':'');g.innerHTML=ok?'✓ All done on this page. You can move on.':`To unlock the next page: ${items.filter(([k])=>DONE.has(k)).length} of ${items.length} done<ul>${items.map(([k,l])=>`<li class="${DONE.has(k)?'ok':''}">${l}</li>`).join('')}</ul>`}
+  if(nx)nx.disabled=!ok;
+  GAME.step(step,ok);
+}
+function render(){
+  const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
+  $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
+  wireMedia(); gate();
+  {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
+  try{localStorage.setItem('cb-L18',JSON.stringify({step}))}catch(e){}
+}
+/* audio: no skipping ahead until a clip has been heard once */
+function wireMedia(){
+  document.querySelectorAll('audio[data-ak],video[data-ak]').forEach(a=>{
+    const k='audio:'+a.dataset.ak; let max=0;
+    a.addEventListener('timeupdate',()=>{if(!a.seeking&&a.currentTime>max&&a.currentTime-max<2)max=a.currentTime});
+    a.addEventListener('seeking',()=>{if(!DONE.has(k)&&!UNLOCKED&&a.currentTime>max+.5)a.currentTime=max});
+    a.addEventListener('ratechange',()=>{if(a.playbackRate>1.5)a.playbackRate=1.5});
+    a.addEventListener('ended',()=>markDone(k));
+    if(a.dataset.sync){const box=$(a.dataset.sync),len=+a.dataset.len,ss=[...box.querySelectorAll('.s')],kts=[...box.querySelectorAll('.kt')];
+      a.addEventListener('timeupdate',()=>{if(!a.duration)return;const c=len*a.currentTime/a.duration;
+        let cur=null;ss.forEach(s=>{if(+s.dataset.c0<=c)cur=s});if(cur&&!cur.classList.contains('hl')&&!a.paused){const r=cur.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)cur.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}ss.forEach(s=>s.classList.toggle('hl',s===cur&&!a.paused));
+        kts.forEach(b=>{if(+b.dataset.at<=c)b.classList.add('lit')})});
+      a.addEventListener('pause',()=>ss.forEach(s=>s.classList.remove('hl')));}
+  });
+  document.querySelectorAll('iframe[data-vk]').forEach(f=>f.addEventListener('load',()=>{try{
+    f.contentWindow.postMessage(JSON.stringify({event:'listening',id:f.dataset.vk,channel:'widget'}),'*');
+    f.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange'],id:f.dataset.vk,channel:'widget'}),'*')}catch(e){}}));
+}
+/* YouTube reports "ended" (state 0) through postMessage */
+window.addEventListener('message',e=>{
+  if(!/youtube(-nocookie)?\.com$/.test(new URL(e.origin||'http://x').hostname))return;
+  let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}
+  const st=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);
+  if(st===0){const f=[...document.querySelectorAll('iframe[data-vk]')].find(f=>f.contentWindow===e.source);if(f)markDone('video:'+f.dataset.vk)}
+});
+let metaClicks=0,metaT=0;
+$('meta').addEventListener('click',()=>{const n=Date.now();metaClicks=n-metaT<600?metaClicks+1:1;metaT=n;if(metaClicks>=3){$('unlock').hidden=false;$('ucode').focus()}});
+$('unlock').addEventListener('submit',e=>{e.preventDefault();if($('ucode').value===LESSON.unlockCode){UNLOCKED=true;try{localStorage.setItem('cb-L18-unlock','1')}catch(_){}$('unlock').hidden=true;render()}else $('ucode').value=''});
+document.addEventListener('change',e=>{if(e.target.id==='readck'&&e.target.checked){markDone('read:textbook');e.target.disabled=true}});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t)return;
+  if(typeof ONCLICK==='function'){const r0=document.querySelectorAll('.right').length;if(ONCLICK(t)){if(document.querySelectorAll('.right').length>r0)GAME.cheer();return}}
+  if(t.dataset.go){if(+t.dataset.go>reach(part))return;step=+t.dataset.go;stopSpeech();render();window.scrollTo({top:0});return}
+  if(t.id==='next'&&t.dataset.finish){if(!met(part,step))return;stopSpeech();DONE.add('finished');save();GAME.finish();
+    $('stage').innerHTML=`<div style="text-align:center;padding:48px 12px"><div style="font-size:64px" aria-hidden="true">✅</div><h2>Lesson complete!</h2><p class="big">You finished <b>${esc(document.title)}</b></p><p style="margin:0 auto">Make sure your workbook pages are done and your answers are in Canvas. You can close this tab now.</p>${GAME.summary()}<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn" id="closetab">Close this tab</button><button class="btn ghost" id="reopen">Back to the lesson</button></div><p class="note" id="closenote" hidden style="margin-top:14px">Your browser won't let a page close itself. Close this tab the usual way.</p></div>`;
+    $('rail').querySelectorAll('button').forEach(b=>b.classList.add('done'));window.scrollTo({top:0});return}
+  if(t.id==='closetab'){window.close();setTimeout(()=>{$('closenote').hidden=false},300);return}
+  if(t.id==='reopen'){render();return}
+  if(t.id==='next'){if(!met(part,step))return;step++;stopSpeech();render();window.scrollTo({top:0});return}
+  if(t.id==='prev'){step--;stopSpeech();render();window.scrollTo({top:0});return}
+  if(t.dataset.kt){const d=t.nextElementSibling;const open=d.hidden;document.querySelectorAll('.kdef').forEach(x=>x.hidden=true);d.hidden=!open;t.classList.add('lit');return}
+  if(t.dataset.say){speak(t.dataset.say,t.dataset.ak);return}
+  if(t.dataset.stop){stopSpeech();return}
+  if(t.dataset.qk){answer(t);return}
+  if(t.dataset.card){t.classList.toggle('flip');markDone('card:'+t.dataset.card);return}
+  if(t.dataset.sk){const key=t.dataset.sk,cfg=SORTS[key],s=S.sorts[key],cur=cfg.items[s.i];if(t.dataset.bin===cur[1]){GAME.cheer();(s.placed[cur[1]]=s.placed[cur[1]]||[]).push(cur[0]);s.last=cur[2];s.i++;if(s.i>=cfg.items.length)markDone('sort:'+key);render()}else{GAME.miss();t.classList.add('wrong');$('sfb-'+key).innerHTML=`<b style="color:var(--red)">Think again.</b> ${cfg.wrong||'Try the other choice.'}`}return}
+  if(t.dataset.sreset){S.sorts[t.dataset.sreset]={i:0,placed:{}};render();return}
+});
+function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.s.hl').forEach(x=>x.classList.remove('hl'))}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+render();
+}
+</script>
+</body>
+</html>
