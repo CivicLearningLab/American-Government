@@ -382,11 +382,11 @@ const STEPS={class:[
  {code:"1GSF7M",name:"Flashback",html:()=>`<div class="lab">Flashback · 3 questions</div><h2>From this week</h2>${quiz(QUIZ.flash,'flash')}`},
  {code:"1GSQ2X",name:"The story",html:()=>`<div class="lab">Read and listen</div><h2>The story of a texting ban</h2>${reader('r-intro',INTRO,'intro',{terms:[['access point','any place in government where citizens can try to influence policy'],['vetoed','rejected the bill'],['federal agency','a department that carries out national laws']]})}<h3 style="margin-top:22px">Key words · tap each card</h3>${cards(CARDS)}`},
  {code:"1GSP8D",name:"Passport",html:ppHTML},
- {code:"1GSC5V",name:"Check",html:()=>`<div class="lab">Check · 4 questions</div><h2>Quick check</h2><p>Copy each full answer into your workbook.</p>${quiz(QUIZ.check,'check')}`},
+ {code:"1GSC5V",name:"Check",html:()=>`<div class="lab">Check · 4 questions</div><h2>Quick check</h2><p>Answer each question.</p>${quiz(QUIZ.check,'check')}`},
  {code:"1GSZ3K",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up · end of Unit 1</div><h2>Many doors</h2><p>An informed citizen can say this: <b>because power is divided among national, state, and local governments, citizens have many access points; when one level says no, advocates can try another.</b></p>
    <div class="takeaways"><div><b>🏙️ Local</b>Cities passed ordinances first</div><div><b>🏛️ State</b>Vetoed in 2011, signed in 2017</div><div><b>💵 National</b>An agency rule and grants as a nudge</div></div>
    <p>🏁 That's the end of Unit 1. You've gone from what democracy means, to the founding debates, to the Constitution, to how power is shared. Next up: Unit 2.</p>
-   <div class="canvas"><b>Before you leave:</b> Finish the corresponding workbook pages and record your answers in Canvas: <b>Lesson 27 (Sat) Check-in</b>.</div>`}
+   <div class="canvas"><b>Before you leave:</b> Fill in this lesson's workbook page, then take the check-in in Canvas: <b>Lesson 27 (Sat) Check-in</b>.</div>`}
 ]};
 const REQ={class:[
  ()=>[],
@@ -463,7 +463,7 @@ document.addEventListener('click',e=>{
   if(typeof ONCLICK==='function'){const r0=document.querySelectorAll('.right').length;if(ONCLICK(t)){if(document.querySelectorAll('.right').length>r0)GAME.cheer();return}}
   if(t.dataset.go){if(+t.dataset.go>reach(part))return;step=+t.dataset.go;stopSpeech();render();window.scrollTo({top:0});return}
   if(t.id==='next'&&t.dataset.finish){if(!met(part,step))return;stopSpeech();DONE.add('finished');save();GAME.finish();
-    $('stage').innerHTML=`<div style="text-align:center;padding:48px 12px"><div style="font-size:64px" aria-hidden="true">✅</div><h2>Lesson complete!</h2><p class="big">You finished <b>${esc(document.title)}</b></p><p style="margin:0 auto">Make sure your workbook pages are done and your answers are in Canvas. You can close this tab now.</p>${GAME.summary()}<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn" id="closetab">Close this tab</button><button class="btn ghost" id="reopen">Back to the lesson</button></div><p class="note" id="closenote" hidden style="margin-top:14px">Your browser won't let a page close itself. Close this tab the usual way.</p></div>`;
+    $('stage').innerHTML=`<div style="text-align:center;padding:48px 12px"><div style="font-size:64px" aria-hidden="true">✅</div><h2>Lesson complete!</h2><p class="big">You finished <b>${esc(document.title)}</b></p><p style="margin:0 auto">Make sure this lesson's workbook page is filled in and your check-in is done in Canvas. You can close this tab now.</p>${GAME.summary()}<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn" id="closetab">Close this tab</button><button class="btn ghost" id="reopen">Back to the lesson</button></div><p class="note" id="closenote" hidden style="margin-top:14px">Your browser won't let a page close itself. Close this tab the usual way.</p></div>`;
     $('rail').querySelectorAll('button').forEach(b=>b.classList.add('done'));window.scrollTo({top:0});return}
   if(t.id==='closetab'){window.close();setTimeout(()=>{$('closenote').hidden=false},300);return}
   if(t.id==='reopen'){render();return}

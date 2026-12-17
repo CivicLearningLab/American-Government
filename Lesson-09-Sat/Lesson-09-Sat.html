@@ -369,7 +369,7 @@ function bdStats(){let n=0,r=0,pts=0;const cat=CATS.map(()=>0);BQ.forEach((col,c
 function boardHTML(){
   const st=bdStats(), cur=S.bd.cur, cq=cur?BQ[cur[0]][cur[1]]:null, ans=cur?bdGet(cur[0],cur[1]):null;
   return `<div class="lab">Civics Challenge · ${st.n} of 20 answered</div><h2>Pick a square</h2>
-   <p>Pick any square. Bigger numbers are harder. <b>Your first answer counts</b>, so think before you tap. Color the same square on workbook page 1: green if you got it, red if you missed it.</p>
+   <p>Pick any square. Bigger numbers are harder. <b>Your first answer counts</b>, so think before you tap.</p>
    <div class="scorebar"><span>Points: <b>${st.pts}</b></span><span>Correct: <b>${st.r}</b> / ${st.n}</span></div>
    <div class="board">${CATS.map(c=>`<div class="cat">${c}</div>`).join('')}
    ${PTS.map((p,l)=>CATS.map((_,c)=>{const g=bdGet(c,l),isCur=cur&&cur[0]===c&&cur[1]===l;return `<button class="tile ${g===1?'r':g===0?'w':''} ${isCur?'cur':''}" data-bd="${c},${l}" aria-label="${CATS[c]} for ${p}${g===1?', correct':g===0?', missed':''}">${g===1?'✓':g===0?'✗':p}</button>`}).join('')).join('')}</div>
@@ -388,10 +388,10 @@ function resultsHTML(){
   const best=st.cat.indexOf(Math.max(...st.cat)), worst=st.cat.indexOf(Math.min(...st.cat));
   return `<div class="lab">How you did</div><h2>${st.r} out of 20 · ${st.pts} points</h2><p class="big">${band}</p>
    ${CATS.map((c,i)=>`<div class="catrow"><span>${c}</span><div class="meter"><i style="width:${st.cat[i]*20}%"></i></div><span>${st.cat[i]}/5</span></div>`).join('')}
-   <p>Your strongest category: <b>${CATS[best]}</b>. The one to watch: <b>${CATS[worst]}</b>. Circle both on workbook page 1.</p>
-   ${miss.length?`<h3>Your study list</h3><p>Copy three of these onto the flashcards on workbook page 2.</p><ul class="missed">${miss.map(q=>`<li>${q.q} <b>${q.o[q.a]}</b></li>`).join('')}</ul>`:'<p><b>Perfect board.</b> On page 2, write three questions you think would stump a friend.</p>'}
+   <p>Your strongest category: <b>${CATS[best]}</b>. The one to watch: <b>${CATS[worst]}</b>.</p>
+   ${miss.length?`<h3>Your study list</h3><p>Review these before your check-in.</p><ul class="missed">${miss.map(q=>`<li>${q.q} <b>${q.o[q.a]}</b></li>`).join('')}</ul>`:'<p><b>Perfect board.</b> You got every one.</p>'}
    <p class="note">This score doesn't go in the gradebook. You'll take the same challenge again at the end of the semester and compare.</p>
-   <div class="canvas" style="margin-top:20px"><b>To finish:</b> Finish the corresponding workbook pages and record your answers in Canvas: <b>Lesson 9 (Sat) Check-in</b>.</div>`;
+   <div class="canvas" style="margin-top:20px"><b>To finish:</b> Fill in this lesson's workbook page, then take the check-in in Canvas: <b>Lesson 9 (Sat) Check-in</b>.</div>`;
 }
 const BRAINBREAKS=[{after:3,title:"Are you a good citizen? (1949)",blurb:"In this 1949 classroom film, a whole town honors its \"First Citizen,\" and a reporter shows his checklist for a good citizen. How many of the five do you already do?",src:"Lesson-09-Sat-bb-good-citizen.mp4",poster:"Lesson-09-Sat-bb-good-citizen.jpg",credit:"Are You a Good Citizen? (1949), Coronet Instructional Films. Public domain, via the Prelinger Archives."}];
 const STEPS={class:[
@@ -475,7 +475,7 @@ document.addEventListener('click',e=>{
   if(typeof ONCLICK==='function'){const r0=document.querySelectorAll('.right').length;if(ONCLICK(t)){if(document.querySelectorAll('.right').length>r0)GAME.cheer();return}}
   if(t.dataset.go){if(+t.dataset.go>reach(part))return;step=+t.dataset.go;stopSpeech();render();window.scrollTo({top:0});return}
   if(t.id==='next'&&t.dataset.finish){if(!met(part,step))return;stopSpeech();DONE.add('finished');save();GAME.finish();
-    $('stage').innerHTML=`<div style="text-align:center;padding:48px 12px"><div style="font-size:64px" aria-hidden="true">✅</div><h2>Lesson complete!</h2><p class="big">You finished <b>${esc(document.title)}</b></p><p style="margin:0 auto">Make sure your workbook pages are done and your answers are in Canvas. You can close this tab now.</p>${GAME.summary()}<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn" id="closetab">Close this tab</button><button class="btn ghost" id="reopen">Back to the lesson</button></div><p class="note" id="closenote" hidden style="margin-top:14px">Your browser won't let a page close itself. Close this tab the usual way.</p></div>`;
+    $('stage').innerHTML=`<div style="text-align:center;padding:48px 12px"><div style="font-size:64px" aria-hidden="true">✅</div><h2>Lesson complete!</h2><p class="big">You finished <b>${esc(document.title)}</b></p><p style="margin:0 auto">Make sure this lesson's workbook page is filled in and your check-in is done in Canvas. You can close this tab now.</p>${GAME.summary()}<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn" id="closetab">Close this tab</button><button class="btn ghost" id="reopen">Back to the lesson</button></div><p class="note" id="closenote" hidden style="margin-top:14px">Your browser won't let a page close itself. Close this tab the usual way.</p></div>`;
     $('rail').querySelectorAll('button').forEach(b=>b.classList.add('done'));window.scrollTo({top:0});return}
   if(t.id==='closetab'){window.close();setTimeout(()=>{$('closenote').hidden=false},300);return}
   if(t.id==='reopen'){render();return}
