@@ -233,7 +233,7 @@ addEventListener('DOMContentLoaded',()=>GAME.hud());
 /* ===== TEACHER SETTINGS: fill these in, nothing else needs to change ===== */
 const LESSON = {
   videos: {                 // unlisted YouTube video IDs (the part after watch?v=); leave "" to show a placeholder
-    intro: "",              // "Lesson 2 (Home) Intro" video, plays at Start
+    intro: "5TlRY2OqNC4",            // "Lesson 2 (Home) Intro" video, plays at Start
     recap: ""               // "Lesson 2 (Home) Recap" video, plays at Wrap-up
   },
   audio: {                  // MP3 files saved beside this HTML file; leave "" to use the browser voice
@@ -346,7 +346,7 @@ QUIZ.shelf=[
  {q:"What does Locke call the “proper remedy” for people judging their own cases (§ 13)?",o:["A strong king with total power","Civil government","Revenge","Leaving the community"],a:1,why:"An agreed-on government with fair judges fixes the problem of everyone judging their own fight.",hint:"He names it near the end of the passage."}
 ];
 
-const INTRO = "Last class you started a community on an island and watched it build a government one problem at a time. Tonight, go back one step further. Picture the island on the very first morning, before any meeting, any rules, or anyone in charge. Political thinkers have a name for that: the state of nature. Two English writers imagined it very differently. Thomas Hobbes lived through a bloody civil war. He believed that without a government, life would be one long fight, so people should hand almost all of their power to one strong ruler. John Locke was more hopeful. He believed people are born free and equal, with rights that no ruler gives them and no ruler can rightly take away. For Locke, people create a government by agreement, so it can protect those rights better than they could alone. That agreement is called the social contract. The American founders read Locke closely. Tonight you will make your own deal. What would you hand over to a government, and what would you never give up?";
+const INTRO = "Last class you started a community on an island and watched it build a government one problem at a time. Now go back one step further. Picture the island on the very first morning, before any meeting, any rules, or anyone in charge. Political thinkers have a name for that: the state of nature. Two English writers imagined it very differently. Thomas Hobbes lived through a bloody civil war. He believed that without a government, life would be one long fight, so people should hand almost all of their power to one strong ruler. John Locke was more hopeful. He believed people are born free and equal, with rights that no ruler gives them and no ruler can rightly take away. For Locke, people create a government by agreement, so it can protect those rights better than they could alone. That agreement is called the social contract. The American founders read Locke closely. In this lesson you will make your own deal. What would you hand over to a government, and what would you never give up?";
 
 const HOBBES = "During the time men live without a common power to keep them all in awe, they are in that condition which is called war; and such a war as is of every man against every man. In such condition there is no place for industry, because the fruit thereof is uncertain; and which is worst of all, continual fear, and danger of violent death; and the life of man, solitary, poor, nasty, brutish, and short.";
 const LOCKE1 = "To understand political power right, and derive it from its original, we must consider, what state all men are naturally in, and that is, a state of perfect freedom to order their actions, and dispose of their possessions and persons, as they think fit, within the bounds of the law of nature, without asking leave, or depending upon the will of any other man.";
@@ -401,7 +401,7 @@ window.__BB=BRAINBREAKS;
 const STEPS={
 class:[
  {code:"0AHRNV",name:"Start",html:()=>`<div class="hero"><div><div class="lab">At home · about 45 minutes</div><p class="big">Where does a government's power come from?</p>
-   <p>By the end of tonight you should be able to explain the deal Locke said free people make when they create a government.</p>
+   <p>By the end of this lesson you should be able to explain the deal Locke said free people make when they create a government.</p>
    ${video("intro","Lesson 2 (Home): before anyone is in charge")}</div>
    <div>${island({})}<p class="note" style="margin-top:8px">The island on its very first morning: no rules, no one in charge.</p></div></div>`},
  {code:"0AHBQV",name:"Recap",html:()=>`<div class="lab">Quick recap · last class</div><h2>Last class in one minute</h2><p>Your island community needed a government to do four jobs:</p>
