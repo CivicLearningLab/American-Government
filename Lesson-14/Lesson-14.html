@@ -418,9 +418,7 @@ function ONCLICK(t){
   if(t.id==='feednext'){S.feed={i:s.i+1,ok:false,bad:[]};if(S.feed.i>=POSTS.length)markDone('feed');render();window.scrollTo({top:0});return true}
   if(t.id==='feedreset'){S.feed={i:0,ok:false,bad:[]};render();return true}
 }
-const BRAINBREAKS=[
- {after:6,title:"Four Freedoms, four paintings",blurb:"FDR's speech inspired an artist to paint it.",fact:"In 1943 Norman Rockwell painted the Four Freedoms as four scenes of everyday Americans. The paintings toured the country and helped raise more than $130 million in war bonds.",credit:""}
-];
+const BRAINBREAKS=[{after:6,title:"Four Freedoms, four paintings",blurb:"FDR's speech inspired an artist to paint it.",fact:"In 1943 Norman Rockwell painted the Four Freedoms as four scenes of everyday Americans. The paintings toured the country and helped raise more than $130 million in war bonds.",credit:""},{after:3,title:"“Tear down this wall!” (1987)",blurb:"In Berlin in 1987, President Reagan stood near the wall that divided free West Berlin from Communist East Berlin and challenged the Soviet leader to open it. Two years later, the wall came down.",yt:"WX00QkvK-mQ",credit:"C-SPAN, via YouTube."}];
 const STEPS={class:[
  {code:"1ACS4N",name:"Start",html:()=>`<div class="hero"><div><div class="lab">In class · Unit 1 begins</div><p class="big">What ideas is American government built on?</p><p>By the end of class you should be able to name the five founding ideals, say where each came from, and spot them in real life.</p></div><div>${video("intro","Lesson 14 Intro: the ideas behind it all")}</div></div>`},
  {code:"1ACF7B",name:"Flashback",html:()=>`<div class="lab">Flashback · Unit 0</div><h2>Quick check before Unit 1</h2><p>Three questions from Citizen Basics. Get them right on the first try to start a streak.</p>${quiz(QUIZ.flash,'flash')}`},
