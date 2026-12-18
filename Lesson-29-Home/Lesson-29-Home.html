@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 29 (Home): Draw the Lines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: warm, clear, a little adventurous; seniors, not kids
+   IDEA a field guide to founding a community: each lesson is a page you work through, starting on an island
+   PICTURE the island camp drawn large; it changes (water, cove, wall, store) as students decide
+   COLOUR deep sea teal ground band, sand paper, signal red accent for choices that matter
+   TYPE Libre Franklin (civic signage) + Source Serif 4 for reading
+   LAYOUT top band with title + part switch; step rail left on laptops, dots on phones; one stage card */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6ea,#0e1a1d);--paper:light-dark(#ffffff,#152427);--ink:light-dark(#14211f,#ecf1ee);
+--soft:light-dark(#5a6a66,#a9b9b4);--sea:light-dark(#0d5c63,#0b4a50);--sea2:light-dark(#5fb3b0,#3d8f8c);
+--sand:light-dark(#f1dfb6,#3a3423);--red:light-dark(#c6283a,#ff6b78);--line:light-dark(#e2d8c2,#28393c);
+--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e3f4ea,#173326);--nobg:light-dark(#fbe6e8,#3a1c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,.lab,.rail,.meter,.chip{font-family:"Libre Franklin",system-ui,sans-serif}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--sea2)}
+.top{background:var(--sea);color:#fff;padding:22px max(4vw,16px) 18px}
+.top .meta{font:600 15px "Libre Franklin",sans-serif;opacity:.85;margin-bottom:6px}
+.parts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.parts button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+.parts button[aria-pressed=true]{background:#fff;color:var(--sea);border-color:#fff}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+.rail{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.rail button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;font-size:15px;color:var(--soft)}
+.rail button .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;font-weight:700}
+.rail button.done .n{background:var(--sea2);border-color:var(--sea2);color:#fff}
+.rail button.on{background:var(--paper);color:var(--ink);font-weight:700}
+.rail button.on .n{border-color:var(--red);color:var(--red)}
+.rail button:focus-visible{outline:3px solid var(--red)}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);min-height:520px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{font-weight:700;font-size:16px;border-radius:12px;padding:12px 20px;min-height:44px;cursor:pointer;border:2px solid var(--sea);background:var(--sea);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lab{font-size:14px;font-weight:700;color:var(--red);margin-bottom:6px}
+.note{font-size:15px;color:var(--soft)}
+.slot{border:2px dashed var(--sea2);border-radius:14px;padding:18px;background:color-mix(in srgb,var(--sea2) 8%,transparent)}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b2f33;color:#cfe;display:grid;place-items:center;text-align:center;padding:16px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.scene{width:100%;height:auto;display:block;border-radius:14px}
+.big{font-size:clamp(20px,2.4vw,24px);line-height:1.35;font-weight:600}
+.reader{background:var(--bg);border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
+.reader .s{border-radius:4px;transition:background .2s}
+.reader .s.hl{background:color-mix(in srgb,var(--sea2) 35%,transparent)}
+.player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.player audio{width:min(100%,360px)}
+.q{margin:18px 0 8px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--paper);font-family:"Libre Franklin",sans-serif;font-size:16px;min-height:22px}
+.opt:hover{border-color:var(--sea2)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.picked{border-color:var(--sea2);background:color-mix(in srgb,var(--sea2) 14%,transparent)}
+.opt.wrong{border-color:var(--red);background:var(--nobg)}
+.fb{margin-top:8px;font-size:16px;min-height:1.4em}
+.sim{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.meters{display:grid;gap:8px;margin-top:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sea2);transition:width .5s}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sand);color:var(--ink);margin:0 6px 6px 0}
+.outcome{border-left:4px solid var(--red);padding:10px 14px;background:var(--bg);border-radius:0 10px 10px 0;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.card{cursor:pointer;border:2px solid var(--line);border-radius:14px;padding:16px;min-height:150px;background:var(--bg);display:flex;flex-direction:column;justify-content:center;font-family:"Libre Franklin",sans-serif}
+.card .t{font-size:20px;font-weight:800}
+.card .d{display:none;font-family:"Source Serif 4",serif;font-size:16px}
+.card.flip{background:var(--paper);border-color:var(--sea2)}
+.card.flip .t{font-size:15px;color:var(--sea2)}
+.card.flip .d{display:block}
+.sortq{font:800 22px "Libre Franklin",sans-serif;margin:8px 0 14px;min-height:2.4em}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;font-size:15px}
+.tally div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.tally ul{margin:4px 0 0;padding-left:18px}
+.ps{margin:14px 0;padding:18px 20px 16px;border-radius:6px;background:light-dark(#f6ecd2,#2e2718);border:1px solid light-dark(#d9c49a,#5a4b2e);box-shadow:inset 0 0 0 4px light-dark(#fbf4e2,#262013)}
+.pslab{font:800 13px "Libre Franklin",sans-serif;color:light-dark(#7a4b12,#e7c27d);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.oa .pslab::before{clip-path:none;border-radius:50%;width:16px;height:16px;box-shadow:inset 0 0 0 4px light-dark(#f6ecd2,#2e2718)}
+.pslab::before{content:"";width:18px;height:22px;background:currentColor;clip-path:polygon(0 0,70% 0,100% 25%,100% 100%,0 100%)}
+.ps .reader{background:transparent;border:0;padding:4px 0 0 0;font-size:19px;font-style:italic;line-height:1.6}
+.ps .reader::before{content:"\201C";font:700 54px/0 "Source Serif 4",serif;color:light-dark(#b0864a,#c9a465);vertical-align:-.42em;margin-right:4px}
+.ps .reader::after{content:"\201D";font:700 54px/0 "Source Serif 4",serif;color:light-dark(#b0864a,#c9a465);vertical-align:-.42em;margin-left:2px}
+.ps figcaption{margin-top:10px;font:600 15px "Libre Franklin",sans-serif}
+.ps figcaption .cite{margin:4px 0 0;font-weight:400}
+blockquote{margin:0;padding:18px 20px;background:var(--sand);border-radius:14px;font-size:19px;line-height:1.5}
+.cite{font-size:14px;color:var(--soft);margin-top:8px}
+.gloss{border-bottom:2px dotted var(--sea2);cursor:help}
+.tip{display:block;font:15px "Libre Franklin",sans-serif;color:var(--sea2);margin-top:4px}
+textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.takeaways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
+.takeaways div{background:var(--bg);border-radius:14px;padding:16px;border-top:6px solid var(--sea2)}
+.takeaways b{font:800 18px "Libre Franklin",sans-serif;display:block;margin-bottom:4px}
+.canvas{background:var(--sea);color:#fff;border-radius:14px;padding:16px 18px;font-family:"Libre Franklin",sans-serif}
+.gate{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font:600 15px "Libre Franklin",sans-serif}
+.gate ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.gate li::before{content:"\25CB";display:inline-block;width:1.4em;color:var(--red)}
+.gate li.ok{color:var(--soft)}.gate li.ok::before{content:"\2713";color:var(--ok)}
+.gate.all{border-color:var(--ok);background:var(--okbg)}
+.rail button:disabled{opacity:.45;cursor:not-allowed}
+.check{display:flex;gap:10px;align-items:center;font:600 16px "Libre Franklin",sans-serif;margin-top:14px;cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--sea)}
+.code{position:fixed;right:10px;bottom:8px;font:600 12px "Libre Franklin",monospace;letter-spacing:.06em;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 7px;z-index:5;user-select:all}
+.osx{margin:14px 0;padding:18px 20px;border-radius:10px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--sea2)}
+.oslab{font:800 13px "Libre Franklin",sans-serif;color:var(--sea2);margin-bottom:8px}
+.osr p{margin:0 0 12px}
+.osx figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.deeper summary{cursor:pointer;font:700 16px "Libre Franklin",sans-serif;color:var(--sea2);min-height:44px;display:flex;align-items:center}
+.ktw{position:relative;display:inline}
+.kt{all:unset;cursor:pointer;font-weight:600;border-bottom:2px solid var(--sea2);border-radius:3px;padding:0 2px;transition:background .4s,color .4s}
+.kt.lit{background:color-mix(in srgb,var(--red) 18%,transparent);border-color:var(--red)}
+.kt:focus-visible{outline:3px solid var(--red)}
+.kdef{position:absolute;left:0;top:1.6em;z-index:6;width:max-content;max-width:min(280px,70vw);background:var(--ink);color:var(--bg);font:500 15px/1.4 "Libre Franklin",sans-serif;padding:10px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dots{display:none}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.rail{display:none}.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--red)}.dots i.done{background:var(--sea2)}}
+@media(max-width:700px){.hero,.sim{grid-template-columns:minmax(0,1fr)}.bins,.tally{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--sea:light-dark(#3d2c5a,#261a3a);--sea2:light-dark(#8a6bbf,#b9a0e6)} .mapwrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:340px}.cell{all:unset;cursor:pointer;aspect-ratio:1;border-radius:10px;border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 13px "Libre Franklin",sans-serif;background:var(--paper)}.cell .v{font-size:22px;line-height:1}.cell:focus-visible{outline:3px solid var(--red)}.pens{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pen{all:unset;cursor:pointer;padding:8px 12px;border-radius:10px;border:3px solid var(--line);font:800 14px "Libre Franklin",sans-serif}.pen.on{outline:3px solid var(--ink);outline-offset:1px}.dA{background:#ffd6a5}.dB{background:#bde0fe}.dC{background:#caffbf}.dD{background:#ffc6ff}.dE{background:#fdffb6}@media(prefers-color-scheme:dark){.dA,.dB,.dC,.dD,.dE{color:#14211f}}.goal{border-radius:14px;border:2px solid var(--sea2);padding:12px 14px;background:color-mix(in srgb,var(--sea2) 10%,transparent)}.res{font:700 14px/1.6 "Libre Franklin",sans-serif}.steps3{display:flex;gap:6px;margin:8px 0}.steps3 span{flex:1;text-align:center;padding:6px;border-radius:10px;border:2px solid var(--line);font:800 12px "Libre Franklin",sans-serif}.steps3 .ok{background:var(--sea2);color:#fff;border-color:var(--sea2)}.brief{border-radius:14px;border:2px solid var(--line);padding:12px 14px;margin:8px 0;font:500 15px/1.5 "Libre Franklin",sans-serif}.brief b{display:block;font-size:16px}@media(max-width:700px){.mapwrap{grid-template-columns:1fr}}
+.rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.dsec{margin:14px 0 20px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.dsec figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- ===== Citizen Basics game layer: XP, levels, streaks, badges, brain breaks. Shared by every lesson. ===== -->
+<style>
+#hud{position:fixed;top:10px;right:10px;z-index:50;display:flex;align-items:center;gap:8px;background:light-dark(rgba(255,255,255,.94),rgba(20,30,32,.94));color:var(--ink,#222);border:1px solid var(--line,#ddd);border-radius:999px;padding:6px 8px 6px 12px;font:700 13px "Libre Franklin",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+#hud .lv{white-space:nowrap}#hud .bar{width:84px;height:8px;border-radius:6px;background:var(--line,#ddd);overflow:hidden}#hud .bar i{display:block;height:100%;background:linear-gradient(90deg,#f5b700,#f08a24);transition:width .5s}
+#hud .xp{min-width:52px;text-align:right}#hud .st{color:#e8590c}#hud button{all:unset;cursor:pointer;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:15px}#hud button:focus-visible{outline:2px solid var(--red,#c00)}
+.gpop{position:fixed;z-index:60;pointer-events:none;font:800 18px "Libre Franklin",sans-serif;color:#e8890c;text-shadow:0 1px 0 #fff,0 0 8px rgba(255,255,255,.8);animation:gup 1.1s ease-out forwards}
+@keyframes gup{0%{opacity:0;transform:translate(-50%,0) scale(.7)}15%{opacity:1;transform:translate(-50%,-8px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-56px) scale(1)}}
+.gbit{position:fixed;z-index:59;pointer-events:none;font-size:18px;animation:gbit .9s ease-out forwards}
+@keyframes gbit{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}
+.gtoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:61;background:#1d2b2e;color:#fff;border-radius:14px;padding:12px 18px;font:700 15px "Libre Franklin",sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center;animation:gin .35s ease-out}
+.gtoast button{all:unset;cursor:pointer;background:#f5b700;color:#222;border-radius:10px;padding:6px 12px}
+@keyframes gin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.gmodal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;animation:gfade .25s}
+.gmodal .box{background:var(--paper,#fff);color:var(--ink,#222);border-radius:18px;max-width:640px;width:100%;padding:22px;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.4)}
+.gmodal .big{font-size:56px;line-height:1.1}.gmodal h2{margin:8px 0}.gmodal video,.gmodal iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+@keyframes gfade{from{opacity:0}to{opacity:1}}
+.gsum{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}.gsum div{border:2px solid var(--line,#ddd);border-radius:14px;padding:10px 16px;font:700 15px "Libre Franklin",sans-serif}.gsum b{display:block;font-size:24px}
+.gbadges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.gbadges span{border-radius:999px;padding:4px 12px;background:light-dark(#fff4d6,#3a3218);font:700 13px "Libre Franklin",sans-serif}.gbadges span.off{opacity:.35;filter:grayscale(1)}
+.gtime{display:inline-block;margin-left:8px;font:700 12px "Libre Franklin",sans-serif;color:var(--muted,#777);vertical-align:middle}
+@media(max-width:620px){#hud{top:auto;bottom:10px;right:10px}#hud .bar{width:56px}}
+@media(prefers-reduced-motion:reduce){.gpop,.gtoast,.gmodal{animation:none}.gbit{display:none}}
+</style>
+<script>
+const GAME=(()=>{
+  const LK='L29H', SK='cb-game-v1';
+  const LEVELS=[[0,'Resident','🏠'],[150,'Neighbor','🤝'],[400,'Citizen','🪪'],[750,'Voter','🗳️'],[1200,'Juror','⚖️'],[1800,'Volunteer','🙋'],[2600,'Council Member','🏛️'],[3600,'Mayor','🏙️'],[4800,'State Representative','⭐'],[6200,'State Senator','🌟'],[8000,'Governor','🤠'],[10000,'Member of Congress','🦅'],[12500,'U.S. Senator','🏛️'],[15500,'Justice','👩‍⚖️'],[19000,'President','🇺🇸'],[23000,'Founder','📜']];
+  const BADGES={first:['🎓','First lesson finished'],five:['📚','Five lessons finished'],ten:['🏅','Ten lessons finished'],flawless:['💎','Flawless: a lesson with no wrong answers'],streak10:['🔥','Hot streak: 10 right in a row'],cards50:['🃏','Card shark: 50 word cards flipped'],breaks3:['🧠','Brain breaker: 3 brain breaks opened']};
+  let G={xp:0,streak:0,best:0,cards:0,breaks:0,sound:true,badges:[],L:{}};
+  try{Object.assign(G,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
+  const me=()=>G.L[LK]||(G.L[LK]={k:[],miss:0,xp:0,fin:false,bb:[]});
+  const save=()=>{try{localStorage.setItem(SK,JSON.stringify(G))}catch(e){}};
+  const lv=x=>{let i=0;while(i<LEVELS.length-1&&x>=LEVELS[i+1][0])i++;return i};
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let X=innerWidth/2,Y=innerHeight/2;
+  addEventListener('pointerdown',e=>{X=e.clientX;Y=e.clientY},true);
+  let AC=null;
+  function tone(notes){if(!G.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;notes.forEach(([f,d,s],i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+s);g.gain.linearRampToValueAtTime(.09,t+s+.015);g.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(g).connect(AC.destination);o.start(t+s);o.stop(t+s+d+.05)})}catch(e){}}
+  let lastC=0;const chime=()=>{lastC=Date.now();tone([[784,.18,0],[1175,.28,.08]])};
+  const fanfare=()=>tone([[523,.2,0],[659,.2,.12],[784,.2,.24],[1047,.5,.36]]);
+  function pop(text,x=X,y=Y){const d=document.createElement('div');d.className='gpop';d.textContent=text;d.style.left=x+'px';d.style.top=(y-18)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1150)}
+  function burst(n=10,x=X,y=Y,set='⭐✨🎉💫'){if(reduce())return;const em=[...set];for(let i=0;i<n;i++){const b=document.createElement('span');b.className='gbit';b.textContent=em[i%em.length];const a=Math.random()*Math.PI*2,r=40+Math.random()*70;b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--dx',Math.cos(a)*r+'px');b.style.setProperty('--dy',Math.sin(a)*r-20+'px');b.style.setProperty('--r',(Math.random()*120-60)+'deg');document.body.appendChild(b);setTimeout(()=>b.remove(),950)}}
+  function toast(html,ms=3200){document.querySelectorAll('.gtoast').forEach(t=>t.remove());const t=document.createElement('div');t.className='gtoast';t.setAttribute('role','status');t.innerHTML=html;document.body.appendChild(t);if(ms)setTimeout(()=>t.remove(),ms);return t}
+  function modal(html){const m=document.createElement('div');m.className='gmodal';m.innerHTML=`<div class="box" role="dialog" aria-modal="true">${html}<p style="margin-top:14px"><button class="btn" data-gclose>Back to the lesson</button></p></div>`;m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-gclose]')){m.querySelectorAll('video,audio').forEach(v=>v.pause());m.remove()}});document.body.appendChild(m);m.querySelector('[data-gclose]').focus();return m}
+  function hud(){let h=document.getElementById('hud');if(!h){h=document.createElement('div');h.id='hud';document.body.appendChild(h)}
+    const i=lv(G.xp),[a,name,ic]=LEVELS[i],nx=LEVELS[i+1],pct=nx?Math.round(100*(G.xp-a)/(nx[0]-a)):100;
+    h.innerHTML=`<span class="lv" title="Level ${i+1}: ${name}">${ic} Lv ${i+1}</span><span class="bar" title="${nx?`${nx[0]-G.xp} XP to ${nx[1]}`:'Top level!'}"><i style="width:${pct}%"></i></span><span class="xp">${G.xp} XP</span>${G.streak>=2?`<span class="st" title="Right on the first try, in a row">🔥${G.streak}</span>`:''}<button data-gme title="My level and badges" aria-label="My level and badges">🏆</button><button data-gsnd title="Sound ${G.sound?'on':'off'}" aria-label="Sound ${G.sound?'on':'off'}">${G.sound?'🔊':'🔇'}</button>`}
+  function badge(id){if(G.badges.includes(id))return;G.badges.push(id);save();const [ic,l]=BADGES[id];setTimeout(()=>{toast(`<span style="font-size:26px">${ic}</span> Badge earned: ${l}`,4200);fanfare()},900)}
+  function add(n,label){if(!n)return;const before=lv(G.xp);G.xp+=n;me().xp+=n;save();pop(`+${n} XP${label?' '+label:''}`);hud();
+    const after=lv(G.xp);if(after>before){const [,name,ic]=LEVELS[after];setTimeout(()=>{fanfare();burst(24,innerWidth/2,innerHeight/2,'🎉⭐🎊✨');modal(`<div class="big">${ic}</div><h2>Level up!</h2><p class="big" style="font-size:20px">You're now <b>Level ${after+1}: ${name}</b></p>`)},700)}}
+  const val=k=>/^[qp]:/.test(k)?10:/^card:/.test(k)?2:/^(audio|video|read):/.test(k)?5:/^sort:/.test(k)?20:k==='finished'?0:30;
+  const missed=new Set();
+  return {
+    done(k){const L=me();if(L.k.includes(k))return;L.k.push(k);let n=val(k),label='';
+      if(/^[qp]:/.test(k)){if(!missed.has(k)){n+=5;G.streak++;G.best=Math.max(G.best,G.streak);label=G.streak>=3?`· 🔥${G.streak}`:'';
+          if([3,5,10,15,20].includes(G.streak)){const sv=G.streak;setTimeout(()=>{toast(`🔥 ${sv} in a row! +${sv} bonus XP`);add(sv,'· streak')},650)}
+          if(G.streak>=10)badge('streak10')}
+        chime();burst(8)}
+      else if(/^card:/.test(k)){G.cards++;if(G.cards>=50)badge('cards50')}
+      else if(/^(sort|audio|video)/.test(k)||val(k)===30){chime();burst(12)}
+      save();add(n,label)},
+    miss(k){if(k)missed.add(k);me().miss++;G.streak=0;save();hud()},
+    cheer(){if(Date.now()-lastC<400)return;chime();burst(6)},
+    toggleSound(){G.sound=!G.sound;save();hud();if(G.sound)chime()},
+    finish(){const L=me();if(L.fin)return;L.fin=true;save();add(50,'· lesson done');fanfare();burst(30,innerWidth/2,innerHeight/3,'🎉🎊⭐✨🏆');
+      const n=Object.values(G.L).filter(l=>l.fin).length;badge('first');if(n>=5)badge('five');if(n>=10)badge('ten');
+      if(L.miss===0){setTimeout(()=>add(25,'· flawless'),900);badge('flawless')}},
+    summary(){const L=me(),i=lv(G.xp),[,name,ic]=LEVELS[i];return `<div class="gsum"><div><b>+${L.xp}</b>XP this lesson</div><div><b>${ic} ${i+1}</b>${name}</div><div><b>${G.xp}</b>total XP</div><div><b>🔥${G.best}</b>best streak</div></div><div class="gbadges">${Object.entries(BADGES).map(([id,[b,l]])=>`<span class="${G.badges.includes(id)?'':'off'}" title="${l}">${b} ${l.split(':')[0]}</span>`).join('')}</div>`},
+    /* brain breaks: lesson may define BRAINBREAKS=[{after:stepIndex, title, blurb, src|yt, credit}] -> unlocks once step `after` is complete */
+    step(stepIdx,ok){const BB=window.__BB;if(!BB||!ok)return;const L=me();BB.forEach((b,i)=>{if(b.after===stepIdx&&!L.bb.includes(i)){L.bb.push(i);save();setTimeout(()=>{const t=toast(`🎁 Brain break unlocked! <button data-gbb="${i}">Open it</button>`,9000);fanfare()},500)}})},
+    openBreak(i){const b=(window.__BB||[])[i];if(!b)return;const media=b.src?`<video controls playsinline preload="metadata" src="${b.src}" ${b.poster?`poster="${b.poster}"`:''}></video>`:b.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${b.yt}?rel=0" title="${b.title}" allow="encrypted-media" allowfullscreen></iframe>`:'';
+      modal(`<div class="lab">🎁 Brain break</div><h2>${b.title}</h2><p>${b.blurb||''}</p>${media}${b.fact?`<p class="big" style="font-size:18px">${b.fact}</p>`:''}<p class="note">${b.credit||''}</p>`);
+      const L=me(),k='bb:'+i;if(!L.k.includes(k)){L.k.push(k);G.breaks++;save();add(10,'· brain break');if(G.breaks>=3)badge('breaks3')}},
+    me(){const i=lv(G.xp),[,name,ic]=LEVELS[i],nx=LEVELS[i+1];modal(`<div class="big">${ic}</div><h2>Level ${i+1}: ${name}</h2><p>${G.xp} XP${nx?` · ${nx[0]-G.xp} XP to ${nx[2]} ${nx[1]}`:' · Top level!'}</p>${this.summary()}<p class="note">Earn XP by answering questions (bonus for getting it on the first try), flipping word cards, listening to sources, finishing activities, and finishing lessons. Your XP follows you from lesson to lesson.</p>`)},
+    hud, time(el){/* rough minutes for a screen: reading at ~150 wpm plus 20 s per question */const w=(el.innerText||'').split(/\s+/).length,q=el.querySelectorAll('.qb').length;return Math.max(1,Math.round(w/150+q/3))}
+  };
+})();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gsnd],[data-gme],[data-gbb]');if(!b)return;e.stopPropagation();
+  if(b.hasAttribute('data-gsnd'))GAME.toggleSound();
+  if(b.hasAttribute('data-gme'))GAME.me();
+  if(b.hasAttribute('data-gbb')){b.closest('.gtoast')?.remove();GAME.openBreak(+b.dataset.gbb)}},true);
+addEventListener('DOMContentLoaded',()=>GAME.hud());
+</script>
+<!-- ===== end game layer ===== -->
+
+<header class="top">
+  <div class="meta" id="meta">Unit 2 · The Three Branches · Lesson 29 (Home)</div><form id="unlock" hidden style="margin:6px 0"><input id="ucode" type="password" aria-label="Teacher code" style="font-size:16px;padding:6px 10px;border-radius:8px;border:0"> <button class="btn ghost" style="color:#fff;border-color:#fff;min-height:36px;padding:6px 12px">Unlock</button> <button type="button" id="ureset" class="btn ghost" style="color:#fff;border-color:#fff;min-height:36px;padding:6px 12px">Reset my progress</button></form>
+  <h1>Draw the lines</h1>
+  
+</header>
+<div class="wrap">
+  <nav class="rail" id="rail" aria-label="Steps"></nav>
+  <main>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <section class="stage" id="stage" aria-live="polite"></section>
+  </main>
+</div>
+
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+
+function video(k,label){const id=LESSON.videos[k];return `<div class="video">${id?`<iframe data-vk="${k}" src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0&enablejsapi=1" title="${esc(label)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`:`<div><b style="font:800 18px Libre Franklin">Teacher video</b><br><span class="note" style="color:#cfe">${esc(label)}</span></div>`}</div>`}
+/* ---------- island scene (SVG) ---------- */
+/* ---------- read-aloud: MP3 if provided, otherwise browser voice with sentence highlight ---------- */
+function reader(id, text, audioKey, opt){
+  const sents = text.match(/(?:\b(?:No|Mr|Mrs|Dr|St)\.\s|[^.!?])+[.!?]+["”’]?\s*/g) || [text];
+  const tu=new Set(), tm=(h)=>{((opt&&opt.terms)||[]).forEach(([t,d],k)=>{if(tu.has(k))return;const re=new RegExp('\\b'+t.replace(/[-]/g,'\\-')+'\\b','i');const m=h.match(re);if(!m)return;tu.add(k);h=h.replace(re,`<span class="ktw"><button class="kt" data-kt="${k}">${m[0]}</button><span class="kdef" hidden><b>${esc(t)}</b>: ${esc(d)}</span></span>`)});return h};
+  const sp=i=>`<span class="s" data-i="${i}">${tm(esc(sents[i]))}</span>`;
+  let body=sents.map((s,i)=>sp(i)).join('');
+  if(opt&&opt.list){ tu.clear(); /* opt.list = [[sentence idx,...],...], opt.labels = [html,...]: render those sentences as a bulleted list */
+    const first=opt.list[0][0], last=opt.list[opt.list.length-1].slice(-1)[0], r=(a,b)=>Array.from({length:Math.max(0,b-a)},(_,k)=>sp(a+k)).join('');
+    body=`<p style="margin:0 0 8px">${r(0,first)}</p><ul class="rlist">${opt.list.map((g,j)=>`<li>${opt.labels&&opt.labels[j]?`<b class="rlab">${opt.labels[j]}</b> `:''}${g.map(sp).join('')}</li>`).join('')}</ul><p style="margin:8px 0 0">${r(last+1,sents.length)}</p>`;
+  }
+  const mp3 = LESSON.audio[audioKey];
+  return `<div class="player">${mp3?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${audioKey}" src="${esc(mp3)}"></audio>`:
+    `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
+    <div class="reader" id="${id}">${body}</div>`;
+}
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
+function source(id,text,ak,who,work,date,fc,link){
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
+}
+function paraReader(id,text,ak){
+  const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
+  const body=text.split(/\n\s*\n/).map(pa=>`<p>${(pa.match(/(?:\b(?:No|Mr|Mrs|Dr|St)\.\s|[^.!?])+[.!?]+["\u201d\u2019)]?\s*/g)||[pa]).map(s=>{
+    let html=esc(s);
+    KEYTERMS.forEach(([t,d],k)=>{if(used.has(k))return;const re=new RegExp('\\b'+t.replace(/[-]/g,'\\-')+'\\b','i');const m=html.match(re);if(!m)return;used.add(k);
+      const at=pos+s.indexOf(m[0]);
+      html=html.replace(re,`<span class="ktw"><button class="kt" data-kt="${k}" data-at="${at}">${m[0]}</button><span class="kdef" hidden><b>${esc(t)}</b>: ${esc(d)}</span></span>`)});
+    const out=`<span class="s" data-i="${n++}" data-c0="${pos}">${html}</span>`; pos+=s.length; return out}).join('')}</p>`).join('');
+  return `<div class="player">${mp3?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${ak}" data-sync="${id}" data-len="${pos}" src="${esc(mp3)}"></audio>`:`<button class="btn" data-say="${id}" data-ak="${ak}" data-voice="female">\u25b6 Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div><p class="note" style="margin:0 0 8px">Key words light up as you listen. Tap any of them for a quick definition.</p><div class="reader osr" id="${id}">${body}</div>`;
+}
+function speak(id,ak){
+  if(!('speechSynthesis' in window)){alert0('This browser cannot read aloud. Read along on your own.');return}
+  speechSynthesis.cancel();
+  const spans=[...$(id).querySelectorAll('.s')];
+  const voices=speechSynthesis.getVoices();
+  const fem=($(id).dataset.voice||document.querySelector(`[data-say="${id}"]`)?.dataset.voice)==='female';
+  const F=/Samantha|Victoria|Karen|Moira|Tessa|Serena|Allison|Ava|Susan|Zira|Aria|Jenny|Michelle|Female|Google US English/i;
+  const v=(fem&&(voices.find(v=>/^en/.test(v.lang)&&v.localService&&F.test(v.name))||voices.find(v=>/^en/.test(v.lang)&&F.test(v.name))))||voices.find(v=>/Google US English/.test(v.name))||voices.find(v=>/en-US/.test(v.lang)&&/Natural|Samantha|Aria|Jenny/.test(v.name))||voices.find(v=>/^en/.test(v.lang));
+  spans.forEach((sp,i)=>{const u=new SpeechSynthesisUtterance(sp.textContent);if(v)u.voice=v;u.rate=.97;
+    u.onstart=()=>{spans.forEach(x=>x.classList.remove('hl'));sp.classList.add('hl');sp.querySelectorAll('.kt').forEach(b=>b.classList.add('lit'))};
+    u.onend=()=>{if(i===spans.length-1){sp.classList.remove('hl');markDone('audio:'+ak)}};speechSynthesis.speak(u)});
+}
+function alert0(m){const f=document.createElement('p');f.className='note';f.textContent=m;$('stage').prepend(f)}
+
+/* ---------- quiz block (retry until right) ---------- */
+function quiz(qs, key){
+  return qs.map((q,qi)=>`<div class="qb" data-q="${key}-${qi}"><p class="q">${qi+1}. ${q.q}</p><div class="opts">${q.o.map((o,oi)=>{const d=DONE.has(`q:${key}-${qi}`);return `<button class="opt ${d&&oi===q.a?'right':''}" data-qk="${key}" data-qi="${qi}" data-oi="${oi}" ${d?'disabled':''}>${o}</button>`}).join('')}</div><div class="fb" id="fb-${key}-${qi}">${DONE.has(`q:${key}-${qi}`)?`<b style="color:var(--ok)">Yes.</b> ${q.why}`:''}</div></div>`).join('');
+}
+const QUIZ = {};
+function answer(btn){
+  const q=QUIZ[btn.dataset.qk][+btn.dataset.qi], oi=+btn.dataset.oi, fb=$(`fb-${btn.dataset.qk}-${btn.dataset.qi}`);
+  if(oi===q.a){btn.classList.add('right');btn.parentNode.querySelectorAll('.opt').forEach(b=>b.disabled=true);fb.innerHTML=`<b style="color:var(--ok)">Yes.</b> ${q.why}`;markDone(`q:${btn.dataset.qk}-${btn.dataset.qi}`)}
+  else{GAME.miss(`q:${btn.dataset.qk}-${btn.dataset.qi}`);btn.classList.add('wrong');fb.innerHTML=`<b style="color:var(--red)">Not quite.</b> ${q.hint||'Try another answer.'}`}
+}
+/* ---------- reusable pieces ---------- */
+/* original historical audio: origAudio(key, {src:"file or https URL .mp3" | yt:"YouTube id", who, what, date, intro, transcript, credit, link})
+   gate key: 'audio:'+key (mp3) or 'video:'+key (YouTube). No file yet -> transcript shown with a note. */
+function origAudio(k,o){
+  const vid=o.src&&/\.mp4$/i.test(o.src);
+  const media=vid?`<video controls preload="metadata" playsinline controlslist="noplaybackrate nodownload" data-ak="${k}" src="${esc(o.src)}" ${o.poster?`poster="${esc(o.poster)}"`:""} style="width:100%;max-width:640px;border-radius:10px;background:#000;display:block"></video>`:o.src?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${k}" src="${esc(o.src)}"></audio>`:o.yt?`<div class="video" style="max-width:560px"><iframe data-vk="${k}" src="https://www.youtube-nocookie.com/embed/${esc(o.yt)}?rel=0&enablejsapi=1" title="${esc(o.what)}" allow="encrypted-media" allowfullscreen></iframe></div>`:`<p class="note">Recording coming soon. Read the transcript for now.</p>`;
+  return `<figure class="ps oa"><div class="pslab">Original ${vid?'video':'audio'} · ${o.date}</div><p style="font:600 16px 'Libre Franklin',sans-serif;margin:0 0 10px">${o.intro}</p>${media}
+   <details class="deeper" ${o.src||o.yt?'':'open'}><summary>Transcript</summary><div class="reader" style="font-style:italic">${o.transcript}</div></details>
+   <figcaption>— ${o.who}, ${o.what}, ${o.date}<p class="cite">${o.credit||''} ${o.link?`<a href="${o.link}" target="_blank" rel="noopener">Source</a>`:''}</p></figcaption></figure>`;
+}
+
+const S={sorts:{}};
+/* flip cards: CARDS=[{t,d}] ; workbook fill-in prompt is lesson text */
+function cards(list){return `<div class="cards">${list.map((c,i)=>`<button class="card ${DONE.has('card:'+i)?'flip':''}" data-card="${i}"><span class="t">${c.t}</span><span class="d">${c.d}</span></button>`).join('')}</div>`}
+/* sorter: items=[[text,binKey,why]], bins=[[key,label]] ; done key = 'sort:'+key */
+function sorter(key,items,bins,doneMsg,wrongMsg){
+  const s=S.sorts[key]||(S.sorts[key]={i:0,placed:{}}), done=s.i>=items.length, cur=items[s.i];
+  return `${done?`<p class="big">${doneMsg||'All sorted.'}</p>`:`<div class="sortq">${cur[0]}</div><div class="bins" style="grid-template-columns:repeat(${bins.length===6?3:Math.min(bins.length,4)},minmax(0,1fr))">${bins.map(([k,l])=>`<button class="opt" data-sk="${key}" data-bin="${k}">${l}</button>`).join('')}</div><div class="fb" id="sfb-${key}">${s.last?`<b style="color:var(--ok)">Right.</b> ${s.last}`:''}</div>`}
+   <div class="tally" style="grid-template-columns:repeat(${bins.length===6?3:Math.min(bins.length,4)},minmax(0,1fr))">${bins.map(([k,l])=>`<div><b>${l}</b><ul>${(s.placed[k]||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+   ${done?`<button class="btn ghost" data-sreset="${key}" style="margin-top:14px">Sort again</button>`:''}`;
+}
+const SORTS={}; /* lesson registers: SORTS[key]={items,wrong} */
+function readCheck(){return `<label class="check"><input type="checkbox" id="readck" ${DONE.has('read:textbook')?'checked disabled':''}> I read the whole reading</label>`}
+
+/* ==== LESSON CONTENT ==== */
+//@title Lesson 29 (Home): Draw the Lines
+//@meta Unit 2 · The Three Branches · Lesson 29 (Home)
+//@h1 Draw the lines
+//@key L29H
+//@css :root{--sea:light-dark(#3d2c5a,#261a3a);--sea2:light-dark(#8a6bbf,#b9a0e6)} .mapwrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:340px}.cell{all:unset;cursor:pointer;aspect-ratio:1;border-radius:10px;border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 13px "Libre Franklin",sans-serif;background:var(--paper)}.cell .v{font-size:22px;line-height:1}.cell:focus-visible{outline:3px solid var(--red)}.pens{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pen{all:unset;cursor:pointer;padding:8px 12px;border-radius:10px;border:3px solid var(--line);font:800 14px "Libre Franklin",sans-serif}.pen.on{outline:3px solid var(--ink);outline-offset:1px}.dA{background:#ffd6a5}.dB{background:#bde0fe}.dC{background:#caffbf}.dD{background:#ffc6ff}.dE{background:#fdffb6}@media(prefers-color-scheme:dark){.dA,.dB,.dC,.dD,.dE{color:#14211f}}.goal{border-radius:14px;border:2px solid var(--sea2);padding:12px 14px;background:color-mix(in srgb,var(--sea2) 10%,transparent)}.res{font:700 14px/1.6 "Libre Franklin",sans-serif}.steps3{display:flex;gap:6px;margin:8px 0}.steps3 span{flex:1;text-align:center;padding:6px;border-radius:10px;border:2px solid var(--line);font:800 12px "Libre Franklin",sans-serif}.steps3 .ok{background:var(--sea2);color:#fff;border-color:var(--sea2)}.brief{border-radius:14px;border:2px solid var(--line);padding:12px 14px;margin:8px 0;font:500 15px/1.5 "Libre Franklin",sans-serif}.brief b{display:block;font-size:16px}@media(max-width:700px){.mapwrap{grid-template-columns:1fr}}
+const LESSON = {
+  videos: { intro: "", recap: "" },   // Tyler's "Lesson 29 (Home) Intro" and "Recap" YouTube IDs go here (slots show until then; not gated while empty)
+  audio: {
+    intro: "Lesson-29-Home.mp3",          // Quentin: who draws the lines?
+    shaw: "Lesson-29-Home-shaw.mp3",      // Christopher: O'Connor, Shaw v. Reno
+    //MISSING pw_shaw: "Lesson-29-Home-plain-shaw.mp3",   // Earl: In plain words
+    //MISSING reading1: "Lesson-29-Home-reading-1.mp3",   // Hope: main reading, part 1
+    //MISSING reading2: "Lesson-29-Home-reading-2.mp3"    // Hope: main reading, part 2
+  },
+  unlockCode: "civics"
+};
+const IMG_HAVE=["Lesson-29-Home-gerrymander.jpg", "Lesson-29-Home-oconnor.jpg", "Lesson-29-Home-supreme-court.jpg", "Lesson-29-Home-texas-capitol.jpg"];
+function PIC(f,alt,cap,cr){return IMG_HAVE.includes(f)?pic(f,alt,cap,cr):`<div class="slot" style="margin:12px 0 18px"><b>🖼️ Image slot</b> · ${alt}<br><span class="note">${cap}</span></div>`}
+QUIZ.recap=[
+ {q:"How many voting members does the House of Representatives have?",o:["100","270","435","538"],a:2,why:"Fixed by law in 1929. (Lesson 28)",hint:"The big chamber."},
+ {q:"Which chamber holds impeachment trials?",o:["The House","The Senate","The Supreme Court","The cabinet"],a:1,why:"Two-thirds of senators must vote to remove. (Lesson 28)",hint:"The House brings the charges."},
+ {q:"What did the Seventeenth Amendment do?",o:["Let voters elect senators directly","Created the House","Set the House at 435","Gave the vote to 18-year-olds"],a:0,why:"Ratified in 1913. (Lesson 28)",hint:"Before 1913, state legislatures chose senators."},
+ {q:"In Federalist No. 62, a senate “doubles the security to the people” because…",o:["Two separate bodies must agree before anything passes","It has two leaders","Senators serve two terms","It meets twice a year"],a:0,why:"“the concurrence of two distinct bodies.” (Lesson 28)",hint:"Concurrence means agreement."},
+ {q:"Federalism means…",o:["All power belongs to the national government","Power is divided between the national government and the states","Only states can make laws","Judges run the government"],a:1,why:"(Lessons 11 and 24)",hint:"Two levels of government."}
+];
+const INTRO="Every ten years, the United States counts every person living in the country. That count, the census, decides how many of the 435 House seats each state gets. After the 2020 census, Texas had grown so fast that it gained two seats, going from thirty-six to thirty-eight. But a state's number of seats is only half the story. Someone has to draw the lines that split the state into districts, and in Texas that job belongs to the state legislature. Where those lines fall can decide who wins before a single vote is cast. In 1812, a Massachusetts district drawn to help Governor Elbridge Gerry's party twisted into a shape so strange that a newspaper cartoon turned it into a monster, the Gerry-mander. Today you'll learn how seats are divided, how lines are drawn, and what the Supreme Court has said about it. Then you'll pick up the pen and draw the maps yourself.";
+const CARDS=[
+ {t:"Apportionment",d:"Dividing the 435 House seats among the states by population after each census."},
+ {t:"Redistricting",d:"Redrawing the boundaries of election districts, usually after each census."},
+ {t:"Gerrymandering",d:"Drawing district lines to give one party or group an unfair advantage."},
+ {t:"Packing",d:"Squeezing the other side's voters into a few districts so they waste extra votes."},
+ {t:"Cracking",d:"Splitting the other side's voters across many districts so they fall short almost everywhere."},
+ {t:"One person, one vote",d:"The rule that districts must have roughly equal populations, so every vote counts about the same."}
+];
+const READING1="Apportionment is the process of dividing the 435 seats in the House among the states according to population. The Constitution requires a census every ten years, and after each count the seats are handed out again. Every state gets at least one seat, no matter how small it is. States that grow faster than the rest of the country gain seats, and states that grow more slowly can lose them. After the 2020 census, Texas gained two seats, while states such as New York and Ohio lost one each.\n\nOnce a state knows how many seats it has, it goes through redistricting, which means drawing new boundaries for its districts. In most states, including Texas, the state legislature draws the map, and the governor can sign or veto it. A few states, such as California, Arizona and Michigan, give the job to independent commissions. Redistricting becomes gerrymandering when lines are drawn to give one party or group an unfair advantage. Map makers use two main tricks. Packing squeezes as many of the other side's voters as possible into a few districts, so they win those seats by huge margins and waste their extra votes. Cracking splits the other side's voters across many districts, so they fall just short almost everywhere. A party that controls the map can win far more seats than its share of the votes.";
+const READING2="For much of the twentieth century, many states simply stopped redrawing their districts, even as millions of people moved from farms to cities. In Tennessee, the lines for the state legislature had not been redrawn since 1901, so some rural districts had far fewer people than city districts, yet each elected the same number of lawmakers. In Baker v. Carr in 1962, the Supreme Court ruled that federal courts can hear cases about unequal districts under the equal protection clause of the Fourteenth Amendment. Two years later, the Court required districts to have roughly equal populations, a principle known as one person, one vote. It applied that rule to congressional districts in Wesberry v. Sanders and to state legislatures in Reynolds v. Sims.\n\nThe Court has also set limits on the use of race. The Voting Rights Act of 1965 protects minority voters from maps that weaken their voting power, and it led some states to draw majority-minority districts, where a racial or ethnic minority makes up most of the voters. In Shaw v. Reno in 1993, the Court ruled five to four that a North Carolina district shaped like a thin snake, about 160 miles long, could be challenged as a racial gerrymander. Race can be considered, but it cannot be the main reason for a district's lines without a very strong justification. Partisan gerrymandering is a different story. In Rucho v. Common Cause in 2019, the Court ruled that federal courts cannot decide whether a map is too partisan, leaving that question to voters, state courts and Congress. That is why the fights over maps keep going. In 2025, Texas redrew its congressional map in the middle of the decade, and the Supreme Court allowed the new map to be used for the 2026 elections.";
+QUIZ.r1=[
+ {q:"What is apportionment?",o:["Drawing district lines","Dividing the 435 House seats among the states by population","Counting votes on election night","Choosing the Speaker"],a:1,why:"It happens after every census.",hint:"First paragraph."},
+ {q:"In Texas, who draws the congressional district map?",o:["The president","An independent commission","The state legislature","The Supreme Court"],a:2,why:"The governor can sign or veto it.",hint:"Second paragraph."},
+ {q:"Which trick squeezes the other side's voters into a few districts so they waste extra votes?",o:["Cracking","Packing","Apportionment","Filibustering"],a:1,why:"They win those seats by huge margins.",hint:"Second paragraph."}
+];
+QUIZ.r2=[
+ {q:"What did the Court rule in Baker v. Carr (1962)?",o:["Gerrymandering is always legal","Federal courts can hear cases about unequal districts","States must use independent commissions","Texas must lose seats"],a:1,why:"Under the equal protection clause of the Fourteenth Amendment.",hint:"First paragraph."},
+ {q:"What does one person, one vote require?",o:["Every person votes only once a year","Districts must have roughly equal populations","Each state gets one senator","Every district must be a square"],a:1,why:"Applied in Wesberry v. Sanders and Reynolds v. Sims, 1964.",hint:"First paragraph."},
+ {q:"What did the Court decide in Rucho v. Common Cause (2019)?",o:["Federal courts cannot decide whether a map is too partisan","All partisan maps are unconstitutional","Race can never be considered","Texas must redraw every year"],a:0,why:"That question is left to voters, state courts, and Congress.",hint:"Second paragraph."}
+];
+const KEYTERMS=[
+ ["Apportionment","dividing House seats among the states by population"],
+ ["census","the national count of people every ten years"],
+ ["redistricting","redrawing district boundaries"],
+ ["independent commissions","groups outside the legislature that draw maps"],
+ ["gerrymandering","drawing lines for an unfair advantage"],
+ ["Packing","squeezing the other side's voters into a few districts"],
+ ["Cracking","splitting the other side's voters across many districts"],
+ ["Baker v. Carr","1962: courts can hear cases about unequal districts"],
+ ["equal protection clause","the Fourteenth Amendment's promise of equal treatment under law"],
+ ["one person, one vote","districts must have roughly equal populations"],
+ ["Voting Rights Act","1965 law protecting minority voters"],
+ ["majority-minority districts","districts where a minority group makes up most voters"],
+ ["Shaw v. Reno","1993: a district drawn mainly by race can be challenged"],
+ ["Rucho v. Common Cause","2019: federal courts won't decide partisan gerrymandering claims"]
+];
+const SHAW="Racial gerrymandering, even for remedial purposes, may balkanize us into competing racial factions; it threatens to carry us further from the goal of a political system in which race no longer matters, a goal that the Fourteenth and Fifteenth Amendments embody, and to which the Nation continues to aspire.";
+QUIZ.shaw=[
+ {q:"What does O'Connor say racial gerrymandering may do?",o:["Unite the nation","Balkanize us into competing racial factions","Increase turnout","Make districts smaller"],a:1,why:"To balkanize is to split into rival groups.",hint:"First half of the quote."},
+ {q:"What goal does O'Connor describe?",o:["A political system in which race no longer matters","More seats for every state","Shorter terms for representatives","Ending the census"],a:0,why:"A goal the nation “continues to aspire” to.",hint:"Middle of the quote."},
+ {q:"Which amendments does O'Connor say embody that goal?",o:["The First and Second","The Fourteenth and Fifteenth","The Seventeenth and Nineteenth","The Tenth and Eleventh"],a:1,why:"Equal protection and the right to vote regardless of race.",hint:"Near the end."}
+];
+/* ---------- map builder ---------- */
+const TOWN=["PPGPP","PGGGP","PPPPP","GGGPP","GGGPP"]; /* P = Purple voter (15), G = Gold voter (10) */
+const GOALS=[
+ {t:"A fair-looking map",d:"Purple has 60% of the voters and Gold has 40%. Draw five legal districts where <b>Purple wins 3 seats and Gold wins 2</b>.",want:3},
+ {t:"Crack the Gold voters",d:"Now you work for Purple. Spread Gold's voters out so they fall short everywhere: <b>Purple wins all 5 seats</b>.",want:5,hint:"Give every district exactly two Gold voters. Look for long, thin districts."},
+ {t:"Pack and crack for Gold",d:"Now you work for Gold. Gold has only 40% of the voters, but you can still <b>make Gold win 3 of the 5 seats</b>.",want:2,hint:"Pack Purple voters into two districts they win big, then give Gold a 3-to-2 edge in the other three."}
+];
+const LET='ABCDE';
+S.mp={g:0,pen:0,m:Array(25).fill(-1),msg:'',ok:false,tries:0};
+function mapCheck(){
+  const s=S.mp, m=s.m;
+  if(m.includes(-1))return 'Every block needs a district. Some blocks are still blank.';
+  for(let d=0;d<5;d++){const cs=m.map((x,i)=>x===d?i:-1).filter(i=>i>=0);
+    if(cs.length!==5)return `District ${LET[d]} has ${cs.length} blocks. One person, one vote: every district needs exactly 5.`;
+    const seen=new Set([cs[0]]),st=[cs[0]];while(st.length){const i=st.pop(),r=Math.floor(i/5),c=i%5;[[r+1,c],[r-1,c],[r,c+1],[r,c-1]].forEach(([a,b])=>{if(a<0||a>4||b<0||b>4)return;const j=a*5+b;if(m[j]===d&&!seen.has(j)){seen.add(j);st.push(j)}})}
+    if(seen.size!==5)return `District ${LET[d]} is split into pieces. A district has to be one connected shape (blocks touching side to side).`}
+  return null;
+}
+function mapResult(){const s=S.mp;let pw=0;const rows=[];for(let d=0;d<5;d++){const cs=s.m.map((x,i)=>x===d?i:-1).filter(i=>i>=0);const p=cs.filter(i=>TOWN[Math.floor(i/5)][i%5]==='P').length;if(p>=3)pw++;rows.push(`District ${LET[d]}: ${p} Purple, ${5-p} Gold → ${p>=3?'🟣 Purple':'🟡 Gold'}`)}return {pw,rows}}
+function mapHTML(){
+  const s=S.mp, done=s.g>=GOALS.length, G=GOALS[Math.min(s.g,GOALS.length-1)];
+  const prog=`<div class="steps3">${GOALS.map((x,i)=>`<span class="${i<s.g?'ok':''}">${i<s.g?'✓ ':''}${x.t}</span>`).join('')}</div>`;
+  if(done)return `<div class="lab">Map builder · done</div><h2>You drew all three maps</h2>${prog}<p class="big">Same town. Same voters. Same 60–40 split. Three maps gave Purple 3 seats, 5 seats, or just 2.</p><p>That's why who draws the lines matters so much, and why courts step in when maps break the rules on equal population or race. Next, read the case briefs.</p>`;
+  const grid=TOWN.join('').split('').map((v,i)=>`<button class="cell ${s.m[i]>=0?'d'+LET[s.m[i]]:''}" data-cell="${i}" aria-label="Block ${i+1}, ${v==='P'?'Purple':'Gold'} voter${s.m[i]>=0?', district '+LET[s.m[i]]:''}"><span class="v">${v==='P'?'🟣':'🟡'}</span>${s.m[i]>=0?LET[s.m[i]]:''}</button>`).join('');
+  const r=s.ok?mapResult():null;
+  return `<div class="lab">Map builder · map ${s.g+1} of 3</div><h2>Draw the lines in Mesquite Flats</h2>${prog}
+   <p>Mesquite Flats, an invented Texas town, elects a five-member council by district. Each block holds one voter: 🟣 Purple or 🟡 Gold. Pick a district pen, then tap blocks to color them. Every district needs exactly 5 connected blocks.</p>
+   <div class="goal"><b>Goal: ${G.t}.</b> ${G.d}</div>
+   <div class="mapwrap"><div><div class="pens">${[0,1,2,3,4].map(d=>`<button class="pen d${LET[d]} ${s.pen===d?'on':''}" data-pen="${d}">District ${LET[d]}</button>`).join('')}</div><div class="grid5">${grid}</div>
+   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" data-mapck="1">Check my map</button><button class="btn ghost" data-mapclr="1">Clear</button></div></div>
+   <div><div class="fb res">${s.msg}</div>${r?`<div class="res">${r.rows.join('<br>')}</div>`:''}${s.tries>=2&&G.hint&&!s.ok?`<p class="note">💡 Hint: ${G.hint}</p>`:''}</div></div>`;
+}
+function ONCLICK(t){
+  const s=S.mp;
+  if(t.dataset.pen!==undefined){s.pen=+t.dataset.pen;render();return true}
+  if(t.dataset.cell!==undefined){const i=+t.dataset.cell;s.m[i]=s.m[i]===s.pen?-1:s.pen;s.ok=false;s.msg='';render();return true}
+  if(t.dataset.mapclr){s.m=Array(25).fill(-1);s.ok=false;s.msg='';render();return true}
+  if(t.dataset.mapck){const e=mapCheck();if(e){s.msg=`<b style="color:var(--red)">Not a legal map yet.</b> ${e}`;s.ok=false;render();return true}
+    s.ok=true;const r=mapResult(),G=GOALS[s.g];
+    if(r.pw===G.want){GAME.done('p:map-'+s.g);s.msg=`<b style="color:var(--ok)">Goal met!</b> Purple won ${r.pw}, Gold won ${5-r.pw}.`;render();
+      setTimeout(()=>{s.g++;s.m=Array(25).fill(-1);s.ok=false;s.msg='';s.tries=0;if(s.g>=GOALS.length)markDone('map');render()},1800)}
+    else{s.tries++;GAME.miss('p:map-'+s.g);s.msg=`<b style="color:var(--red)">Legal map, wrong result.</b> Purple won ${r.pw} and Gold won ${5-r.pw}. Redraw to hit the goal.`;render()}
+    return true}
+}
+const BRAINBREAKS=[{after:6,title:"Goofy kicking Donald Duck",blurb:"Some real districts look like cartoons.",fact:"From 2013 to 2018, Pennsylvania's 7th Congressional District twisted so oddly around the Philadelphia suburbs that people said it looked like Goofy kicking Donald Duck. In 2018, the Pennsylvania Supreme Court threw out the state's map as a partisan gerrymander under the state constitution, and a new map replaced it."}];
+const PLAIN={
+ shaw:"Drawing district lines by race, even with good reasons, can split folks into teams. And that pulls us away from the goal: a country where the color of your skin doesn't decide your politics."
+};
+const STEPS={class:[
+ {code:"2AHMDS",name:"Start",html:()=>`<div class="hero"><div><div class="lab">At home · about 45 minutes</div><p class="big">Who decides where your district's lines go, and can lines decide an election?</p><p>By the end of this lesson you should be able to explain apportionment, redistricting, and gerrymandering, and state what the Court ruled in Baker v. Carr and Shaw v. Reno.</p></div><div>${video("intro","Lesson 29 (Home) Intro: who draws the lines? (video coming soon)")}</div></div>`},
+ {code:"2AHS7H",name:"Recap",html:()=>`<div class="lab">Quick recap · last class</div><h2>House vs. Senate</h2><p>Last class, the two chambers went head to head. Five quick questions.</p>${quiz(QUIZ.recap,'recap')}`},
+ {code:"2AH3CG",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>Who draws the lines?</h2>${PIC('Lesson-29-Home-gerrymander.jpg','The Gerry-Mander cartoon, 1812','“The Gerry-Mander,” Boston Gazette, March 26, 1812. A cartoonist added claws, wings, and a head to a Massachusetts district map.','Elkanah Tisdale, Boston Gazette, 1812. Public domain, via Wikimedia Commons.')}${reader('r-intro',INTRO,'intro',{terms:[['census','the national count of people every ten years'],['Elbridge Gerry','Massachusetts governor in 1812, later vice president']]})}`},
+ {code:"2AH7VC",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Words for drawing maps</h2><p>Tap each card, then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
+ {code:"2AHFP5",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Seats and lines</h2><p>Listen and read along. Then answer the questions below.</p>${PIC('Lesson-29-Home-texas-capitol.jpg','The Texas State Capitol in Austin','The Texas Capitol in Austin, where the state legislature draws Texas\u2019s congressional map.','Photo: Carol M. Highsmith, Library of Congress.')}${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
+ {code:"2AH4R5",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>The Court steps in</h2><p>Listen and read along. Then answer the questions below.</p>${PIC('Lesson-29-Home-supreme-court.jpg','The United States Supreme Court building','The Supreme Court building in Washington, D.C.','Photo: Carol M. Highsmith, Library of Congress.')}${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
+ {code:"2AHEZK",name:"Map builder",html:mapHTML},
+ {code:"2AHIJD",name:"Case briefs",html:()=>`<div class="lab">Original source · case briefs</div><h2>Baker v. Carr and Shaw v. Reno</h2>
+   <div class="brief"><b>⚖️ Baker v. Carr (1962)</b>Facts: Tennessee had not redrawn its legislative districts since 1901. Question: can federal courts hear a challenge to unequal districts? Ruling, 6–2: yes, under the equal protection clause. This opened the door to one person, one vote.</div>
+   <div class="brief"><b>⚖️ Shaw v. Reno (1993)</b>Facts: North Carolina drew a snake-shaped district, about 160 miles long, to create a second majority-Black district. Question: can voters challenge a district drawn mainly by race? Ruling, 5–4: yes. Race cannot be the main reason for a district's lines without a very strong justification.</div>
+   ${PIC('Lesson-29-Home-oconnor.jpg','Justice Sandra Day O\u2019Connor','Justice Sandra Day O\u2019Connor, the first woman on the Supreme Court, wrote the majority opinion in Shaw v. Reno.','Collection of the Supreme Court of the United States. Public domain, via Wikimedia Commons.')}
+   <p>Justice Sandra Day O'Connor wrote for the five-justice majority in Shaw. Listen as you read, and use the word help below.</p>
+   ${source('r-shaw',SHAW,'shaw','Justice Sandra Day O\u2019Connor','opinion of the Court, Shaw v. Reno','1993','Excerpt from the opinion, 509 U.S. 630, via the Legal Information Institute.','https://www.law.cornell.edu/supremecourt/text/509/630')}
+   <p class="note"><span class="gloss">remedial purposes</span><span class="tip">to fix a past wrong</span> <span class="gloss">balkanize</span><span class="tip">split into rival groups</span> <span class="gloss">factions</span><span class="tip">competing groups</span> <span class="gloss">embody</span><span class="tip">stand for, express</span> <span class="gloss">aspire</span><span class="tip">hope and work toward</span></p>${quiz(QUIZ.shaw,'shaw')}`},
+ {code:"2AHLJA",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>Lines decide a lot</h2><p>An informed citizen can say this: <b>after each census, the 435 House seats are apportioned among the states, and states redraw district lines. Gerrymandering uses packing and cracking to win extra seats. Baker v. Carr let courts hear redistricting cases and led to one person, one vote; Shaw v. Reno said districts drawn mainly by race can be challenged.</b></p>
+   <div class="takeaways"><div><b>🧮 Apportionment</b>Seats follow population; Texas now has 38</div><div><b>✏️ Redistricting</b>Packing and cracking</div><div><b>⚖️ The Court</b>Baker (1962), Shaw (1993), Rucho (2019)</div></div>
+   <p>Next class: you'll steer a bill through Congress, past committees, rules, and the filibuster.</p>
+   <h3>Recap video</h3><div style="max-width:560px;margin:0 0 18px">${video("recap","Lesson 29 (Home) Recap: lines decide a lot (video coming soon)")}</div><div class="canvas"><b>Before you finish:</b> Fill in this lesson's workbook page, then take the check-in in Canvas: <b>Lesson 29 (Home) Check-in</b>.</div>`}
+]};
+const REQ={class:[
+ ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
+ ()=>QUIZ.recap.map((q,i)=>['q:recap-'+i,`Answer recap question ${i+1}`]),
+ ()=>[['audio:intro','Listen all the way through']],
+ ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
+ ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],
+ ()=>[['map','Draw all three maps']],
+ ()=>[['audio:shaw','Listen to O\u2019Connor all the way through'],['audio:pw_shaw','Listen to the plain-words version'],...QUIZ.shaw.map((q,i)=>['q:shaw-'+i,`Answer question ${i+1}`])],
+ ()=>LESSON.videos.recap?[['video:recap','Watch the recap video to the end']]:[]
+]};
+
+window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
+/* ==== END LESSON CONTENT ==== */
+const RESETKEYS=['cb-L29H-done','cb-L29H-unlock','cb-L29H'];
+function resetAll(){try{RESETKEYS.forEach(k=>localStorage.removeItem(k))}catch(e){}}
+if(/[?&#]reset=1/.test(location.search+location.hash)){resetAll()}
+document.addEventListener('click',e=>{if(e.target.id==='ureset'){resetAll();location.reload()}});
+let DONE=new Set(), UNLOCKED=false;
+try{DONE=new Set(JSON.parse(localStorage.getItem('cb-L29H-done')||'[]'));UNLOCKED=localStorage.getItem('cb-L29H-unlock')==='1'}catch(e){}
+function save(){try{localStorage.setItem('cb-L29H-done',JSON.stringify([...DONE]))}catch(e){}}
+function markDone(k){if(DONE.has(k))return;DONE.add(k);save();GAME.done(k);gate()}
+const reqs=(pt,i)=>REQ[pt][i]();
+const met=(pt,i)=>UNLOCKED||reqs(pt,i).every(([k])=>DONE.has(k));
+function reach(pt){let i=0;while(i<STEPS[pt].length-1&&met(pt,i))i++;return i}
+
+const part='class'; let step=0;
+try{const sv=JSON.parse(localStorage.getItem('cb-L29H')||'{}');if(Number.isInteger(sv.step))step=sv.step}catch(e){}
+function gate(){
+  const list=STEPS[part], r=reach(part);
+  $('rail').innerHTML=list.map((s,i)=>`<button data-go="${i}" class="${i===step?'on':''} ${i!==step&&met(part,i)&&i<r?'done':''}" ${i===step?'aria-current="step"':''} ${i>r?'disabled':''}><span class="n">${i+1}</span>${s.name}</button>`).join('');
+  $('dots').innerHTML=list.map((s,i)=>`<i class="${i===step?'on':i<r?'done':''}"></i>`).join('');
+  const items=reqs(part,step), ok=met(part,step), g=$('gate'), nx=$('next');
+  if(g){g.hidden=!items.length;g.className='gate'+(ok?' all':'');g.innerHTML=ok?'✓ All done on this page. You can move on.':`To unlock the next page: ${items.filter(([k])=>DONE.has(k)).length} of ${items.length} done<ul>${items.map(([k,l])=>`<li class="${DONE.has(k)?'ok':''}">${l}</li>`).join('')}</ul>`}
+  if(nx)nx.disabled=!ok;
+  GAME.step(step,ok);
+}
+function render(){
+  const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
+  $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
+  wireMedia(); gate();
+  {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
+  try{localStorage.setItem('cb-L29H',JSON.stringify({step}))}catch(e){}
+}
+/* audio: no skipping ahead until a clip has been heard once */
+function wireMedia(){
+  document.querySelectorAll('audio[data-ak],video[data-ak]').forEach(a=>{
+    const k='audio:'+a.dataset.ak; let max=0;
+    a.addEventListener('timeupdate',()=>{if(!a.seeking&&a.currentTime>max&&a.currentTime-max<2)max=a.currentTime});
+    a.addEventListener('seeking',()=>{if(!DONE.has(k)&&!UNLOCKED&&a.currentTime>max+.5)a.currentTime=max});
+    a.addEventListener('ratechange',()=>{if(a.playbackRate>1.5)a.playbackRate=1.5});
+    a.addEventListener('ended',()=>markDone(k));
+    if(a.dataset.sync){const box=$(a.dataset.sync),len=+a.dataset.len,ss=[...box.querySelectorAll('.s')],kts=[...box.querySelectorAll('.kt')];
+      a.addEventListener('timeupdate',()=>{if(!a.duration)return;const c=len*a.currentTime/a.duration;
+        let cur=null;ss.forEach(s=>{if(+s.dataset.c0<=c)cur=s});if(cur&&!cur.classList.contains('hl')&&!a.paused){const r=cur.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)cur.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}ss.forEach(s=>s.classList.toggle('hl',s===cur&&!a.paused));
+        kts.forEach(b=>{if(+b.dataset.at<=c)b.classList.add('lit')})});
+      a.addEventListener('pause',()=>ss.forEach(s=>s.classList.remove('hl')));}
+  });
+  document.querySelectorAll('iframe[data-vk]').forEach(f=>f.addEventListener('load',()=>{try{
+    f.contentWindow.postMessage(JSON.stringify({event:'listening',id:f.dataset.vk,channel:'widget'}),'*');
+    f.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange'],id:f.dataset.vk,channel:'widget'}),'*')}catch(e){}}));
+}
+/* YouTube reports "ended" (state 0) through postMessage */
+window.addEventListener('message',e=>{
+  if(!/youtube(-nocookie)?\.com$/.test(new URL(e.origin||'http://x').hostname))return;
+  let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}
+  const st=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);
+  if(st===0){const f=[...document.querySelectorAll('iframe[data-vk]')].find(f=>f.contentWindow===e.source);if(f)markDone('video:'+f.dataset.vk)}
+});
+let metaClicks=0,metaT=0;
+$('meta').addEventListener('click',()=>{const n=Date.now();metaClicks=n-metaT<600?metaClicks+1:1;metaT=n;if(metaClicks>=3){$('unlock').hidden=false;$('ucode').focus()}});
+$('unlock').addEventListener('submit',e=>{e.preventDefault();if($('ucode').value===LESSON.unlockCode){UNLOCKED=true;try{localStorage.setItem('cb-L29H-unlock','1')}catch(_){}$('unlock').hidden=true;render()}else $('ucode').value=''});
+document.addEventListener('change',e=>{if(e.target.id==='readck'&&e.target.checked){markDone('read:textbook');e.target.disabled=true}});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t)return;
+  if(typeof ONCLICK==='function'){const r0=document.querySelectorAll('.right').length;if(ONCLICK(t)){if(document.querySelectorAll('.right').length>r0)GAME.cheer();return}}
+  if(t.dataset.go){if(+t.dataset.go>reach(part))return;step=+t.dataset.go;stopSpeech();render();window.scrollTo({top:0});return}
+  if(t.id==='next'&&t.dataset.finish){if(!met(part,step))return;stopSpeech();DONE.add('finished');save();GAME.finish();
+    $('stage').innerHTML=`<div style="text-align:center;padding:48px 12px"><div style="font-size:64px" aria-hidden="true">✅</div><h2>Lesson complete!</h2><p class="big">You finished <b>${esc(document.title)}</b></p><p style="margin:0 auto">Make sure this lesson's workbook page is filled in. Then go back to Canvas and take this lesson's check-in.</p>${GAME.summary()}<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn ghost" id="reopen">Back to the lesson</button></div></div>`;
+    $('rail').querySelectorAll('button').forEach(b=>b.classList.add('done'));window.scrollTo({top:0});return}
+  if(t.id==='reopen'){render();return}
+  if(t.id==='next'){if(!met(part,step))return;step++;stopSpeech();render();window.scrollTo({top:0});return}
+  if(t.id==='prev'){step--;stopSpeech();render();window.scrollTo({top:0});return}
+  if(t.dataset.kt){const d=t.nextElementSibling;const open=d.hidden;document.querySelectorAll('.kdef').forEach(x=>x.hidden=true);d.hidden=!open;t.classList.add('lit');return}
+  if(t.dataset.say){speak(t.dataset.say,t.dataset.ak);return}
+  if(t.dataset.stop){stopSpeech();return}
+  if(t.dataset.qk){answer(t);return}
+  if(t.dataset.card){t.classList.toggle('flip');markDone('card:'+t.dataset.card);return}
+  if(t.dataset.sk){const key=t.dataset.sk,cfg=SORTS[key],s=S.sorts[key],cur=cfg.items[s.i];if(t.dataset.bin===cur[1]){GAME.cheer();(s.placed[cur[1]]=s.placed[cur[1]]||[]).push(cur[0]);s.last=cur[2];s.i++;if(s.i>=cfg.items.length)markDone('sort:'+key);render()}else{GAME.miss();t.classList.add('wrong');$('sfb-'+key).innerHTML=`<b style="color:var(--red)">Think again.</b> ${cfg.wrong||'Try the other choice.'}`}return}
+  if(t.dataset.sreset){S.sorts[t.dataset.sreset]={i:0,placed:{}};render();return}
+});
+function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.s.hl').forEach(x=>x.classList.remove('hl'))}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+render();
+}
+</script>
+</body>
+</html>
