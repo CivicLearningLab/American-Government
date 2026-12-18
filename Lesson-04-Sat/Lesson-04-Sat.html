@@ -131,6 +131,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#6b2737,#4a1a26);--sea2:light-dark(#b25a6e,#d98a9c)} .chunks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chunk{all:unset;cursor:pointer;border:2px dashed var(--sea2);border-radius:10px;padding:8px 12px;font:600 16px "Libre Franklin",sans-serif;background:var(--paper)}.chunk.bad{border-color:var(--red);animation:shk .3s}.built{min-height:90px;padding:16px 18px;border-radius:8px;background:light-dark(#f6ecd2,#2e2718);border:1px solid light-dark(#d9c49a,#5a4b2e);font:italic 20px/1.6 "Source Serif 4",serif}.built span{background:color-mix(in srgb,var(--sea2) 22%,transparent);border-radius:4px;padding:0 3px;margin-right:4px}@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +257,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -321,17 +328,21 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 //@h1 We the People
 //@key 0S1
 //@css :root{--sea:light-dark(#6b2737,#4a1a26);--sea2:light-dark(#b25a6e,#d98a9c)} .chunks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chunk{all:unset;cursor:pointer;border:2px dashed var(--sea2);border-radius:10px;padding:8px 12px;font:600 16px "Libre Franklin",sans-serif;background:var(--paper)}.chunk.bad{border-color:var(--red);animation:shk .3s}.built{min-height:90px;padding:16px 18px;border-radius:8px;background:light-dark(#f6ecd2,#2e2718);border:1px solid light-dark(#d9c49a,#5a4b2e);font:italic 20px/1.6 "Source Serif 4",serif}.built span{background:color-mix(in srgb,var(--sea2) 22%,transparent);border-radius:4px;padding:0 3px;margin-right:4px}@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+const PLAIN={preamble:"Here's the short version. We, the people, are making this Constitution ourselves. We want the states to work together better, fair courts, peace at home, protection from attack, a good life for everybody, and freedom for us and for our grandkids down the line."};  // Earl reads these "In plain words" summaries
 const LESSON = {
   videos: { intro: "", recap: "" },   // optional short Saturday videos; leave "" to skip
   audio: {
-    preamble: "Lesson-04-Sat-preamble.mp3"      // Christopher: the Preamble
+    preamble: "Lesson-04-Sat-preamble.mp3",      // Christopher: the Preamble
+    pw_preamble: "Lesson-04-Sat-plain-preamble.mp3",  // Earl: plain-words summary
   },
   unlockCode: "civics"
 };
 const KEYTERMS=[];
 QUIZ.flash=[
  {q:"The Declaration says governments get their just powers from…",o:["The king","The consent of the governed","The army","The richest citizens"],a:1,why:"Consent of the governed. Power comes from the people. (Lesson 3)",hint:"Remember the word “deriving.”"},
- {q:"What did Locke say people give up when they join the social contract?",o:["Their right to life","The power to be the judge in their own case","All their property","Their religion"],a:1,why:"You hand judging and punishing to fair courts, and keep your natural rights. (Lesson 2 (Home))",hint:"Think about the fishing cove."}
+ {q:"What did Locke say people give up when they join the social contract?",o:["Their right to life","The power to be the judge in their own case","All their property","Their religion"],a:1,why:"You hand judging and punishing to fair courts, and keep your natural rights. (Lesson 2 (Home))",hint:"Think about the fishing cove."},
+ {q:"Who wrote the first draft of the Declaration of Independence?",o:["Thomas Jefferson","George Washington","John Jay","Thomas Paine"],a:0,why:"Jefferson drafted it in about two and a half weeks. (Lesson 3)",hint:"The quiet 33-year-old from Virginia."},
+ {q:"The Declaration names three unalienable rights: life, liberty, and…",o:["The pursuit of happiness","Property taxes","A jury trial","Free speech"],a:0,why:"“Life, Liberty and the pursuit of Happiness.” (Lesson 3)",hint:"“…and the pursuit of…”"}
 ];
 const PRE="We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America.";
 const CHUNKS=["We the People of the United States,","in Order to form a more perfect Union,","establish Justice,","insure domestic Tranquility,","provide for the common defence,","promote the general Welfare,","and secure the Blessings of Liberty to ourselves and our Posterity,","do ordain and establish this Constitution for the United States of America."];
@@ -366,8 +377,8 @@ QUIZ.head=[
 ];
 const STEPS={class:[
  {code:"0S1A6C",name:"Start",html:()=>`<div class="lab">Saturday · half lesson · about 25 minutes</div><h2>One sentence, six goals</h2><p class="big">The Constitution starts with a single sentence that says who is in charge and what the government is for.</p><p>Today you'll rebuild it piece by piece and spot its six goals in real headlines.</p>${LESSON.videos.intro?video("intro","Lesson 4 (Sat) Intro"):''}`},
- {code:"0S1KPU",name:"Flashback",html:()=>`<div class="lab">Flashback · 2 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
- {code:"0S1FDS",name:"Founders' voice",html:()=>`<div class="lab">From the founders</div><h2>The Preamble</h2><p>In 1787, delegates in Philadelphia wrote a new plan of government. They opened it with this sentence. Notice the first three words. Last lesson, the Declaration said power comes from the people. Here the people speak for themselves.</p>${source('r-pre',PRE,'preamble','The Constitutional Convention','Preamble to the Constitution of the United States','1787','Text from the National Archives transcription.','https://www.archives.gov/founding-docs/constitution-transcript')}
+ {code:"0S1KPU",name:"Flashback",html:()=>`<div class="lab">Flashback · 4 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
+ {code:"0S1FDS",name:"Founders' voice",html:()=>`<div class="lab">From the founders</div><h2>The Preamble</h2>${pic('Lesson-04-Sat-img-const1.jpg','First page of the Constitution with We the People in large script','The first page of the Constitution. “We the People” is written in the largest letters on the page.','National Archives. Public domain, via Wikimedia Commons.')}<p>In 1787, delegates in Philadelphia wrote a new plan of government. They opened it with this sentence. <b><u>Notice the first three words.</u></b> Last lesson, the Declaration said power comes from the people. Here the people speak for themselves.</p>${source('r-pre',PRE,'preamble','The Constitutional Convention','Preamble to the Constitution of the United States','1787','Text from the National Archives transcription.','https://www.archives.gov/founding-docs/constitution-transcript')}
    <p class="note"><span class="gloss">insure</span><span class="tip">make sure of</span> <span class="gloss">tranquility</span><span class="tip">peace and calm</span> <span class="gloss">posterity</span><span class="tip">future generations</span> <span class="gloss">ordain</span><span class="tip">officially order, set up</span></p>`},
  {code:"0S1N4Q",name:"Rebuild it",html:puzzleHTML},
  {code:"0S1YNA",name:"Six goals",html:()=>`<div class="lab">Key phrases · tap each card</div><h2>The six goals, in plain words</h2><p>Tap each card.</p>${cards(CARDS)}`},
@@ -377,7 +388,7 @@ const STEPS={class:[
 const REQ={class:[
  ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
  ()=>QUIZ.flash.map((q,i)=>['q:flash-'+i,`Answer question ${i+1}`]),
- ()=>[['audio:preamble','Listen to the Preamble all the way through']],
+ ()=>[['audio:preamble','Listen to the Preamble all the way through'],['audio:pw_preamble','Listen to the plain-words version']],
  ()=>[['puzzle','Rebuild the whole Preamble']],
  ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
  ()=>QUIZ.head.map((q,i)=>['q:head-'+i,`Headline ${i+1}`])

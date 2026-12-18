@@ -131,6 +131,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#4b3a12,#30250b);--sea2:light-dark(#b8892a,#e6bf6a)} .env{border-radius:18px;border:2px solid var(--line);padding:16px;margin-top:10px;background:var(--paper)}.env .from{font:800 12px "Libre Franklin",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.7}.env .offer{font:600 19px/1.45 "Source Serif 4",serif;margin:6px 0 0}.dec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.dec .opt{text-align:center;font-weight:800}.mtr{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font:700 14px "Libre Franklin",sans-serif;margin:6px 0}.mtr .bar{height:14px;border-radius:8px;background:var(--line);overflow:hidden}.mtr .bar i{display:block;height:100%;transition:width .6s}.types{display:grid;gap:8px;margin-top:10px}.types .opt{text-align:left}.inbox{display:flex;gap:6px;margin:8px 0}.inbox span{font-size:22px}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +257,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -321,11 +328,13 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 //@h1 The governor's inbox
 //@key L25H
 //@css :root{--sea:light-dark(#4b3a12,#30250b);--sea2:light-dark(#b8892a,#e6bf6a)} .env{border-radius:18px;border:2px solid var(--line);padding:16px;margin-top:10px;background:var(--paper)}.env .from{font:800 12px "Libre Franklin",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.7}.env .offer{font:600 19px/1.45 "Source Serif 4",serif;margin:6px 0 0}.dec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.dec .opt{text-align:center;font-weight:800}.mtr{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font:700 14px "Libre Franklin",sans-serif;margin:6px 0}.mtr .bar{height:14px;border-radius:8px;background:var(--line);overflow:hidden}.mtr .bar i{display:block;height:100%;transition:width .6s}.types{display:grid;gap:8px;margin-top:10px}.types .opt{text-align:left}.inbox{display:flex;gap:6px;margin:8px 0}.inbox span{font-size:22px}
+const PLAIN={marshall:"Chief Justice Marshall is saying that if Congress has a legitimate goal the Constitution allows, it can pick any sensible way to reach it, as long as the Constitution doesn't forbid it. And a state can't tax the national government, because the power to tax is the power to destroy. One government can't be allowed to wreck what the other one lawfully builds."};  // Earl reads these "In plain words" summaries
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 25 (Home) Intro" and "Lesson 25 (Home) Recap" YouTube IDs
   audio: {
     intro: "Lesson-25-Home.mp3",      // Quentin: money with strings
     marshall: "Lesson-25-Home-marshall.mp3",   // Christopher: McCulloch v. Maryland excerpts
+    pw_marshall: "Lesson-25-Home-plain-marshall.mp3",  // Earl: plain-words summary
     reading1: "Lesson-25-Home-reading-1.mp3",   // Hope: main reading, part 1
     reading2: "Lesson-25-Home-reading-2.mp3"    // Hope: main reading, part 2
   },
@@ -334,7 +343,9 @@ const LESSON = {
 QUIZ.recap=[
  {q:"Texas issuing driver's licenses is an example of which kind of power?",o:["Enumerated","Reserved","Denied","Implied"],a:1,why:"Tenth Amendment. (Lesson 24)",hint:"Legit or busted."},
  {q:"Which clause gives Congress implied powers?",o:["The Supremacy Clause","The Necessary and Proper Clause","The Preamble","The Tenth Amendment"],a:1,why:"(Lesson 24)",hint:"Also called the elastic clause."},
- {q:"Madison said the Constitution is…",o:["Wholly national","Wholly federal","A composition of both","A confederation"],a:2,why:"Federalist No. 39. (Lesson 24)",hint:"Partly and partly."}
+ {q:"Madison said the Constitution is…",o:["Wholly national","Wholly federal","A composition of both","A confederation"],a:2,why:"Federalist No. 39. (Lesson 24)",hint:"Partly and partly."},
+ {q:"Enumerated powers are…",o:["Powers kept by the states","Powers shared by both levels","Powers listed for Congress in the Constitution","Powers of the courts"],a:2,why:"Like coining money and declaring war. (Lesson 24)",hint:"Enumerate means list."},
+ {q:"Formal change to the Constitution happens by amendment. Informal change happens through…",o:["Executive orders only","State elections","New court interpretations and practices","Nothing; it never changes"],a:2,why:"(Lesson 23)",hint:"Think about how judges read it."}
 ];
 const INTRO="The Constitution divides power between the nation and the states, but the national government has a powerful way to influence what states do: money. Washington collects more tax money than any state and sends billions of dollars to state governments every year. Most of that money comes with strings attached. Categorical grants pay for a specific purpose, with detailed rules. Block grants give states money for a broad purpose and more freedom to decide how to spend it. Some grants come with conditions, like a requirement to change a state law. And mandates are orders states must follow, sometimes with money to help, and sometimes with no money at all. Today you're the governor of Texas, and your inbox is full of offers from Washington.";
 const MARSHALL="Let the end be legitimate, let it be within the scope of the constitution, and all means which are appropriate, which are plainly adapted to that end, which are not prohibited, but consist with the letter and spirit of the constitution, are constitutional. That the power to tax involves the power to destroy; that the power to destroy may defeat and render useless the power to create; that there is a plain repugnance in conferring on one government a power to control the constitutional measures of another.";
@@ -406,12 +417,12 @@ function ONCLICK(t){
 }
 const STEPS={class:[
  {code:"1FHS3N",name:"Start",html:()=>`<div class="hero"><div><div class="lab">At home · about 45 minutes</div><p class="big">What happens when Washington offers Texas money with strings attached?</p><p>By the end of this lesson you should be able to brief McCulloch v. Maryland and explain grants, conditions, and mandates.</p></div><div>${video("intro","Lesson 25 (Home) Intro: money with strings")}</div></div>`},
- {code:"1FHR8W",name:"Recap",html:()=>`<div class="lab">Quick recap · last class</div><h2>Legit or busted?</h2><p>Last class you fact-checked who can do what. Three quick questions.</p>${quiz(QUIZ.recap,'recap')}`},
+ {code:"1FHR8W",name:"Recap",html:()=>`<div class="lab">Quick recap · last class</div><h2>Legit or busted?</h2><p>Last class you fact-checked who can do what. Five quick questions.</p>${quiz(QUIZ.recap,'recap')}`},
  {code:"1FHQ4B",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>Money with strings</h2>${reader('r-intro',INTRO,'intro',{list:[[4],[5],[6],[7]],labels:['🎯 Categorical grants','🧱 Block grants','🪢 Conditions','📣 Mandates'],terms:[['Categorical grants','money for a specific purpose with detailed rules'],['mandates','federal orders states must follow']]})}`},
- {code:"1FHT7K",name:"Case brief",html:()=>`<div class="lab">Original source · case brief</div><h2>McCulloch v. Maryland (1819)</h2><p>Chief Justice John Marshall wrote these lines for a unanimous Supreme Court. Listen as you read, and use the word help below.</p>${source('r-marshall',MARSHALL,'marshall','Chief Justice John Marshall','opinion of the Court, McCulloch v. Maryland','1819','Excerpts from the Library of Congress, U.S. Reports, 17 U.S. 316.','https://www.loc.gov/item/usrep017316/')}
+ {code:"1FHT7K",name:"Case brief",html:()=>`<div class="lab">Original source · case brief</div><h2>McCulloch v. Maryland (1819)</h2>${pic('Lesson-25-Home-img-marshall.jpg','Portrait of Chief Justice John Marshall','Chief Justice John Marshall, painted by Henry Inman in 1832.','Public domain, via Wikimedia Commons.')}<p>Chief Justice John Marshall wrote these lines for a unanimous Supreme Court. Listen as you read, and use the word help below.</p>${source('r-marshall',MARSHALL,'marshall','Chief Justice John Marshall','opinion of the Court, McCulloch v. Maryland','1819','Excerpts from the Library of Congress, U.S. Reports, 17 U.S. 316.','https://www.loc.gov/item/usrep017316/')}
    <p class="note"><span class="gloss">the end</span><span class="tip">the goal</span> <span class="gloss">plainly adapted</span><span class="tip">clearly suited</span> <span class="gloss">consist with</span><span class="tip">fit with</span> <span class="gloss">render useless</span><span class="tip">make worthless</span> <span class="gloss">repugnance</span><span class="tip">contradiction</span> <span class="gloss">conferring</span><span class="tip">giving</span></p>${quiz(QUIZ.marshall,'marshall')}`},
  {code:"1FHN2D",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Words for money and power</h2><p>Tap each card, then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
- {code:"1FHR1C",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>The bank case</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
+ {code:"1FHR1C",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>The bank case</h2>${pic('Lesson-25-Home-img-secondbank.jpg','The Second Bank of the United States, a building with tall columns','The Second Bank of the United States in Philadelphia, the bank at the center of <i>McCulloch v. Maryland</i>.','Photo: Bestbudbrian, CC BY-SA 4.0, via Wikimedia Commons.')}<p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
  {code:"1FHR2M",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Grants, conditions, and mandates</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
  {code:"1FHI5X",name:"Governor's inbox",html:giHTML},
  {code:"1FHZ6T",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>Follow the money</h2><p>An informed citizen can say this: <b>McCulloch v. Maryland confirmed Congress's implied powers and federal supremacy, and today the national government shapes state policy through categorical grants, block grants, conditions of aid, and mandates.</b></p>
@@ -423,7 +434,7 @@ const REQ={class:[
  ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
  ()=>QUIZ.recap.map((q,i)=>['q:recap-'+i,`Answer recap question ${i+1}`]),
  ()=>[['audio:intro','Listen all the way through']],
- ()=>[['audio:marshall','Listen to Marshall all the way through'],...QUIZ.marshall.map((q,i)=>['q:marshall-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:marshall','Listen to Marshall all the way through'],['audio:pw_marshall','Listen to the plain-words version'],...QUIZ.marshall.map((q,i)=>['q:marshall-'+i,`Answer question ${i+1}`])],
  ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
  ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],

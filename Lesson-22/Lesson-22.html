@@ -131,6 +131,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#1f3b6b,#132545);--sea2:light-dark(#3f6fc2,#8fb0ec)} .pg{border-radius:18px;border:2px solid var(--line);padding:16px;margin-top:10px;background:var(--paper)}.alarm{display:flex;gap:12px;align-items:flex-start}.alarm .em{font-size:38px;line-height:1}.alarm p{margin:0;font:500 18px/1.45 "Source Serif 4",serif}.who{display:inline-block;padding:3px 10px;border-radius:20px;font:800 12px "Libre Franklin",sans-serif;color:#fff;margin-bottom:6px}.w-L{background:#2f6f3e}.w-E{background:#8a2b2b}.w-J{background:#5b3d8a}.scale{font-size:54px;text-align:center;margin:6px 0;transition:transform .6s}.checks{display:grid;gap:8px;margin-top:10px}.checks .opt{text-align:left}.wall{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.wall span{font-size:20px}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +257,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -321,11 +328,13 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 //@h1 Power-grab defense
 //@key L22
 //@css :root{--sea:light-dark(#1f3b6b,#132545);--sea2:light-dark(#3f6fc2,#8fb0ec)} .pg{border-radius:18px;border:2px solid var(--line);padding:16px;margin-top:10px;background:var(--paper)}.alarm{display:flex;gap:12px;align-items:flex-start}.alarm .em{font-size:38px;line-height:1}.alarm p{margin:0;font:500 18px/1.45 "Source Serif 4",serif}.who{display:inline-block;padding:3px 10px;border-radius:20px;font:800 12px "Libre Franklin",sans-serif;color:#fff;margin-bottom:6px}.w-L{background:#2f6f3e}.w-E{background:#8a2b2b}.w-J{background:#5b3d8a}.scale{font-size:54px;text-align:center;margin:6px 0;transition:transform .6s}.checks{display:grid;gap:8px;margin-top:10px}.checks .opt{text-align:left}.wall{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.wall span{font-size:20px}
+const PLAIN={fed51:"Madison's saying people aren't angels, so we need government. And whoever runs the government isn't an angel either. So you've got to build a government strong enough to control the people, and then make it control itself. The trick is to set the ambition of one branch against the ambition of another."};  // Earl reads these "In plain words" summaries
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 22 Intro" and "Lesson 22 Recap" YouTube IDs
   audio: {
     intro: "Lesson-22.mp3",      // Quentin: if men were angels
     fed51: "Lesson-22-federalist.mp3",      // Christopher: Federalist No. 51 excerpts
+    pw_fed51: "Lesson-22-plain-fed51.mp3",  // Earl: plain-words summary
     reading1: "Lesson-22-reading-1.mp3",   // Hope: main reading, part 1
     reading2: "Lesson-22-reading-2.mp3"    // Hope: main reading, part 2
   },
@@ -334,7 +343,9 @@ const LESSON = {
 QUIZ.flash=[
  {q:"Which piece of an argument fairly answers the other side's best point?",o:["Claim","Evidence","Reasoning","Rebuttal"],a:3,why:"(Lesson 21)",hint:"The lock on the door."},
  {q:"The Electoral College was a compromise between…",o:["Big states and small states over the Senate","Congress choosing the president and the people choosing directly","The North and South over tariffs","Federalists and the king"],a:1,why:"(Lesson 20)",hint:"Convention floor, issue 4."},
- {q:"The Three-Fifths Compromise decided how to count…",o:["Senators in each state","Enslaved people for representation and taxes","Votes in the Electoral College only","Members of the Supreme Court"],a:1,why:"A compromise over slavery, later erased by the Fourteenth Amendment. (Lesson 20)",hint:"Population and slavery."}
+ {q:"The Three-Fifths Compromise decided how to count…",o:["Senators in each state","Enslaved people for representation and taxes","Votes in the Electoral College only","Members of the Supreme Court"],a:1,why:"A compromise over slavery, later erased by the Fourteenth Amendment. (Lesson 20)",hint:"Population and slavery."},
+ {q:"The Sixth Amendment guarantees…",o:["Freedom of religion","A speedy and public trial, with a lawyer","The right to bear arms","Freedom from quartering soldiers"],a:1,why:"(Lesson 12)",hint:"Think about someone accused of a crime."},
+ {q:"Lincoln's “new birth of freedom” was his hope that the war would…",o:["Remake the nation so freedom reached more people","Bring back the king","End elections","Split the country in two"],a:0,why:"(Lesson 7)",hint:"A new beginning."}
 ];
 const INTRO="The founders had a problem. They needed a government strong enough to work, unlike the Articles, but they didn't trust anyone with too much power, including themselves. Their solution had two parts. First, separation of powers: the job of governing is split among three branches. Congress makes the laws, the president carries them out, and the courts interpret them. Second, checks and balances: each branch gets tools to stop the others from going too far. In Federalist No. 51, James Madison explained the idea in one famous line. Ambition must be made to counteract ambition. In other words, let power-hungry people in each branch guard against power-hungry people in the others. Today, every branch is going to try a power grab, and it's your job to stop each one with the right check.";
 const FED51="But what is government itself, but the greatest of all reflections on human nature? If men were angels, no government would be necessary. If angels were to govern men, neither external nor internal controls on government would be necessary. In framing a government which is to be administered by men over men, the great difficulty lies in this: you must first enable the government to control the governed; and in the next place oblige it to control itself. Ambition must be made to counteract ambition.";
@@ -415,9 +426,9 @@ function ONCLICK(t){
 }
 const STEPS={class:[
  {code:"1ECS8F",name:"Start",html:()=>`<div class="hero"><div><div class="lab">In class · about 50 minutes</div><p class="big">How do you build a government that can't take over?</p><p>By the end of class you should be able to explain separation of powers, use checks and balances to stop a power grab, and describe impeachment and removal.</p></div><div>${video("intro","Lesson 22 Intro: if men were angels")}</div></div>`},
- {code:"1ECF3T",name:"Flashback",html:()=>`<div class="lab">Flashback · 3 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
+ {code:"1ECF3T",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
  {code:"1ECQ6M",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>If men were angels</h2>${reader('r-intro',INTRO,'intro',{list:[[3],[4],[5]],labels:['🏛️ Congress makes laws','🦅 The president carries them out','⚖️ The courts interpret them'],terms:[['separation of powers','splitting government among three branches'],['checks and balances','each branch can limit the others']]})}`},
- {code:"1ECT9B",name:"The source",html:()=>`<div class="lab">Original source</div><h2>Madison in his own words</h2><p>These sentences come from Federalist No. 51, published in February 1788. Listen as you read, and use the word help below.</p>${source('r-fed51',FED51,'fed51','James Madison (as Publius)','The Federalist No. 51','1788','Excerpts from the Library of Congress, The Federalist Papers.','https://guides.loc.gov/federalist-papers/text-51-60')}
+ {code:"1ECT9B",name:"The source",html:()=>`<div class="lab">Original source</div><h2>Madison in his own words</h2>${pic('Lesson-22-img-madison.jpg','Portrait of James Madison','James Madison, painted by Gilbert Stuart around 1804.','Public domain, via Wikimedia Commons.')}<p>These sentences come from Federalist No. 51, published in February 1788. Listen as you read, and use the word help below.</p>${source('r-fed51',FED51,'fed51','James Madison (as Publius)','The Federalist No. 51','1788','Excerpts from the Library of Congress, The Federalist Papers.','https://guides.loc.gov/federalist-papers/text-51-60')}
    <p class="note"><span class="gloss">reflections on</span><span class="tip">mirrors of, things that reveal</span> <span class="gloss">framing</span><span class="tip">designing</span> <span class="gloss">administered</span><span class="tip">run</span> <span class="gloss">oblige</span><span class="tip">force</span> <span class="gloss">counteract</span><span class="tip">work against</span></p>${quiz(QUIZ.fed51,'fed51')}`},
  {code:"1ECN2W",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Words for divided power</h2><p>Tap each card, then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
  {code:"1ECR1H",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Three branches, many checks</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
@@ -432,7 +443,7 @@ const REQ={class:[
  ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
  ()=>QUIZ.flash.map((q,i)=>['q:flash-'+i,`Answer question ${i+1}`]),
  ()=>[['audio:intro','Listen all the way through']],
- ()=>[['audio:fed51','Listen to Madison all the way through'],...QUIZ.fed51.map((q,i)=>['q:fed51-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:fed51','Listen to Madison all the way through'],['audio:pw_fed51','Listen to the plain-words version'],...QUIZ.fed51.map((q,i)=>['q:fed51-'+i,`Answer question ${i+1}`])],
  ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
  ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],

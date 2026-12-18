@@ -131,6 +131,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#4b2e6b,#33204a);--sea2:light-dark(#8a63b8,#b896e6)} .appl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;border-radius:14px;padding:18px;border:1px solid var(--line);background:var(--bg);margin:12px 0}.appl .face{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:54px;background:color-mix(in srgb,var(--sea2) 18%,transparent)}.appl h3{margin:0 0 6px}.appl ul{margin:0;padding-left:18px}.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.job{all:unset;cursor:pointer;text-align:center;padding:12px 6px;border-radius:10px;border:2px solid var(--line);font:700 15px "Libre Franklin",sans-serif;background:var(--bg)}.job.on{border-color:var(--sea2);background:color-mix(in srgb,var(--sea2) 16%,transparent)}.job.on::before{content:"✓ "}.job:focus-visible{outline:3px solid var(--red)}.verdict{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.verdict div{border-radius:10px;padding:10px;font-size:14px}.verdict .y{background:var(--okbg)}.verdict .n{background:var(--nobg)}.posting{border:2px dashed var(--sea2);border-radius:14px;padding:14px 18px;margin:10px 0}.hired{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.hired span{font:600 13px "Libre Franklin",sans-serif;padding:6px 10px;border-radius:20px;background:var(--line)}@media(max-width:620px){.appl{grid-template-columns:1fr}.jobs,.verdict{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +257,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -321,11 +328,13 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 //@h1 Help wanted: three branches
 //@key L10
 //@css :root{--sea:light-dark(#4b2e6b,#33204a);--sea2:light-dark(#8a63b8,#b896e6)} .appl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;border-radius:14px;padding:18px;border:1px solid var(--line);background:var(--bg);margin:12px 0}.appl .face{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:54px;background:color-mix(in srgb,var(--sea2) 18%,transparent)}.appl h3{margin:0 0 6px}.appl ul{margin:0;padding-left:18px}.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.job{all:unset;cursor:pointer;text-align:center;padding:12px 6px;border-radius:10px;border:2px solid var(--line);font:700 15px "Libre Franklin",sans-serif;background:var(--bg)}.job.on{border-color:var(--sea2);background:color-mix(in srgb,var(--sea2) 16%,transparent)}.job.on::before{content:"✓ "}.job:focus-visible{outline:3px solid var(--red)}.verdict{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.verdict div{border-radius:10px;padding:10px;font-size:14px}.verdict .y{background:var(--okbg)}.verdict .n{background:var(--nobg)}.posting{border:2px dashed var(--sea2);border-radius:14px;padding:14px 18px;margin:10px 0}.hired{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.hired span{font:600 13px "Libre Franklin",sans-serif;padding:6px 10px;border-radius:20px;background:var(--line)}@media(max-width:620px){.appl{grid-template-columns:1fr}.jobs,.verdict{grid-template-columns:repeat(2,minmax(0,1fr))}}
+const PLAIN={fed78:"Hamilton's saying the President holds the army, and Congress holds the money and makes the rules. The courts? They don't have either one. They can't make anybody do anything with force or with cash. All they've got is their judgment, so they're the weakest of the three branches."};  // Earl reads these "In plain words" summaries
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 10 Intro" and "Lesson 10 Recap" YouTube IDs
   audio: {
     intro: "Lesson-10.mp3",      // Quentin: three help-wanted ads
     fed78: "Lesson-10-federalist.mp3",      // Christopher: Federalist 78, sword and purse
+    pw_fed78: "Lesson-10-plain-fed78.mp3",  // Earl: plain-words summary
     reading1: "Lesson-10-reading-1.mp3",   // Hope: main reading, part 1
     reading2: "Lesson-10-reading-2.mp3"   // Hope: main reading, part 2
   },
@@ -334,7 +343,9 @@ const LESSON = {
 QUIZ.flash=[
  {q:"Which principle says power is divided between the national government and the states?",o:["Separation of powers","Federalism","Popular sovereignty","Republicanism"],a:1,why:"Federalism: Washington and Austin each have their own powers. (Lesson 8)",hint:"Think of the Tenth Amendment drawer."},
  {q:"How many U.S. senators are there?",o:["50","100","435","538"],a:1,why:"Two per state. (Lesson 9 (Sat))",hint:"Two from every state."},
- {q:"The President vetoes a bill and Congress overrides the veto. This is an example of…",o:["Checks and balances","Federalism","Popular sovereignty","Limited government"],a:0,why:"Branches limiting each other. (Lesson 8)",hint:"Two branches pushing on each other."}
+ {q:"The President vetoes a bill and Congress overrides the veto. This is an example of…",o:["Checks and balances","Federalism","Popular sovereignty","Limited government"],a:0,why:"Branches limiting each other. (Lesson 8)",hint:"Two branches pushing on each other."},
+ {q:"Limited government means…",o:["Government can do anything a majority wants","Government has only the powers the people give it, and leaders must follow the law","Only a few people may vote","The President can never be voted out"],a:1,why:"(Lesson 8)",hint:"Think boundaries."},
+ {q:"In a direct democracy, citizens…",o:["Elect a king","Let generals decide","Make the laws themselves","Never vote"],a:2,why:"Like ancient Athens or a New England town meeting. (Lesson 6)",hint:"No middleman."}
 ];
 const INTRO="Picture three help-wanted ads in the newspaper. The first one says: Wanted, five hundred and thirty-five people to write the nation's laws, set its taxes, and decide how its money is spent. That is Congress, the legislative branch, created in Article One. The second ad says: Wanted, one person to carry out the laws, command the armed forces, and deal with other countries. That is the President, the executive branch, created in Article Two. The third ad says: Wanted, nine people to decide what the laws mean and whether they follow the Constitution. Must be willing to serve for life. That is the Supreme Court, the judicial branch, created in Article Three. The Constitution even lists the qualifications for some of these jobs, like how old you must be and how long you must have been a citizen. Today you are the hiring manager. You will screen six applicants and decide which jobs each one is allowed to hold. Read the fine print carefully. Some of the rules may surprise you.";
 const FED="The Executive not only dispenses the honors, but holds the sword of the community. The legislature not only commands the purse, but prescribes the rules by which the duties and rights of every citizen are to be regulated. The judiciary, on the contrary, has no influence over either the sword or the purse; no direction either of the strength or of the wealth of the society; and can take no active resolution whatever. It may truly be said to have neither FORCE nor WILL, but merely judgment.";
@@ -409,15 +420,15 @@ const KEYTERMS=[
  ["natural-born citizen","a citizen from birth"]];
 const STEPS={class:[
  {code:"0EBK4M",name:"Start",html:()=>`<div class="hero"><div><div class="lab">Today's big question</div><p class="big">Why split one government into three branches?</p><p>By the end of class you should be able to name the three branches, say what each one does, and give an example of each branch checking another.</p></div><div>${video("intro","Lesson 10 Intro: help wanted")}</div></div>`},
- {code:"0E7RNW",name:"Flashback",html:()=>`<div class="lab">Flashback · 3 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
+ {code:"0E7RNW",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
  {code:"0EQD2H",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>Three help-wanted ads</h2>${reader('r-intro',INTRO,'intro',{list:[[1,2],[3,4],[5,6,7]],labels:['Ad 1 · The legislative branch','Ad 2 · The executive branch','Ad 3 · The judicial branch']})}`},
  {code:"0EXP9C",name:"The job postings",html:()=>`<div class="lab">Three branches · tap each card</div><h2>The job postings</h2><p>Tap each card.</p>${cards(CARDS)}`},
  {code:"0EHT6Z",name:"Hiring desk",html:hireHTML},
- {code:"0EM3VF",name:"Founders' voice",html:()=>`<div class="lab">From the founders</div><h2>“The sword” and “the purse”</h2><p>In <i>Federalist</i> No. 78, Alexander Hamilton compared the power of the three branches.</p>${source('r-fed',FED,'fed78','Alexander Hamilton','<i>Federalist</i> No. 78','1788','Text from the Library of Congress, Federalist Papers full text.','https://guides.loc.gov/federalist-papers/full-text')}
+ {code:"0EM3VF",name:"Founders' voice",html:()=>`<div class="lab">From the founders</div><h2>“The sword” and “the purse”</h2>${pic('Lesson-10-img-hamilton.jpg','Portrait of Alexander Hamilton','Alexander Hamilton, painted by John Trumbull in 1806.','Public domain, via Wikimedia Commons.')}<p>In <i>Federalist</i> No. 78, Alexander Hamilton compared the power of the three branches.</p>${source('r-fed',FED,'fed78','Alexander Hamilton','<i>Federalist</i> No. 78','1788','Text from the Library of Congress, Federalist Papers full text.','https://guides.loc.gov/federalist-papers/full-text')}
    <p class="note"><span class="gloss">dispenses</span><span class="tip">hands out</span> <span class="gloss">prescribes</span><span class="tip">sets down</span> <span class="gloss">resolution</span><span class="tip">decision to act</span></p>${quiz(QUIZ.fed,'fed')}`},
  {code:"0EJW8S",name:"Chain reaction",html:()=>`<div class="lab">Chain reaction · 4 events</div><h2>One bill, three branches</h2><p>Follow one bill as the branches check each other. Each answer leads to the next event.</p>${quiz(QUIZ.chain,'chain')}`},
- {code:"0EUY5L",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Congress and the President</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
- {code:"0ERD8Q",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>The courts, and the checks</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
+ {code:"0EUY5L",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Congress and the President</h2><div class="pics2">${pic('Lesson-10-img-capitol.jpg','The U.S. Capitol building','The U.S. Capitol in Washington, D.C., where Congress meets.','Architect of the Capitol. Public domain, via Wikimedia Commons.')}${pic('Lesson-10-img-whitehouse.jpg','The White House','The White House, where the President lives and works.','Photo: AgnosticPreachersKid, CC BY-SA 3.0, via Wikimedia Commons.')}</div><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
+ {code:"0ERD8Q",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>The courts, and the checks</h2>${pic('Lesson-10-img-scotus.jpg','The U.S. Supreme Court building at dusk','The U.S. Supreme Court building in Washington, D.C.','Photo: Joe Ravi, CC BY-SA 3.0, via Wikimedia Commons.')}<p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
  {code:"0EGA7N",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>Three branches</h2><p>An informed citizen can say this: <b>Congress makes the laws, the President carries them out, and the courts decide what they mean, and each branch can check the other two.</b></p>
    <div class="takeaways"><div><b>Article I</b>Congress: the purse</div><div><b>Article II</b>President: the sword</div><div><b>Article III</b>Courts: judgment</div></div>
    <p>Tomorrow at home: Washington isn't the only government you live under. Who do you call about a pothole?</p>
@@ -429,7 +440,7 @@ const REQ={class:[
  ()=>[['audio:intro','Listen all the way through']],
  ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
  ()=>[['hire','Screen all six applicants']],
- ()=>[['audio:fed78','Listen to Hamilton all the way through'],...QUIZ.fed.map((q,i)=>['q:fed-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:fed78','Listen to Hamilton all the way through'],['audio:pw_fed78','Listen to the plain-words version'],...QUIZ.fed.map((q,i)=>['q:fed-'+i,`Answer question ${i+1}`])],
  ()=>QUIZ.chain.map((q,i)=>['q:chain-'+i,`Event ${i+1}`]),
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
  ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],

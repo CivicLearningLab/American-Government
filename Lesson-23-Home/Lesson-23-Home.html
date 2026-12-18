@@ -131,6 +131,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#0f5d4a,#0a3b2f);--sea2:light-dark(#22a07f,#62d1b3)} .track{display:flex;gap:4px;margin:12px 0;flex-wrap:wrap}.track span{flex:1;min-width:52px;text-align:center;padding:6px 2px;border-radius:10px;border:2px solid var(--line);font:800 11px "Libre Franklin",sans-serif}.track .ok{background:#22a07f;color:#fff;border-color:#22a07f}.track .on{border-color:#22a07f}.gate{border-radius:18px;border:2px solid var(--line);padding:16px;background:var(--paper)}.gate h3{margin:0 0 6px}.amd{display:grid;gap:8px;margin-top:10px}.amd .opt{text-align:left}.mine{border-radius:12px;padding:8px 12px;background:light-dark(#e3f4ef,#173a31);font:700 14px "Libre Franklin",sans-serif;margin-bottom:8px}.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.nums .opt{text-align:center;font-size:18px}@media(max-width:620px){.nums{grid-template-columns:repeat(2,1fr)}}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +257,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -321,20 +328,24 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 //@h1 The amendment gauntlet
 //@key L23H
 //@css :root{--sea:light-dark(#0f5d4a,#0a3b2f);--sea2:light-dark(#22a07f,#62d1b3)} .track{display:flex;gap:4px;margin:12px 0;flex-wrap:wrap}.track span{flex:1;min-width:52px;text-align:center;padding:6px 2px;border-radius:10px;border:2px solid var(--line);font:800 11px "Libre Franklin",sans-serif}.track .ok{background:#22a07f;color:#fff;border-color:#22a07f}.track .on{border-color:#22a07f}.gate{border-radius:18px;border:2px solid var(--line);padding:16px;background:var(--paper)}.gate h3{margin:0 0 6px}.amd{display:grid;gap:8px;margin-top:10px}.amd .opt{text-align:left}.mine{border-radius:12px;padding:8px 12px;background:light-dark(#e3f4ef,#173a31);font:700 14px "Libre Franklin",sans-serif;margin-bottom:8px}.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.nums .opt{text-align:center;font-size:18px}@media(max-width:620px){.nums{grid-template-columns:repeat(2,1fr)}}
+const PLAIN={art5:"Here's how you change the Constitution. First, somebody proposes the change: either two-thirds of both houses of Congress, or a national convention that two-thirds of the states ask for. Then three-fourths of the states have to approve it before it counts."};  // Earl reads these "In plain words" summaries
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 23 (Home) Intro" and "Lesson 23 (Home) Recap" YouTube IDs
   audio: {
     intro: "Lesson-23-Home.mp3",      // Quentin: changing the rules
     art5: "Lesson-23-Home-article-v.mp3",       // Christopher: Article V
+    pw_art5: "Lesson-23-Home-plain-art5.mp3",  // Earl: plain-words summary
     reading1: "Lesson-23-Home-reading-1.mp3",   // Hope: main reading, part 1
     reading2: "Lesson-23-Home-reading-2.mp3"    // Hope: main reading, part 2
   },
   unlockCode: "civics"
 };
 QUIZ.recap=[
- {q:"How can Congress override a presidential veto?",o:["A simple majority in the House","Two-thirds of both houses","A vote of the governors","Asking the Supreme Court"],a:1,why:"(Lesson 22)",hint:"Power-grab defense, grab 3."},
+ {q:"Judicial review is the power of courts to…",o:["Write new laws","Strike down laws that violate the Constitution","Veto bills","Impeach judges"],a:1,why:"(Lesson 22)",hint:"Review means check."},
  {q:"Who presides when the Senate tries an impeached president?",o:["The vice president","The Chief Justice","The Speaker of the House","The Attorney General"],a:1,why:"(Lesson 22)",hint:"Impeachment flowchart."},
- {q:"“Ambition must be made to counteract ambition” comes from…",o:["Federalist No. 51","The Declaration","Brutus No. 1","The Articles of Confederation"],a:0,why:"Madison, 1788. (Lesson 22)",hint:"If men were angels."}
+ {q:"“Ambition must be made to counteract ambition” comes from…",o:["Federalist No. 51","The Declaration","Brutus No. 1","The Articles of Confederation"],a:0,why:"Madison, 1788. (Lesson 22)",hint:"If men were angels."},
+ {q:"Access points are…",o:["Doors in the Capitol","Only polling places","Places in government where citizens can try to influence decisions","Secret meetings"],a:2,why:"Congress, courts, state government, and city hall are all access points. (Lesson 22)",hint:"Ways in."},
+ {q:"Suffrage means…",o:["Suffering under a king","A kind of tax","A court ruling","The right to vote"],a:3,why:"Amendments slowly extended suffrage to more Americans. (Lesson 13)",hint:"Think Election Day."}
 ];
 const INTRO="The founders knew they hadn't written a perfect document. Under the Articles, changing anything required all thirteen states, and nothing ever changed. So in Article V, they made amending the Constitution hard, but possible. An amendment has to clear two hurdles. First, it must be proposed, either by two-thirds of both houses of Congress, or by a national convention called by two-thirds of the state legislatures. Second, it must be ratified by three-fourths of the states. The president has no formal role at all. In more than two hundred and thirty years, Americans have pushed thousands of proposals, and only twenty-seven amendments have made it. Now you'll write your own, and run it through the gauntlet.";
 const ART5="The Congress, whenever two thirds of both Houses shall deem it necessary, shall propose Amendments to this Constitution, or, on the Application of the Legislatures of two thirds of the several States, shall call a Convention for proposing Amendments, which, in either Case, shall be valid to all Intents and Purposes, as Part of this Constitution, when ratified by the Legislatures of three fourths of the several States, or by Conventions in three fourths thereof, as the one or the other Mode of Ratification may be proposed by the Congress.";
@@ -411,12 +422,12 @@ function ONCLICK(t){
 }
 const STEPS={class:[
  {code:"1EHS7V",name:"Start",html:()=>`<div class="hero"><div><div class="lab">At home · about 45 minutes</div><p class="big">How do you change the rules of the whole country?</p><p>By the end of this lesson you should be able to explain the two steps of Article V, the difference between formal and informal change, and two debates the founders left open.</p></div><div>${video("intro","Lesson 23 (Home) Intro: changing the rules")}</div></div>`},
- {code:"1EHR2B",name:"Recap",html:()=>`<div class="lab">Quick recap · last class</div><h2>Power-grab defense</h2><p>Last class you stopped nine power grabs with checks and balances. Three quick questions.</p>${quiz(QUIZ.recap,'recap')}`},
+ {code:"1EHR2B",name:"Recap",html:()=>`<div class="lab">Quick recap · last class</div><h2>Power-grab defense</h2><p>Last class you stopped nine power grabs with checks and balances. Five quick questions.</p>${quiz(QUIZ.recap,'recap')}`},
  {code:"1EHQ5K",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>Changing the rules</h2>${reader('r-intro',INTRO,'intro',{list:[[4],[5],[6]],labels:['📝 Step 1 · Propose','✅ Step 2 · Ratify','🦅 The president: no role'],terms:[['Article V','the part of the Constitution on amendments'],['ratified','formally approved']]})}`},
  {code:"1EHT9M",name:"The source",html:()=>`<div class="lab">Original source</div><h2>Article V in its own words</h2><p>This is one long sentence from Article V of the Constitution. Listen as you read, and use the word help below.</p>${source('r-art5',ART5,'art5','United States Constitution','Article V','1787','Text from the National Archives, The Constitution: A Transcription.','https://www.archives.gov/founding-docs/constitution-transcript')}
    <p class="note"><span class="gloss">deem it necessary</span><span class="tip">decide it's needed</span> <span class="gloss">Application</span><span class="tip">formal request</span> <span class="gloss">several States</span><span class="tip">the individual states</span> <span class="gloss">to all Intents and Purposes</span><span class="tip">in every way</span> <span class="gloss">Mode</span><span class="tip">method</span></p>${quiz(QUIZ.art5,'art5')}`},
  {code:"1EHN4D",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Words for changing the Constitution</h2><p>Tap each card, then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
- {code:"1EHR1P",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Hard, but possible</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
+ {code:"1EHR1P",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Hard, but possible</h2>${pic('Lesson-23-Home-img-amend19.jpg','Document of the Nineteenth Amendment','The Nineteenth Amendment (1920), which guaranteed women the right to vote.','National Archives. Public domain, via Wikimedia Commons.')}<p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
  {code:"1EHR2X",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Questions the founders left open</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
  {code:"1EHG6W",name:"Amendment gauntlet",html:agHTML},
  {code:"1EHZ3F",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>Hard on purpose</h2><p>An informed citizen can say this: <b>under Article V, an amendment is proposed by two-thirds of both houses of Congress or by a convention called by two-thirds of the states, and ratified by three-fourths of the states; because that bar is so high, most constitutional change happens informally.</b></p>
@@ -428,7 +439,7 @@ const REQ={class:[
  ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
  ()=>QUIZ.recap.map((q,i)=>['q:recap-'+i,`Answer recap question ${i+1}`]),
  ()=>[['audio:intro','Listen all the way through']],
- ()=>[['audio:art5','Listen to Article V all the way through'],...QUIZ.art5.map((q,i)=>['q:art5-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:art5','Listen to Article V all the way through'],['audio:pw_art5','Listen to the plain-words version'],...QUIZ.art5.map((q,i)=>['q:art5-'+i,`Answer question ${i+1}`])],
  ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
  ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],

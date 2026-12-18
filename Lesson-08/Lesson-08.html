@@ -131,6 +131,10 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#1f4e79,#163a5a);--sea2:light-dark(#4f8cc9,#7fb0e6)} .drawers{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}.drawer{all:unset;cursor:pointer;text-align:center;padding:12px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font:700 15px "Libre Franklin",sans-serif}.drawer.open{border-color:var(--sea2);background:color-mix(in srgb,var(--sea2) 14%,transparent)}.drawer.got{border-color:var(--ok)}.drawer:focus-visible{outline:3px solid var(--red)}.opened{border-radius:12px;padding:16px 18px;background:light-dark(#f6ecd2,#2e2718);border:1px solid light-dark(#d9c49a,#5a4b2e)}.opened q{display:block;font:italic 18px/1.6 "Source Serif 4",serif;margin:8px 0}.clue{font:700 18px "Libre Franklin",sans-serif;padding:12px 16px;border-radius:12px;border:2px dashed var(--sea2);margin:8px 0}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.dsec{margin:14px 0 20px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.dsec figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +258,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -321,11 +329,48 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 //@h1 The blueprint
 //@key L08
 //@css :root{--sea:light-dark(#1f4e79,#163a5a);--sea2:light-dark(#4f8cc9,#7fb0e6)} .drawers{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}.drawer{all:unset;cursor:pointer;text-align:center;padding:12px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font:700 15px "Libre Franklin",sans-serif}.drawer.open{border-color:var(--sea2);background:color-mix(in srgb,var(--sea2) 14%,transparent)}.drawer.got{border-color:var(--ok)}.drawer:focus-visible{outline:3px solid var(--red)}.opened{border-radius:12px;padding:16px 18px;background:light-dark(#f6ecd2,#2e2718);border:1px solid light-dark(#d9c49a,#5a4b2e)}.opened q{display:block;font:italic 18px/1.6 "Source Serif 4",serif;margin:8px 0}.clue{font:700 18px "Libre Franklin",sans-serif;padding:12px 16px;border-radius:12px;border:2px dashed var(--sea2);margin:8px 0}
+const PLAIN={fed51:"Here's Madison's double protection. First, the people's power gets split between two governments, the national one and the state ones. Then each of those gets split again into separate branches. So the governments keep an eye on each other, and each one keeps an eye on itself."};  // Earl reads these "In plain words" summaries
+const DSEC=`<figure class="dsec"><svg viewBox="0 0 720 470" role="img" aria-labelledby="dsecT dsecD" style="width:100%;height:auto;display:block;font-family:'Libre Franklin',sans-serif">
+<title id="dsecT">Madison's double security</title>
+<desc id="dsecD">The people give power to two governments, the federal government and the state governments, with a line dividing their powers. Each government is then split into three branches: legislative, executive and judicial.</desc>
+<rect x="250" y="8" width="220" height="44" rx="22" fill="var(--sand)" stroke="var(--line)"/>
+<text x="360" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">We the People</text>
+<path d="M300 52 L190 96" stroke="var(--soft)" stroke-width="2" fill="none" marker-end="url(#dsA)"/><path d="M420 52 L530 96" stroke="var(--soft)" stroke-width="2" fill="none" marker-end="url(#dsA)"/>
+<defs><marker id="dsA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs>
+<circle cx="180" cy="170" r="72" fill="var(--sea)" opacity=".92"/>
+<text x="180" y="164" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Federal</text>
+<text x="180" y="186" text-anchor="middle" font-size="15" fill="#fff">government</text>
+<circle cx="540" cy="170" r="72" fill="var(--sea2)"/>
+<text x="540" y="164" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">State</text>
+<text x="540" y="186" text-anchor="middle" font-size="15" fill="#fff">governments</text>
+<line x1="360" y1="100" x2="360" y2="250" stroke="var(--red)" stroke-width="4" stroke-dasharray="10 7"/>
+<rect x="290" y="150" width="140" height="42" rx="8" fill="var(--paper)" stroke="var(--red)" stroke-width="2"/>
+<text x="360" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red)">FEDERALISM</text>
+<text x="360" y="184" text-anchor="middle" font-size="11.5" fill="var(--ink)">the dividing line</text>
+<text x="180" y="208" text-anchor="middle" font-size="11.5" fill="#fff" opacity=".9">war, money, trade</text>
+<text x="540" y="208" text-anchor="middle" font-size="11.5" fill="#fff" opacity=".9">schools, police, roads</text>
+<g font-size="14" text-anchor="middle">
+<rect x="18" y="318" width="104" height="70" rx="10" fill="var(--paper)" stroke="var(--sea)" stroke-width="2"/><text x="70" y="346" font-weight="700" fill="var(--ink)">Legislative</text><text x="70" y="368" font-size="12" fill="var(--soft)">makes laws</text>
+<rect x="128" y="318" width="104" height="70" rx="10" fill="var(--paper)" stroke="var(--sea)" stroke-width="2"/><text x="180" y="346" font-weight="700" fill="var(--ink)">Executive</text><text x="180" y="368" font-size="12" fill="var(--soft)">carries them out</text>
+<rect x="238" y="318" width="104" height="70" rx="10" fill="var(--paper)" stroke="var(--sea)" stroke-width="2"/><text x="290" y="346" font-weight="700" fill="var(--ink)">Judicial</text><text x="290" y="368" font-size="12" fill="var(--soft)">judges cases</text>
+<rect x="378" y="318" width="104" height="70" rx="10" fill="var(--paper)" stroke="var(--sea2)" stroke-width="2"/><text x="430" y="346" font-weight="700" fill="var(--ink)">Legislative</text><text x="430" y="368" font-size="12" fill="var(--soft)">makes laws</text>
+<rect x="488" y="318" width="104" height="70" rx="10" fill="var(--paper)" stroke="var(--sea2)" stroke-width="2"/><text x="540" y="346" font-weight="700" fill="var(--ink)">Executive</text><text x="540" y="368" font-size="12" fill="var(--soft)">carries them out</text>
+<rect x="598" y="318" width="104" height="70" rx="10" fill="var(--paper)" stroke="var(--sea2)" stroke-width="2"/><text x="650" y="346" font-weight="700" fill="var(--ink)">Judicial</text><text x="650" y="368" font-size="12" fill="var(--soft)">judges cases</text>
+</g>
+<path d="M180 242 V280 M70 280 H290 M70 280 V316 M180 280 V316 M290 280 V316" stroke="var(--sea)" stroke-width="2" fill="none"/>
+<path d="M540 242 V280 M430 280 H650 M430 280 V316 M540 280 V316 M650 280 V316" stroke="var(--sea2)" stroke-width="2" fill="none"/>
+<text x="180" y="414" text-anchor="middle" font-size="12.5" fill="var(--ink)">Congress · President · Supreme Court</text>
+<text x="540" y="414" text-anchor="middle" font-size="12.5" fill="var(--ink)">Texas: Legislature · Governor · state courts</text>
+<line x1="360" y1="270" x2="360" y2="420" stroke="var(--red)" stroke-width="4" stroke-dasharray="10 7" opacity=".5"/>
+<text x="360" y="456" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Two governments, three branches each: a “double security” for your rights.</text>
+</svg><figcaption>Madison's “double security,” drawn out. Step 1: the people's power is divided between the federal and state governments (federalism). Step 2: each of those governments is split into three branches (separation of powers).</figcaption></figure>`;
+const BRAINBREAKS=[{after:6,title:"Moving the Constitution (1952)",blurb:"In December 1952 the Declaration and the Constitution moved from the Library of Congress to the National Archives, sealed in cases, riding in an armored vehicle, with tanks, troops and marching bands as escort. Watch the parade.",src:"Lesson-08-bb-archives.mp4",poster:"Lesson-08-bb-archives.jpg",credit:"Transfer of the Declaration of Independence and the Constitution to the National Archives (1952), National Archives. Public domain."}];
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 8 Intro" and "Lesson 8 Recap" YouTube IDs
   audio: {
     intro: "Lesson-08.mp3",      // Quentin: the box of founding documents
     fed51: "Lesson-08-federalist.mp3",      // Christopher: Federalist 51, double security
+    pw_fed51: "Lesson-08-plain-fed51.mp3",  // Earl: plain-words summary
     reading1: "Lesson-08-reading-1.mp3",   // Hope: main reading, part 1
     reading2: "Lesson-08-reading-2.mp3"   // Hope: main reading, part 2
   },
@@ -334,7 +379,9 @@ const LESSON = {
 QUIZ.flash=[
  {q:"In “government of the people, by the people, for the people,” what does “by the people” mean?",o:["Power comes from the people","Citizens do the work of governing, like voting and serving on juries","Government serves the people","The people are ruled by a king"],a:1,why:"By the people: we run it ourselves. (Lesson 7)",hint:"Who does the work?"},
  {q:"The founders' word for a representative democracy with no king is…",o:["Monarchy","Oligarchy","Republic","Confederacy"],a:2,why:"A republic. (Lesson 6)",hint:"Madison contrasted it with a pure democracy."},
- {q:"The English Bill of Rights said the monarch needed Parliament's consent to raise taxes. That's an example of…",o:["Limited government","Divine right","Direct democracy","Dictatorship"],a:0,why:"There were things the king couldn't do alone. (Lesson 5)",hint:"The king's power had boundaries."}
+ {q:"The English Bill of Rights said the monarch needed Parliament's consent to raise taxes. That's an example of…",o:["Limited government","Divine right","Direct democracy","Dictatorship"],a:0,why:"There were things the king couldn't do alone. (Lesson 5)",hint:"The king's power had boundaries."},
+ {q:"Lincoln gave the Gettysburg Address in 1863 to dedicate…",o:["A cemetery for soldiers killed in the battle","A new state capitol","The Lincoln Memorial","A public school"],a:0,why:"(Lesson 7)",hint:"Thousands had died there months before."},
+ {q:"Rule by a king or queen who inherits power is called…",o:["Monarchy","Oligarchy","A republic","Direct democracy"],a:0,why:"Oligarchy is rule by a few; democracy is rule by many. (Lesson 6)",hint:"Mon- means one."}
 ];
 const INTRO="Imagine someone hands you a box labeled Founding Documents. Inside are five pieces of paper. The first, from 1776, is the Declaration of Independence. It explains why the colonies broke away, but it does not set up a government. The second, from 1781, is the Articles of Confederation, America's first try at a national government. It was so weak that Congress could not even collect taxes to pay the soldiers who had won the Revolution. The third, written in Philadelphia in 1787, is the Constitution, the plan of government we still use today. The fourth is a stack of eighty-five newspaper essays called the Federalist Papers, written to convince Americans to accept that plan. And the fifth, from 1791, is the Bill of Rights, ten amendments added to protect individual freedoms. Today you will dig into the most important of these, the Constitution itself. It is shorter than you might think, about forty-five hundred words, about the length of a short story. Your job is a scavenger hunt: find where the Constitution says who is in charge, who does what, and what no one is allowed to do.";
 const FED="In the compound republic of America, the power surrendered by the people is first divided between two distinct governments, and then the portion allotted to each subdivided among distinct and separate departments. Hence a double security arises to the rights of the people. The different governments will control each other, at the same time that each will be controlled by itself.";
@@ -426,11 +473,11 @@ const KEYTERMS=[
  ["federalism","power divided between national and state governments"]];
 const STEPS={class:[
  {code:"0DCS2S",name:"Start",html:()=>`<div class="hero"><div><div class="lab">Today's big question</div><p class="big">How does the Constitution keep power in check?</p><p>By the end of class you should be able to name the founding documents in order and the six big principles of the Constitution.</p></div><div>${video("intro","Lesson 8 Intro: the blueprint")}</div></div>`},
- {code:"0DC5EK",name:"Flashback",html:()=>`<div class="lab">Flashback · 3 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
- {code:"0DCSTG",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>A box of founding documents</h2>${reader('r-intro',INTRO,'intro',{list:[[2,3],[4,5],[6],[7],[8]],labels:['1776 · Declaration of Independence','1781 · Articles of Confederation','1787 · Constitution','1787–88 · Federalist Papers','1791 · Bill of Rights']})}`},
+ {code:"0DC5EK",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
+ {code:"0DCSTG",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>A box of founding documents</h2>${pic('Lesson-08-img-const1.jpg','First page of the Constitution with We the People in large script','The first page of the Constitution. “We the People” is written in the largest letters on the page.','National Archives. Public domain, via Wikimedia Commons.')}${reader('r-intro',INTRO,'intro',{list:[[2,3],[4,5],[6],[7],[8]],labels:['1776 · Declaration of Independence','1781 · Articles of Confederation','1787 · Constitution','1787–88 · Federalist Papers','1791 · Bill of Rights']})}`},
  {code:"0DCJ2A",name:"Scavenger hunt",html:huntHTML},
  {code:"0DCEAP",name:"Name it",html:()=>`<div class="lab">Six big principles · tap each card</div><h2>The six principles you just found</h2><p>Tap each card, then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
- {code:"0DCLNE",name:"Founders' voice",html:()=>`<div class="lab">From the founders</div><h2>“A double security”</h2><p>In <i>Federalist</i> No. 51, Madison explained how the Constitution splits power two ways.</p>${source('r-fed',FED,'fed51','James Madison','<i>Federalist</i> No. 51','1788','The Founders\' Constitution, Vol. 1, Ch. 10, Doc. 16.','https://press-pubs.uchicago.edu/founders/documents/v1ch10s16.html')}
+ {code:"0DCLNE",name:"Founders' voice",html:()=>`<div class="lab">From the founders</div><h2>“A double security”</h2><p>In <i>Federalist</i> No. 51, Madison explained how the Constitution splits power two ways.</p>${DSEC}${source('r-fed',FED,'fed51','James Madison','<i>Federalist</i> No. 51','1788','The Founders\' Constitution, Vol. 1, Ch. 10, Doc. 16.','https://press-pubs.uchicago.edu/founders/documents/v1ch10s16.html')}
    <p class="note"><span class="gloss">compound</span><span class="tip">made of more than one part</span> <span class="gloss">surrendered</span><span class="tip">handed over</span> <span class="gloss">allotted</span><span class="tip">given as a share</span> <span class="gloss">departments</span><span class="tip">branches</span></p>${quiz(QUIZ.fed,'fed')}`},
  {code:"0DCAYB",name:"Principle match",html:()=>`<div class="lab">Sort it · ${Math.min((S.sorts.prin||{i:0}).i,8)} of 8</div><h2>Which principle is at work?</h2>${sorter('prin',SORTS.prin.items,PB,'All matched. These six ideas hold up the whole Constitution.')}`},
  {code:"0DCBYT",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>The founding documents</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
@@ -446,7 +493,7 @@ const REQ={class:[
  ()=>[['audio:intro','Listen all the way through']],
  ()=>[['hunt','Solve all nine clues']],
  ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
- ()=>[['audio:fed51','Listen to Madison all the way through'],...QUIZ.fed.map((q,i)=>['q:fed-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:fed51','Listen to Madison all the way through'],['audio:pw_fed51','Listen to the plain-words version'],...QUIZ.fed.map((q,i)=>['q:fed-'+i,`Answer question ${i+1}`])],
  ()=>[['sort:prin','Match all eight examples']],
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
  ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],

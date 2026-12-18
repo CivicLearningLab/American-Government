@@ -127,6 +127,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.rail{display:none}.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--red)}.dots i.done{background:var(--sea2)}}
 @media(max-width:700px){.hero,.sim{grid-template-columns:minmax(0,1fr)}.bins,.tally{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -231,6 +234,7 @@ addEventListener('DOMContentLoaded',()=>GAME.hud());
 <script>
 {
 /* ===== TEACHER SETTINGS: fill these in, nothing else needs to change ===== */
+const PLAIN={hobbes:"Old Hobbes is saying that without somebody in charge, it's every person for himself. Nobody plants a crop or builds a thing, because somebody might just take it. Everybody lives scared. And life ends up lonely, poor, mean, rough, and short.",locke1:"Locke's saying that before there's any government, folks are naturally free. You can run your own life and handle your own things however you see fit, without asking anybody's permission, as long as you stay inside the basic rules of right and wrong.",locke3:"Even with no government, Locke says there's still a rule everybody ought to follow, and plain common sense teaches it. We're all equal, so nobody's got the right to hurt somebody else's life, health, freedom, or property.",locke2:"Here's the problem Locke sees. When everybody gets to be the judge in their own fight, folks go easy on themselves and their friends, and they go too hard on everybody else. That makes a mess. So the fix is a government with fair judges."};  // Earl reads these "In plain words" summaries
 const LESSON = {
   videos: {                 // unlisted YouTube video IDs (the part after watch?v=); leave "" to show a placeholder
     intro: "5TlRY2OqNC4",            // "Lesson 2 (Home) Intro" video, plays at Start
@@ -239,9 +243,13 @@ const LESSON = {
   audio: {                  // MP3 files saved beside this HTML file; leave "" to use the browser voice
     intro: "Lesson-02-Home.mp3",              //          Quentin: Before anyone is in charge
     hobbes: "Lesson-02-Home-hobbes.mp3",             //   Christopher: Hobbes, Leviathan ch. 13
+    pw_hobbes: "Lesson-02-Home-plain-hobbes.mp3",  // Earl: plain-words summary
     locke1: "Lesson-02-Home-1.mp3",//                       Christopher: Locke sec. 4
+    pw_locke1: "Lesson-02-Home-plain-locke1.mp3",  // Earl: plain-words summary
     locke3: "Lesson-02-Home-3.mp3",             //        Christopher: Locke sec. 6
+    pw_locke3: "Lesson-02-Home-plain-locke3.mp3",  // Earl: plain-words summary
     locke2: "Lesson-02-Home-2.mp3",//                       Christopher: Locke sec. 13
+    pw_locke2: "Lesson-02-Home-plain-locke2.mp3",  // Earl: plain-words summary
     reading1: "Lesson-02-Home-reading-1.mp3",   //   Hope: main reading, part 1
     reading2: "Lesson-02-Home-reading-2.mp3"   //   Hope: main reading, part 2
   },
@@ -285,8 +293,12 @@ function reader(id, text, audioKey){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${sents.map((s,i)=>`<span class="s" data-i="${i}">${esc(s)}</span>`).join('')}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -335,7 +347,7 @@ QUIZ.r2=[
  {q:"When Jefferson wrote about the consent of the governed, whose ideas was he building on?",o:["John Locke", "Napoleon", "Thomas Hobbes", "King George"],a:0,why:"Jefferson built on Locke's social contract.",hint:"Look back at the reading."}
 ];
 QUIZ.recap=[
- {q:"On the island, the seawall protected every hut, even the huts of people who didn't help build it. Which job of government did it show?",o:["Make rules","Settle disputes","Provide what no one can do alone","Enforce the rules"],a:2,why:"A seawall is a public good. It protects everyone at once, so it takes the whole community to build it.",hint:"Could one family build it alone?"},
+ {q:"Power that people accept as the rightful power to make decisions is called…",o:["Politics","Anarchy","Authority","Wealth"],a:2,why:"Authority is power people agree is legitimate. (Lesson 1)",hint:"Not just power, but accepted power."},
  {q:"A streetlight lights the road for every neighbor, even the ones who didn't help pay for it. What kind of good is it?",o:["A private good","A public good","A toll good","A common good"],a:1,why:"No one can be kept out of the light, so it's a public good. Remember the free-rider problem.",hint:"Can anyone be shut out of the light?"},
  {q:"Madison wrote, “If men were angels…” What comes next?",o:["“…they would need a king.”","“…no government would be necessary.”","“…they would never vote.”","“…laws would be stricter.”"],a:1,why:"People aren't perfect, so a community needs government. And because leaders aren't angels either, government needs limits too.",hint:"Think about why the island needed rules at all."}
 ];
@@ -411,7 +423,7 @@ class:[
  {code:"0AHPTQ",name:"Make the deal",html:dealHTML},
  {code:"0AHBSB",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Now put names on the deal</h2><p>Tap each card and read the definition. Then fill in the matching blanks on this lesson's workbook page.</p><div class="cards">${CARDS.map((c,i)=>`<button class="card ${DONE.has('card:'+i)?'flip':''}" data-card="${i}"><span class="t">${c.t}</span><span class="d">${c.d}</span></button>`).join('')}</div>`},
  {code:"0AHDMC",name:"Hobbes or Locke?",html:sortHTML},
- {code:"0AH3J5",name:"Founders' bookshelf",html:()=>`<div class="lab">From the founders' bookshelf</div><h2>Hear it from Hobbes and Locke</h2><p>The founders didn't just hear about these ideas secondhand. They read these books. Listen to each passage all the way through.</p>
+ {code:"0AH3J5",name:"Founders' bookshelf",html:()=>`<div class="lab">From the founders' bookshelf</div><h2>Hear it from Hobbes and Locke</h2><div class="pics2">${pic('Lesson-02-Home-img-leviathan.jpg','Frontispiece of Hobbes\'s Leviathan showing a giant king made of many small people','The front picture of Thomas Hobbes\'s <i>Leviathan</i> (1651): a ruler whose body is made of the people.','Public domain, via Wikimedia Commons.')}${pic('Lesson-02-Home-img-locke.jpg','Portrait of John Locke','John Locke, painted by Godfrey Kneller in 1697.','Public domain, via Wikimedia Commons.')}</div><p>The founders didn't just hear about these ideas secondhand. They read these books. Listen to each passage all the way through.</p>
    <h3>Thomas Hobbes: life without a government</h3>${source('r-hob',HOBBES,'hobbes','Thomas Hobbes','<i>Leviathan</i>, Chapter 13','1651','Spelling modernized; some words left out.','https://www.gutenberg.org/ebooks/3207')}
    <p class="note"><span class="gloss">common power</span><span class="tip">a government strong enough to keep order over everyone</span> <span class="gloss">awe</span><span class="tip">fear and respect</span> <span class="gloss">industry</span><span class="tip">work, building, business</span></p>
    <h3>John Locke, § 4: how people start out</h3>${source('r-l1',LOCKE1,'locke1','John Locke','<i>Second Treatise of Government</i> § 4','1689','Spelling modernized. The Founders\' Constitution, Vol. 1, Ch. 2, Doc. 1.','https://press-pubs.uchicago.edu/founders/documents/v1ch2s1.html')}
@@ -462,7 +474,7 @@ const REQ={
   ()=>[['deal','Decide all eight powers']],
   ()=>CARDS.map((c,i)=>['card:'+i,`Open the “${c.t}” card`]),
   ()=>[['sort','Sort all eight statements']],
-  ()=>[['audio:hobbes','Listen to Hobbes all the way through'],['audio:locke1','Listen to Locke § 4 all the way through'],['audio:locke3','Listen to Locke § 6 all the way through'],['audio:locke2','Listen to Locke § 13 all the way through']],
+  ()=>[['audio:hobbes','Listen to Hobbes all the way through'],['audio:pw_hobbes','Hear Hobbes in plain words'],['audio:locke1','Listen to Locke § 4 all the way through'],['audio:pw_locke1','Hear Locke § 4 in plain words'],['audio:locke3','Listen to Locke § 6 all the way through'],['audio:pw_locke3','Hear Locke § 6 in plain words'],['audio:locke2','Listen to Locke § 13 all the way through'],['audio:pw_locke2','Hear Locke § 13 in plain words']],
   ()=>QUIZ.shelf.map((q,i)=>['q:shelf-'+i,`Answer question ${i+1}`]),
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
  ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],

@@ -131,6 +131,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#2f4a3a,#1e3327);--sea2:light-dark(#6f9c7d,#8cc29d)} .rooms{display:flex;gap:8px;margin:6px 0 16px}.rooms i{flex:1;height:10px;border-radius:5px;background:var(--line)}.rooms i.open{background:var(--ok)}.rooms i.now{background:var(--red)}.door{display:flex;gap:14px;align-items:center;margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--bg);border:2px solid var(--line);font:700 16px "Libre Franklin",sans-serif}.door svg{flex:none}.door.ok{border-color:var(--ok);background:var(--okbg)}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +257,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -321,24 +328,30 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 //@h1 Is the ruler above the law?
 //@key 0BH
 //@css :root{--sea:light-dark(#2f4a3a,#1e3327);--sea2:light-dark(#6f9c7d,#8cc29d)} .rooms{display:flex;gap:8px;margin:6px 0 16px}.rooms i{flex:1;height:10px;border-radius:5px;background:var(--line)}.rooms i.open{background:var(--ok)}.rooms i.now{background:var(--red)}.door{display:flex;gap:14px;align-items:center;margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--bg);border:2px solid var(--line);font:700 16px "Libre Franklin",sans-serif}.door svg{flex:none}.door.ok{border-color:var(--ok);background:var(--okbg)}
+const PLAIN={magna:"Now here's what that means in plain words. The king can't just lock you up, take your land, run you out of the country, or ruin you because he feels like it. If he wants to punish you, he's got to follow the law and give you a fair hearing with folks like you. Nobody's above the law. Not even the king.",mayflower:"The Pilgrims are making a promise to each other before they ever step off the boat. They're banding together as one community, and they'll make fair laws for the good of everybody. And they all promise to follow those laws.",ebr:"Parliament is telling the king two things. One: you can't just switch off the laws on your own say-so. Two: you can't take people's money in taxes unless Parliament agrees to it. In other words, the king doesn't get the final word anymore."};  // Earl reads these "In plain words" summaries
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 5 (Home) Intro" and "Lesson 5 (Home) Recap" YouTube IDs
   audio: {
     intro: "Lesson-05-Home.mp3",      // Quentin: Runnymede, 1215
     magna: "Lesson-05-Home-magna.mp3",      // Christopher: Magna Carta clause 39
+    pw_magna: "Lesson-05-Home-plain-magna.mp3",  // Earl: plain-words summary
     mayflower: "Lesson-05-Home-mayflower.mp3",  // Christopher: Mayflower Compact
+    pw_mayflower: "Lesson-05-Home-plain-mayflower.mp3",  // Earl: plain-words summary
     ebr: "Lesson-05-Home-ebr.mp3",        // Christopher: English Bill of Rights
+    pw_ebr: "Lesson-05-Home-plain-ebr.mp3",  // Earl: plain-words summary
     reading1: "Lesson-05-Home-reading-1.mp3",   // Hope: main reading, part 1
     reading2: "Lesson-05-Home-reading-2.mp3"   // Hope: main reading, part 2
   },
   unlockCode: "civics"
 };
 QUIZ.recap=[
- {q:"The Declaration says governments get their just powers from…",o:["The king","The consent of the governed","The army","The church"],a:1,why:"Consent of the governed: power comes from the people.",hint:"“deriving their just powers from…”"},
+ {q:"Which is one of the six goals in the Preamble?",o:["Establish Justice","Crown a king","Collect state taxes","Choose a national church"],a:0,why:"The others: a more perfect Union, domestic Tranquility, the common defence, the general Welfare, and the Blessings of Liberty. (Lesson 4)",hint:"“…in Order to form a more perfect Union, establish…”"},
  {q:"The long list in the Declaration of things the king did wrong is called the…",o:["Preamble","Grievances","Amendments","Articles"],a:1,why:"The grievances were the evidence that the king broke the social contract.",hint:"A formal complaint."},
- {q:"“Popular sovereignty” means…",o:["The most popular person rules","The people are the source of government's authority","States are more powerful than the nation","The king is chosen by God"],a:1,why:"Power flows up from the people.",hint:"Think of “We the People.”"}
+ {q:"“Popular sovereignty” means…",o:["The most popular person rules","The people are the source of government's authority","States are more powerful than the nation","The king is chosen by God"],a:1,why:"Power flows up from the people.",hint:"Think of “We the People.”"},
+ {q:"Thomas Paine's 1776 pamphlet that pushed colonists toward independence was called…",o:["The Federalist","Common Sense","Poor Richard's Almanack","The Rights of Man"],a:1,why:"(Lesson 3)",hint:"Two words: something everyone should have."},
+ {q:"Hobbes thought people need a strong government mainly to…",o:["Win elections","Protect free speech","Keep order and stop violence","Build schools"],a:2,why:"Without government, Hobbes said, life would be a war of all against all. (Lesson 2)",hint:"Think “nasty, brutish, and short.”"}
 ];
-const INTRO="In the year 1215, in a meadow beside the River Thames called Runnymede, the King of England was cornered. King John had lost wars, squeezed his nobles for money, and thrown people in prison whenever he pleased. Now the most powerful barons in England had raised an army against him, and they wanted a promise in writing: the king would follow the law like everyone else. John set his seal on the document, though he had no intention of keeping his word. But the idea he sealed outlived him by more than eight hundred years. In this lesson you will travel from that meadow to a church in Virginia, to the deck of a ship off Cape Cod, and to the halls of Parliament in London. In each place you will find a clue to one of the oldest questions in government: is the ruler above the law, or under it? Solve each clue to unlock the next door.";
+const INTRO="In the year 1215, in a meadow beside the River Thames called Runnymede, the King of England was cornered. King John had lost wars, squeezed his nobles for money, and thrown people in prison whenever he pleased. Now the most powerful barons in England had raised an army against him, and they wanted a promise in writing: the king would follow the law like everyone else. That promise was Magna Carta, which means the Great Charter. In June 1215, at Runnymede, King John agreed to it and set his royal seal on it, the way kings signed documents then, though he had no intention of keeping his word. Magna Carta said that no free man could be thrown in prison or punished except by the lawful judgment of his peers or by the law of the land. In other words, even the king was under the law. But the idea he sealed outlived him by more than eight hundred years. In this lesson you will travel from that meadow to a church in Virginia, to the deck of a ship off Cape Cod, and to the halls of Parliament in London. In each place you will find a clue to one of the oldest questions in government: is the ruler above the law, or under it? Solve each clue to unlock the next door.";
 const MAGNA="No freeman shall be taken or imprisoned or disseised or exiled or in any way destroyed, nor will we go upon him nor send upon him, except by the lawful judgment of his peers or by the law of the land.";
 const MAYF="We, whose names are underwritten, do by these presents solemnly and mutually, in the presence of God and one of another, covenant and combine ourselves together into a civil body politic, for our better ordering and preservation; and by virtue hereof to enact, constitute, and frame such just and equal laws, ordinances, acts, constitutions, and offices, from time to time, as shall be thought most meet and convenient for the general good of the colony, unto which we promise all due submission and obedience.";
 const EBR="That the pretended power of suspending the laws or the execution of laws by regal authority without consent of Parliament is illegal. That levying money for or to the use of the Crown by pretence of prerogative, without grant of Parliament, for longer time, or in other manner than the same is or shall be granted, is illegal.";
@@ -424,12 +437,12 @@ QUIZ.check=[
 const STEPS={class:[
  {code:"0BHBAL",name:"Start",html:()=>`<div class="hero"><div><div class="lab">At home · about 45 minutes</div><p class="big">Is the ruler above the law, or under it?</p><p>By the end of this lesson you should be able to name four old English and colonial ideas the founders built on, and explain the rule of law.</p></div><div>${video("intro","Lesson 5 (Home) Intro: the ruler and the law")}</div></div>`},
  {code:"0BHE84",name:"Recap",html:()=>`<div class="lab">Quick recap · last class</div><h2>The Declaration in one minute</h2><p>Last class: people have unalienable rights, governments exist to protect them, and a government's just power comes from the <b>consent of the governed</b>.</p>${quiz(QUIZ.recap,'recap')}`},
- {code:"0BHN6Z",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>A meadow called Runnymede</h2>${reader('r-intro',INTRO,'intro')}`},
+ {code:"0BHN6Z",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>A meadow called Runnymede: Magna Carta, 1215</h2>${pic('Lesson-05-Home-img-magna.jpg','Magna Carta manuscript','One of the surviving copies of Magna Carta from 1215, kept at the British Library.','Public domain, via Wikimedia Commons.')}${reader('r-intro',INTRO,'intro')}`},
  {code:"0BH2WX",name:"Escape room",html:escapeHTML},
  {code:"0BHXHR",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Name the keys you found</h2><p>Tap each card, then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
  {code:"0BHXFU",name:"Law or ruler?",html:()=>`<div class="lab">Sort it · ${Math.min((S.sorts.law||{i:0}).i,8)} of 8</div><h2>Rule of law, or rule of a ruler?</h2><p>For each situation, decide: is everyone following the same known rules, or is one person deciding?</p>${sorter('law',SORTS.law.items,[["law","⚖️ Rule of law"],["ruler","👑 Rule of a ruler"]],'All sorted. The rule of law means the rules, not a person, have the final say.')}`},
  {code:"0BH484",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Is the ruler under the law?</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
- {code:"0CHR2M",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Old rights in a new world</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
+ {code:"0CHR2M",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Old rights in a new world</h2>${pic('Lesson-05-Home-img-mayflower.jpg','Painting of the Pilgrims signing the Mayflower Compact','The signing of the Mayflower Compact in 1620, as painted by Jean Leon Gerome Ferris.','Library of Congress. Public domain, via Wikimedia Commons.')}<p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
  {code:"0BHNJ5",name:"Check your reading",html:()=>`<div class="lab">Check your reading</div><h2>What did you find?</h2>${quiz(QUIZ.check,'check')}`},
  {code:"0BHWQN",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>Old rights, new country</h2><p>An informed citizen can say this: <b>long before 1776, English people and colonists had established that rulers must follow the law, that government's power is limited, and that the people should choose their lawmakers.</b></p>
    <div class="takeaways"><div><b>1215 Magna Carta</b>Rule of law</div><div><b>1619 House of Burgesses</b>Representative government</div><div><b>1620 Mayflower Compact</b>A social contract</div><div><b>1689 English Bill of Rights</b>Limited government</div></div>
@@ -439,7 +452,7 @@ const REQ={class:[
  ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
  ()=>QUIZ.recap.map((q,i)=>['q:recap-'+i,`Answer recap question ${i+1}`]),
  ()=>[['audio:intro','Listen all the way through']],
- ()=>[['audio:magna','Hear the Magna Carta clue'],['audio:mayflower','Hear the Mayflower Compact clue'],['audio:ebr','Hear the English Bill of Rights clue'],['escape','Escape all four rooms']],
+ ()=>[['audio:magna','Hear the Magna Carta clue'],['audio:pw_magna','Hear the Magna Carta clue in plain words'],['audio:mayflower','Hear the Mayflower Compact clue'],['audio:pw_mayflower','Hear the Mayflower Compact clue in plain words'],['audio:ebr','Hear the English Bill of Rights clue'],['audio:pw_ebr','Hear the English Bill of Rights clue in plain words'],['escape','Escape all four rooms']],
  ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
  ()=>[['sort:law','Sort all eight situations']],
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],

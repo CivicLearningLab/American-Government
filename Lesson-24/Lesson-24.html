@@ -131,6 +131,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#6a1f3b,#431325);--sea2:light-dark(#c2416f,#ee8fb2)} .mb{border-radius:18px;border:2px solid var(--line);padding:16px;margin-top:10px;background:var(--paper)}.claim{font:700 20px/1.4 "Source Serif 4",serif;margin:0}.claim::before{content:"💬 ";}.vb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.vb .opt{text-align:center;font-size:18px;font-weight:800}.stamp{display:inline-block;margin-top:10px;padding:4px 14px;border:3px solid;border-radius:8px;font:900 20px "Libre Franklin",sans-serif;letter-spacing:.08em;transform:rotate(-4deg)}.stamp.L{color:#2f9e44;border-color:#2f9e44}.stamp.B{color:#c92a2a;border-color:#c92a2a}.kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.kinds .opt{text-align:center;font-size:13px;padding:10px 4px}.clause{margin-top:10px;border-left:4px solid var(--sea2);padding:8px 12px;font:italic 500 15px/1.5 "Source Serif 4",serif;background:light-dark(#fbeef3,#2e1520);border-radius:0 10px 10px 0}.score{font:800 14px "Libre Franklin",sans-serif;margin:6px 0}@media(max-width:620px){.kinds{grid-template-columns:repeat(2,1fr)}}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +257,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -321,11 +328,13 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 //@h1 Legit or busted?
 //@key L24
 //@css :root{--sea:light-dark(#6a1f3b,#431325);--sea2:light-dark(#c2416f,#ee8fb2)} .mb{border-radius:18px;border:2px solid var(--line);padding:16px;margin-top:10px;background:var(--paper)}.claim{font:700 20px/1.4 "Source Serif 4",serif;margin:0}.claim::before{content:"💬 ";}.vb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.vb .opt{text-align:center;font-size:18px;font-weight:800}.stamp{display:inline-block;margin-top:10px;padding:4px 14px;border:3px solid;border-radius:8px;font:900 20px "Libre Franklin",sans-serif;letter-spacing:.08em;transform:rotate(-4deg)}.stamp.L{color:#2f9e44;border-color:#2f9e44}.stamp.B{color:#c92a2a;border-color:#c92a2a}.kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.kinds .opt{text-align:center;font-size:13px;padding:10px 4px}.clause{margin-top:10px;border-left:4px solid var(--sea2);padding:8px 12px;font:italic 500 15px/1.5 "Source Serif 4",serif;background:light-dark(#fbeef3,#2e1520);border-radius:0 10px 10px 0}.score{font:800 14px "Libre Franklin",sans-serif;margin:6px 0}@media(max-width:620px){.kinds{grid-template-columns:repeat(2,1fr)}}
+const PLAIN={fed39:"Madison's saying the new Constitution isn't all national and it isn't all about the states. It's a mix of both. In some ways it works through the states, and in other ways it reaches the people directly."};  // Earl reads these "In plain words" summaries
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 24 Intro" and "Lesson 24 Recap" YouTube IDs
   audio: {
     intro: "Lesson-24.mp3",      // Quentin: two governments, one you
     fed39: "Lesson-24-federalist.mp3",      // Christopher: Federalist No. 39 excerpt
+    pw_fed39: "Lesson-24-plain-fed39.mp3",  // Earl: plain-words summary
     reading1: "Lesson-24-reading-1.mp3",   // Hope: main reading, part 1
     reading2: "Lesson-24-reading-2.mp3"    // Hope: main reading, part 2
   },
@@ -334,7 +343,9 @@ const LESSON = {
 QUIZ.flash=[
  {q:"How many states must ratify a constitutional amendment?",o:["Half","Two-thirds","Three-fourths","All"],a:2,why:"38 of 50. (Lesson 23)",hint:"Amendment gauntlet."},
  {q:"Which plan at the Convention wanted a one-house Congress where every state had one equal vote?",o:["The Virginia Plan","The New Jersey Plan","The Great Compromise","The Articles of Confederation"],a:1,why:"Small states wanted equal votes. (Lesson 20)",hint:"William Paterson's plan."},
- {q:"Which level of government runs your public school district?",o:["The federal government","The state and local governments","The Supreme Court","The United Nations"],a:1,why:"Schools are mostly state and local. (Lesson 11)",hint:"Switchboard help line."}
+ {q:"Which level of government runs your public school district?",o:["The federal government","The state and local governments","The Supreme Court","The United Nations"],a:1,why:"Schools are mostly state and local. (Lesson 11)",hint:"Switchboard help line."},
+ {q:"Proposing an amendment usually takes a vote of…",o:["A simple majority of the House","Two-thirds of both houses of Congress","The President alone","All 50 governors"],a:1,why:"Then three-fourths of the states must ratify. (Lesson 23)",hint:"A supermajority."},
+ {q:"Impeachment means the House…",o:["Removes the President by itself","Writes an amendment","Formally charges an official","Elects the Speaker"],a:2,why:"The Senate then holds the trial. (Lesson 22)",hint:"Like an indictment."}
 ];
 const INTRO="You live under two governments at the same time. The national government in Washington and the state government in Austin both make laws that apply to you. That's federalism: dividing power between a national government and state governments. The Constitution sorts powers into a few kinds. Enumerated powers are listed for Congress, like coining money and declaring war. Implied powers aren't listed, but Congress uses them to carry out its listed powers. Reserved powers belong to the states, like running schools and issuing driver's licenses. Concurrent powers are shared, like taxing and building roads. And some powers are denied, forbidden to the nation, the states, or both. Today you're the fact-checker. Ten claims about who can do what. Is each one legit, or busted?";
 const FED39="The proposed Constitution, therefore, is, in strictness, neither a national nor a federal Constitution, but a composition of both. In its foundation it is federal, not national; in the sources from which the ordinary powers of the government are drawn, it is partly federal and partly national; in the operation of these powers, it is national, not federal; in the extent of them, again, it is federal, not national.";
@@ -407,9 +418,9 @@ function ONCLICK(t){
 }
 const STEPS={class:[
  {code:"1FCS4G",name:"Start",html:()=>`<div class="hero"><div><div class="lab">In class · about 50 minutes</div><p class="big">Who's in charge here: Washington or Austin?</p><p>By the end of class you should be able to name the five kinds of powers in our federal system and explain why Madison called the Constitution partly national and partly federal.</p></div><div>${video("intro","Lesson 24 Intro: two governments, one you")}</div></div>`},
- {code:"1FCF9N",name:"Flashback",html:()=>`<div class="lab">Flashback · 3 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
+ {code:"1FCF9N",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
  {code:"1FCQ2T",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>Two governments, one you</h2>${reader('r-intro',INTRO,'intro',{list:[[4],[5],[6],[7],[8]],labels:['📋 Enumerated','🔗 Implied','🏠 Reserved','🤝 Concurrent','🚫 Denied'],terms:[['federalism','dividing power between national and state governments'],['Enumerated powers','powers listed for Congress']]})}`},
- {code:"1FCT6H",name:"The source",html:()=>`<div class="lab">Original source</div><h2>Madison: a composition of both</h2><p>This passage comes from Federalist No. 39, published in January 1788. Listen as you read, and use the word help below.</p>${source('r-fed39',FED39,'fed39','James Madison (as Publius)','The Federalist No. 39','1788','Excerpt from the Library of Congress, The Federalist Papers.','https://guides.loc.gov/federalist-papers/text-31-40')}
+ {code:"1FCT6H",name:"The source",html:()=>`<div class="lab">Original source</div><h2>Madison: a composition of both</h2>${pic('Lesson-24-img-federalist.jpg','Title page of The Federalist, 1788','The title page of the first book edition of <i>The Federalist</i>, 1788.','Public domain, via Wikimedia Commons.')}<p>This passage comes from Federalist No. 39, published in January 1788. Listen as you read, and use the word help below.</p>${source('r-fed39',FED39,'fed39','James Madison (as Publius)','The Federalist No. 39','1788','Excerpt from the Library of Congress, The Federalist Papers.','https://guides.loc.gov/federalist-papers/text-31-40')}
    <p class="note"><span class="gloss">in strictness</span><span class="tip">strictly speaking</span> <span class="gloss">composition</span><span class="tip">mix</span> <span class="gloss">foundation</span><span class="tip">how it was created (ratified by states)</span> <span class="gloss">operation</span><span class="tip">how it works on people</span> <span class="gloss">extent</span><span class="tip">how far its powers reach</span></p>${quiz(QUIZ.fed39,'fed39')}`},
  {code:"1FCN8B",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Five words for power</h2><p>Tap each card, then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
  {code:"1FCR1V",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Who gets which powers</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
@@ -424,7 +435,7 @@ const REQ={class:[
  ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
  ()=>QUIZ.flash.map((q,i)=>['q:flash-'+i,`Answer question ${i+1}`]),
  ()=>[['audio:intro','Listen all the way through']],
- ()=>[['audio:fed39','Listen to Madison all the way through'],...QUIZ.fed39.map((q,i)=>['q:fed39-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:fed39','Listen to Madison all the way through'],['audio:pw_fed39','Listen to the plain-words version'],...QUIZ.fed39.map((q,i)=>['q:fed39-'+i,`Answer question ${i+1}`])],
  ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
  ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],

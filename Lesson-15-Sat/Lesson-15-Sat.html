@@ -131,6 +131,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#8a3b12,#5a260b);--sea2:light-dark(#d4692a,#f29a62)} .bingo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.sqr{all:unset;cursor:pointer;border-radius:14px;border:2px solid var(--line);background:var(--paper);padding:12px 10px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font:500 15px/1.4 "Source Serif 4",serif;position:relative}.sqr .src{font:700 11px "Libre Franklin",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.sqr:hover{border-color:var(--sea2)}.sqr:focus-visible{outline:3px solid var(--red)}.sqr.hit{background:color-mix(in srgb,var(--sea2) 18%,var(--paper));border-color:var(--sea2);cursor:default}.sqr.hit::after{content:attr(data-lab);position:absolute;right:10px;bottom:10px;font:800 11px "Libre Franklin",sans-serif;color:var(--sea2)}.sqr.line{box-shadow:0 0 0 3px #f5b700}.sqr.miss{animation:shake .35s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.caller{display:flex;align-items:center;gap:14px;border-radius:16px;padding:14px 18px;background:var(--sea);color:#fff;font:800 20px "Libre Franklin",sans-serif}.caller .ball{width:58px;height:58px;border-radius:50%;background:#fff;color:var(--sea);display:grid;place-items:center;font:800 22px "Libre Franklin",sans-serif;flex:none}@media(max-width:620px){.sqr{min-height:100px;font-size:13px}}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +257,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -331,7 +338,9 @@ const LESSON = {
 const KEYTERMS=[];
 QUIZ.flash=[
  {q:"According to John Locke, people form governments to…",o:["Protect their natural rights","Serve the king","Spread religion","Win wars"],a:0,why:"Life, liberty, and property. (Lesson 14)",hint:"What are people born with?"},
- {q:"Republicanism means…",o:["One party rules forever","Citizens vote on every law","Citizens elect representatives to make laws","A king makes the laws"],a:2,why:"Representatives make the laws. (Lesson 14)",hint:"Think school board trustees."}
+ {q:"Republicanism means…",o:["One party rules forever","Citizens vote on every law","Citizens elect representatives to make laws","A king makes the laws"],a:2,why:"Representatives make the laws. (Lesson 14)",hint:"Think school board trustees."},
+ {q:"The Enlightenment was a movement that…",o:["Ended the Civil War","Created the first political parties","Used reason to question old ideas about power","Wrote the Articles of Confederation"],a:2,why:"(Lesson 14)",hint:"The 1600s and 1700s."},
+ {q:"The Twenty-sixth Amendment set the voting age at…",o:["18","21","16","25"],a:0,why:"(Lesson 13)",hint:"The age most seniors reach this year."}
 ];
 const INTRO="Historians don't just read old documents. They interrogate them. Today you will read two of the most famous American documents like a historian, hunting for the five ideals from yesterday. Here is how to do it. First, find the source: who wrote it, when, and why. Second, look for clues about power: who has it, and where does it come from? Third, look for rights: who has them, and where do they come from? Fourth, connect each clue to an ideal. The Declaration of Independence, written in 1776, explained why the colonies were breaking away from Britain. The Gettysburg Address, given by Abraham Lincoln in 1863 during the Civil War, looked back at the Declaration eighty-seven years later. Both are primary sources, documents created by people who were there at the time.";
 const CARDS=[
@@ -386,8 +395,8 @@ QUIZ.check=[
 const BRAINBREAKS=[{after:3,title:"Two hours vs. two minutes",blurb:"At Gettysburg, Lincoln wasn't even the main speaker.",fact:"The featured speaker, Edward Everett, talked for about two hours. Lincoln spoke for about two minutes, only 272 words. The next day Everett wrote to Lincoln that he wished he had come as close to the central idea in two hours as Lincoln did in two minutes.",credit:""}];
 const STEPS={class:[
  {code:"1ASH4K",name:"Start",html:()=>`<div class="hero"><div><div class="lab">Saturday · half lesson · about 25 minutes</div><p class="big">Can you spot the ideals in the founding words?</p><p>Today you'll read the Declaration of Independence and the Gettysburg Address like a historian and play ideals bingo.</p></div><div>${video("intro","Lesson 15 (Sat) Intro: ideals bingo")}</div></div>`},
- {code:"1ASF2Q",name:"Flashback",html:()=>`<div class="lab">Flashback · 2 questions</div><h2>From yesterday</h2>${quiz(QUIZ.flash,'flash')}`},
- {code:"1ASR7M",name:"Read like a historian",html:()=>`<div class="lab">Read and listen</div><h2>Read like a historian</h2>${reader('r-intro',INTRO,'intro',{list:[[4],[5],[6],[7]],labels:['1 · Source','2 · Power','3 · Rights','4 · Connect'],terms:[['interrogate','question closely, like a detective'],['primary sources','documents created by people who were there at the time']]})}<h3 style="margin-top:18px">Three words for today</h3>${cards(CARDS)}`},
+ {code:"1ASF2Q",name:"Flashback",html:()=>`<div class="lab">Flashback · 4 questions</div><h2>From yesterday</h2>${quiz(QUIZ.flash,'flash')}`},
+ {code:"1ASR7M",name:"Read like a historian",html:()=>`<div class="lab">Read and listen</div><h2>Read like a historian</h2>${pic('Lesson-15-Sat-img-decl.jpg','The Declaration of Independence on parchment','An 1823 copy of the Declaration of Independence, engraved by William Stone from the signed original.','Public domain, via Wikimedia Commons.')}${reader('r-intro',INTRO,'intro',{list:[[4],[5],[6],[7]],labels:['1 · Source','2 · Power','3 · Rights','4 · Connect'],terms:[['interrogate','question closely, like a detective'],['primary sources','documents created by people who were there at the time']]})}<h3 style="margin-top:18px">Three words for today</h3>${cards(CARDS)}`},
  {code:"1ASB5X",name:"Ideals bingo",html:bingoHTML},
  {code:"1ASC8N",name:"Check",html:()=>`<div class="lab">Check · 4 questions</div><h2>Quick check</h2><p>Answer each question.</p>${quiz(QUIZ.check,'check')}`},
  {code:"1ASZ3D",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>Same ideals, 87 years apart</h2><p>An informed citizen can say this: <b>the Declaration of Independence states the ideals of natural rights, consent of the governed, and the right to change a government, and Lincoln's Gettysburg Address called the nation back to those same ideals during the Civil War.</b></p><p>Monday: three different ways to think about who really holds power in a democracy.</p><div class="canvas"><b>Before you finish:</b> Fill in this lesson's workbook page, then take the check-in in Canvas: <b>Lesson 15 (Sat) Check-in</b>.</div>`}

@@ -131,6 +131,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#5a3d7a,#3d2856);--sea2:light-dark(#9a7cc4,#b79ae0)} .bq{margin:16px 0}.bq h3{margin:0 0 8px}.bq .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}.result{border-radius:14px;padding:18px 20px;background:var(--bg);border:2px solid var(--sea2);margin-top:14px}.result .nm{font:800 24px "Libre Franklin",sans-serif;color:var(--sea2)}.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.badges span{font:700 13px "Libre Franklin";padding:4px 10px;border-radius:999px;border:2px dashed var(--line);color:var(--soft)}.badges span.got{border-style:solid;border-color:var(--sea2);background:color-mix(in srgb,var(--sea2) 18%,transparent);color:var(--ink)}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +257,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -321,11 +328,13 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 //@h1 Who rules?
 //@key L06
 //@css :root{--sea:light-dark(#5a3d7a,#3d2856);--sea2:light-dark(#9a7cc4,#b79ae0)} .bq{margin:16px 0}.bq h3{margin:0 0 8px}.bq .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}.result{border-radius:14px;padding:18px 20px;background:var(--bg);border:2px solid var(--sea2);margin-top:14px}.result .nm{font:800 24px "Libre Franklin",sans-serif;color:var(--sea2)}.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.badges span{font:700 13px "Libre Franklin";padding:4px 10px;border-radius:999px;border:2px dashed var(--line);color:var(--soft)}.badges span.got{border-style:solid;border-color:var(--sea2);background:color-mix(in srgb,var(--sea2) 18%,transparent);color:var(--ink)}
+const PLAIN={fed10:"Madison's saying that when a small group of folks all run the government themselves, there's no good way to stop one side from bullying the other. But in a republic, where people pick representatives to do the governing, you've got a real shot at fixing that problem."};  // Earl reads these "In plain words" summaries
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 6 Intro" and "Lesson 6 Recap" YouTube IDs
   audio: {
     intro: "Lesson-06.mp3",      // Quentin: one, few, or many
     fed10: "Lesson-06-federalist.mp3",      // Christopher: Federalist 10
+    pw_fed10: "Lesson-06-plain-fed10.mp3",  // Earl: plain-words summary
     reading1: "Lesson-06-reading-1.mp3",   // Hope: main reading, part 1
     reading2: "Lesson-06-reading-2.mp3"   // Hope: main reading, part 2
   },
@@ -334,7 +343,9 @@ const LESSON = {
 QUIZ.flash=[
  {q:"The idea that even the king must follow the law is called…",o:["Divine right","The rule of law","Popular sovereignty","Federalism"],a:1,why:"Magna Carta, 1215: the law is above the ruler. (Lesson 5)",hint:"Think of the first escape room."},
  {q:"What are the first three words of the Constitution?",o:["“We the States”","“In Order to”","“We the People”","“Congress shall make”"],a:2,why:"“We the People”: the people are the source of power. (Lesson 4)",hint:"Who is speaking in the Preamble?"},
- {q:"The Declaration says governments get their just powers from…",o:["The consent of the governed","The strongest army","God through the king","The richest families"],a:0,why:"Consent of the governed. (Lesson 3)",hint:"“deriving their just powers from…”"}
+ {q:"The Mayflower Compact of 1620 is an early example of colonists…",o:["Declaring war on England","Electing a president","Agreeing to govern themselves","Writing the Bill of Rights"],a:2,why:"Self-government by agreement, signed on a ship off Cape Cod. (Lesson 5)",hint:"Signed before they stepped ashore."},
+ {q:"Locke said natural rights include life, liberty, and…",o:["A free education","A job","The right to vote","Property"],a:3,why:"Jefferson changed Locke's “property” to “the pursuit of happiness.” (Lessons 2 and 3)",hint:"Think of what you own."},
+ {q:"Congress adopted the Declaration of Independence in…",o:["July 1787","July 1776","December 1791","April 1775"],a:1,why:"July 4, 1776. (Lesson 3)",hint:"The date we celebrate every summer."}
 ];
 const INTRO="Think back to your island. Four times, you had to choose how your camp would decide: let the strongest person decide, hand it to a council of a few, gather everyone for a vote, or have no rules at all. Without knowing it, you were sorting governments the way people have sorted them for more than two thousand years. The Greek thinker Aristotle asked two questions about every government he studied. First, who rules: one person, a few people, or the many? Second, do they rule for the good of everyone, or only for themselves? Those questions still work. Today there are about two hundred countries in the world, and every one of them has an answer. Some are ruled by kings and queens. Some are ruled by a single strongman who took power by force. Some are run by a small, powerful group. And some, like the United States, are run by representatives the people choose. Today you will build governments of your own, then sort real countries, past and present, by who holds power.";
 const FED="A pure democracy, by which I mean a society consisting of a small number of citizens, who assemble and administer the government in person, can admit of no cure for the mischiefs of faction. A republic, by which I mean a government in which the scheme of representation takes place, opens a different prospect, and promises the cure for which we are seeking.";
@@ -416,11 +427,11 @@ SORTS.who={items:[
  wrong:"Ask: how many people really hold power, and how did they get it?"};
 const STEPS={class:[
  {code:"0CC736",name:"Start",html:()=>`<div class="hero"><div><div class="lab">Today's big question</div><p class="big">Who rules, and how did they get the power?</p><p>By the end of class you should be able to tell a monarchy, a dictatorship, an oligarchy, and a democracy apart, and explain why the founders chose a republic.</p></div><div>${video("intro","Lesson 6 Intro: who rules?")}</div></div>`},
- {code:"0CCPQ2",name:"Flashback",html:()=>`<div class="lab">Flashback · 3 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
+ {code:"0CCPQ2",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
  {code:"0CCB2Z",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>One, few, or many</h2>${reader('r-intro',INTRO,'intro')}`},
  {code:"0CC3LM",name:"Government builder",html:gbHTML},
  {code:"0CCES9",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Names for what you built</h2><p>Tap each card. Then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
- {code:"0CCUED",name:"Founders' voice",html:()=>`<div class="lab">From the founders</div><h2>Democracy or republic?</h2><p>In 1787, James Madison explained why the new country should be a republic instead of a “pure democracy.” Faction means a group fighting for its own interests at the expense of others.</p>${source('r-fed',FED,'fed10','James Madison','<i>Federalist</i> No. 10','1787','Spelling and capitalization modernized. The Founders\' Constitution, Vol. 1, Ch. 4, Doc. 19.','https://press-pubs.uchicago.edu/founders/documents/v1ch4s19.html')}
+ {code:"0CCUED",name:"Founders' voice",html:()=>`<div class="lab">From the founders</div><h2>Democracy or republic?</h2>${pic('Lesson-06-img-madison.jpg','Portrait of James Madison','James Madison, painted by Gilbert Stuart around 1804.','Public domain, via Wikimedia Commons.')}<p>In 1787, James Madison explained why the new country should be a republic instead of a “pure democracy.” Faction means a group fighting for its own interests at the expense of others.</p>${source('r-fed',FED,'fed10','James Madison','<i>Federalist</i> No. 10','1787','Spelling and capitalization modernized. The Founders\' Constitution, Vol. 1, Ch. 4, Doc. 19.','https://press-pubs.uchicago.edu/founders/documents/v1ch4s19.html')}
    <p class="note"><span class="gloss">administer</span><span class="tip">run, manage</span> <span class="gloss">mischiefs of faction</span><span class="tip">harm done by selfish groups</span> <span class="gloss">prospect</span><span class="tip">possibility</span></p>${quiz(QUIZ.fed,'fed')}`},
  {code:"0CCAKG",name:"Who's in charge?",html:()=>`<div class="lab">Sort it · ${Math.min((S.sorts.who||{i:0}).i,8)} of 8</div><h2>Who's in charge here?</h2><p>Real governments, past and present. Sort each one by who really holds the power.</p>${sorter('who',SORTS.who.items,[["mon","👑 Monarchy"],["dict","⚔️ Dictatorship"],["olig","👥 Oligarchy"],["dem","🗳️ Democracy"]],'All sorted. The real test is never the label. It is who actually decides.')}`},
  {code:"0CCGGK",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Rule by one, rule by a few</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
@@ -436,7 +447,7 @@ const REQ={class:[
  ()=>[['audio:intro','Listen all the way through']],
  ()=>[['builder','Discover at least five types of government']],
  ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
- ()=>[['audio:fed10','Listen to Madison all the way through'],...QUIZ.fed.map((q,i)=>['q:fed-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:fed10','Listen to Madison all the way through'],['audio:pw_fed10','Listen to the plain-words version'],...QUIZ.fed.map((q,i)=>['q:fed-'+i,`Answer question ${i+1}`])],
  ()=>[['sort:who','Sort all eight governments']],
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
  ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],

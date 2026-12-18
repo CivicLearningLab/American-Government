@@ -131,6 +131,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#3b4a2a,#262f1b);--sea2:light-dark(#7a8f3c,#b5cc6a)} .tb{border-radius:18px;border:2px solid var(--line);padding:16px;margin-top:10px;background:var(--paper)}.crisis{display:flex;gap:14px;align-items:flex-start}.crisis .em{font-size:40px;line-height:1}.crisis p{margin:0;font:500 18px/1.45 "Source Serif 4",serif}.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}.tool{border:2px solid var(--line);border-radius:14px;padding:10px;background:transparent;color:inherit;text-align:left;cursor:pointer;font:600 14px/1.3 "Libre Franklin",sans-serif}.tool .ic{font-size:20px;margin-right:6px}.tool.no{border-color:var(--red);opacity:.55;text-decoration:line-through}.tool.yes{border-color:#7a8f3c;background:light-dark(#eef4dc,#2a3318)}.why{font:500 14px "Libre Franklin",sans-serif;color:var(--red);margin:8px 0 0}.stab{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font:700 14px "Libre Franklin",sans-serif;margin:8px 0}.stab .bar{height:14px;border-radius:8px;background:var(--line);overflow:hidden}.stab .bar i{display:block;height:100%;transition:width .6s}.step2{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +257,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -321,11 +328,13 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 //@h1 The broken toolbox
 //@key L18
 //@css :root{--sea:light-dark(#3b4a2a,#262f1b);--sea2:light-dark(#7a8f3c,#b5cc6a)} .tb{border-radius:18px;border:2px solid var(--line);padding:16px;margin-top:10px;background:var(--paper)}.crisis{display:flex;gap:14px;align-items:flex-start}.crisis .em{font-size:40px;line-height:1}.crisis p{margin:0;font:500 18px/1.45 "Source Serif 4",serif}.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}.tool{border:2px solid var(--line);border-radius:14px;padding:10px;background:transparent;color:inherit;text-align:left;cursor:pointer;font:600 14px/1.3 "Libre Franklin",sans-serif}.tool .ic{font-size:20px;margin-right:6px}.tool.no{border-color:var(--red);opacity:.55;text-decoration:line-through}.tool.yes{border-color:#7a8f3c;background:light-dark(#eef4dc,#2a3318)}.why{font:500 14px "Libre Franklin",sans-serif;color:var(--red);margin:8px 0 0}.stab{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font:700 14px "Libre Franklin",sans-serif;margin:8px 0}.stab .bar{height:14px;border-radius:8px;background:var(--line);overflow:hidden}.stab .bar i{display:block;height:100%;transition:width .6s}.step2{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+const PLAIN={articles:"Under the Articles, each state keeps its own power and freedom, and it keeps anything not handed to Congress in writing. The states are really just friends who agreed to help each other out. And nothing in the deal can change unless Congress agrees and every last state says yes."};  // Earl reads these "In plain words" summaries
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 18 Intro" and "Lesson 18 Recap" YouTube IDs
   audio: {
     intro: "Lesson-18.mp3",      // Quentin: a government built to be weak
     articles: "Lesson-18-articles.mp3",   // Christopher: Articles of Confederation excerpts
+    pw_articles: "Lesson-18-plain-articles.mp3",  // Earl: plain-words summary
     reading1: "Lesson-18-reading-1.mp3",   // Hope: main reading, part 1
     reading2: "Lesson-18-reading-2.mp3"    // Hope: main reading, part 2
   },
@@ -334,7 +343,9 @@ const LESSON = {
 QUIZ.flash=[
  {q:"In Federalist No. 10, what did Madison say was the best way to control faction?",o:["Destroy liberty","Give everyone the same opinions","A large republic with many competing interests","Let the largest faction rule"],a:2,why:"Extend the sphere. (Lesson 17)",hint:"Build a majority game."},
  {q:"Interest groups competing and compromising describes which model of democracy?",o:["Pluralist","Elite","Participatory","Monarchy"],a:0,why:"Groups. (Lesson 16)",hint:"City council, scene 2."},
- {q:"Churches, clubs, charities, and neighborhood groups outside government make up…",o:["Civil society","The cabinet","The Electoral College","The judiciary"],a:0,why:"The groups where citizens practice democracy. (Lesson 16)",hint:"Not part of government."}
+ {q:"Churches, clubs, charities, and neighborhood groups outside government make up…",o:["Civil society","The cabinet","The Electoral College","The judiciary"],a:0,why:"The groups where citizens practice democracy. (Lesson 16)",hint:"Not part of government."},
+ {q:"Madison compared faction to fire. What did he say faction needs, the way fire needs air?",o:["Money","Liberty","Religion","War"],a:1,why:"Taking away liberty would end faction, but that cure is worse than the disease. (Lesson 17)",hint:"Something Americans would never give up."},
+ {q:"How many states had to ratify the Constitution for it to take effect?",o:["13","9","7","10"],a:1,why:"(Lesson 17)",hint:"Not all thirteen."}
 ];
 const INTRO="Before the Constitution, the United States had a different plan of government, the Articles of Confederation. Americans had just fought a war against a king, so they were terrified of a strong central government. They built one that was weak on purpose. The Articles created a league of friendship among thirteen states that kept most of the power for themselves. There was a Congress, but no president to carry out laws and no national courts to settle disputes. Congress could not collect taxes, could not regulate trade between the states, and could only ask the states for money and soldiers. Changing the Articles required every single state to agree. For a few years it worked well enough. Then the debts piled up, the states started fighting over trade, and in 1786, angry farmers in Massachusetts picked up their muskets. Today you will take over the Confederation Congress and try to fix its problems with the tools it actually had.";
 const ARTICLES="Each state retains its sovereignty, freedom, and independence, and every power, jurisdiction, and right, which is not by this Confederation expressly delegated to the United States, in Congress assembled. The said States hereby severally enter into a firm league of friendship with each other, for their common defence, the security of their liberties, and their mutual and general welfare. Nor shall any alteration at any time hereafter be made in any of them; unless such alteration be agreed to in a Congress of the United States, and be afterwards confirmed by the legislatures of every State.";
@@ -414,13 +425,13 @@ function ONCLICK(t){
 }
 const STEPS={class:[
  {code:"1CCS3B",name:"Start",html:()=>`<div class="hero"><div><div class="lab">In class · about 50 minutes</div><p class="big">What happens when a government is too weak to work?</p><p>By the end of class you should be able to name the weaknesses of the Articles of Confederation and explain how Shays' Rebellion pushed the nation toward a new Constitution.</p></div><div>${video("intro","Lesson 18 Intro: a government built to be weak")}</div></div>`},
- {code:"1CCF7J",name:"Flashback",html:()=>`<div class="lab">Flashback · 3 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
+ {code:"1CCF7J",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
  {code:"1CCQ5R",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>A government built to be weak</h2>${reader('r-intro',INTRO,'intro',{list:[[4],[5],[6]],labels:['🚫 No president, no national courts','💰 No taxes, no trade rules','✋ Every state must agree'],terms:[['Articles of Confederation','the first plan of U.S. government'],['league of friendship','a loose alliance of states']]})}`},
- {code:"1CCT2W",name:"The source",html:()=>`<div class="lab">Original source</div><h2>The Articles in their own words</h2><p>These three sentences come from Articles II, III, and XIII. Listen as you read, and use the word help below.</p>${source('r-art',ARTICLES,'articles','Continental Congress','Articles of Confederation, Articles II, III, and XIII','1777 (ratified 1781)','Text from the National Archives, Articles of Confederation (1777).','https://www.archives.gov/milestone-documents/articles-of-confederation')}
+ {code:"1CCT2W",name:"The source",html:()=>`<div class="lab">Original source</div><h2>The Articles in their own words</h2>${pic('Lesson-18-img-articles.jpg','First page of the Articles of Confederation','The first page of the Articles of Confederation.','National Archives. Public domain, via Wikimedia Commons.')}<p>These three sentences come from Articles II, III, and XIII. Listen as you read, and use the word help below.</p>${source('r-art',ARTICLES,'articles','Continental Congress','Articles of Confederation, Articles II, III, and XIII','1777 (ratified 1781)','Text from the National Archives, Articles of Confederation (1777).','https://www.archives.gov/milestone-documents/articles-of-confederation')}
    <p class="note"><span class="gloss">retains</span><span class="tip">keeps</span> <span class="gloss">expressly delegated</span><span class="tip">clearly handed over</span> <span class="gloss">severally</span><span class="tip">each one separately</span> <span class="gloss">alteration</span><span class="tip">change</span> <span class="gloss">confirmed</span><span class="tip">approved</span></p>${quiz(QUIZ.art,'art')}`},
  {code:"1CCN8D",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Words for a weak union</h2><p>Tap each card, then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
  {code:"1CCR1K",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>How the Articles worked</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
- {code:"1CCR2P",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Crisis in Massachusetts</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
+ {code:"1CCR2P",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Crisis in Massachusetts</h2>${pic('Lesson-18-img-shays.jpg','Engraving of a fight during Shays\' Rebellion','An engraving of a clash during Shays\' Rebellion in Massachusetts, 1786–87.','CC BY-SA 4.0, via Wikimedia Commons.')}<p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
  {code:"1CCB4M",name:"Broken toolbox",html:tbHTML},
  {code:"1CCZ6X",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>Too weak to work</h2><p>An informed citizen can say this: <b>the Articles of Confederation created a national government too weak to tax, regulate trade, raise an army, or enforce its laws, and Shays' Rebellion convinced leaders to call the convention that wrote the Constitution.</b></p>
    <div class="takeaways"><div><b>🏚️ Weak by design</b>States sovereign, Congress begs for money</div><div><b>⚔️ The spark</b>Shays' Rebellion, 1786–1787</div><div><b>📜 The result</b>Philadelphia Convention, 1787</div></div>
@@ -431,7 +442,7 @@ const REQ={class:[
  ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
  ()=>QUIZ.flash.map((q,i)=>['q:flash-'+i,`Answer question ${i+1}`]),
  ()=>[['audio:intro','Listen all the way through']],
- ()=>[['audio:articles','Listen to the Articles all the way through'],...QUIZ.art.map((q,i)=>['q:art-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:articles','Listen to the Articles all the way through'],['audio:pw_articles','Listen to the plain-words version'],...QUIZ.art.map((q,i)=>['q:art-'+i,`Answer question ${i+1}`])],
  ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
  ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],

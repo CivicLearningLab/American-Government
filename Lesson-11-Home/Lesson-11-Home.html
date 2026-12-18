@@ -131,6 +131,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#7a3e12,#552a0c);--sea2:light-dark(#d07a2e,#f0a865)} .board2{border-radius:16px;padding:16px;background:light-dark(#2b2b2b,#141414);color:#f3efe6;margin:12px 0}.board2 .caller{display:flex;gap:12px;align-items:flex-start}.board2 .ph{font-size:34px}.bubble{background:#f3efe6;color:#222;border-radius:14px;padding:12px 16px;font:600 17px/1.45 "Libre Franklin",sans-serif;position:relative}.jacks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.jack{all:unset;cursor:pointer;text-align:center;border-radius:12px;padding:12px 8px;border:2px solid #666;background:#3a3a3a;color:#f3efe6;font:700 15px "Libre Franklin",sans-serif}.jack .lt{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 6px;background:#555;box-shadow:inset 0 0 4px #000}.jack.on{border-color:var(--sea2)}.jack.on .lt{background:var(--sea2);box-shadow:0 0 12px var(--sea2)}.jack.bad{border-color:#e05a5a}.jack.bad .lt{background:#e05a5a}.jack:focus-visible{outline:3px solid var(--sea2)}.jack[disabled]{cursor:default;opacity:.55}.jack.on[disabled]{opacity:1}.offices{display:grid;gap:8px;margin-top:12px}.board2 .opt{color:#222}.log{margin-top:12px;font-size:14px}.log li{margin:4px 0}.tag{display:inline-block;font:700 12px "Libre Franklin",sans-serif;padding:2px 8px;border-radius:10px;background:var(--line);margin-right:6px}@media(max-width:620px){.jacks{grid-template-columns:1fr}}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +257,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -321,11 +328,13 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 //@h1 Who do I call?
 //@key L11H
 //@css :root{--sea:light-dark(#7a3e12,#552a0c);--sea2:light-dark(#d07a2e,#f0a865)} .board2{border-radius:16px;padding:16px;background:light-dark(#2b2b2b,#141414);color:#f3efe6;margin:12px 0}.board2 .caller{display:flex;gap:12px;align-items:flex-start}.board2 .ph{font-size:34px}.bubble{background:#f3efe6;color:#222;border-radius:14px;padding:12px 16px;font:600 17px/1.45 "Libre Franklin",sans-serif;position:relative}.jacks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.jack{all:unset;cursor:pointer;text-align:center;border-radius:12px;padding:12px 8px;border:2px solid #666;background:#3a3a3a;color:#f3efe6;font:700 15px "Libre Franklin",sans-serif}.jack .lt{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 6px;background:#555;box-shadow:inset 0 0 4px #000}.jack.on{border-color:var(--sea2)}.jack.on .lt{background:var(--sea2);box-shadow:0 0 12px var(--sea2)}.jack.bad{border-color:#e05a5a}.jack.bad .lt{background:#e05a5a}.jack:focus-visible{outline:3px solid var(--sea2)}.jack[disabled]{cursor:default;opacity:.55}.jack.on[disabled]{opacity:1}.offices{display:grid;gap:8px;margin-top:12px}.board2 .opt{color:#222}.log{margin-top:12px;font-size:14px}.log li{margin:4px 0}.tag{display:inline-block;font:700 12px "Libre Franklin",sans-serif;padding:2px 8px;border-radius:10px;background:var(--line);margin-right:6px}@media(max-width:620px){.jacks{grid-template-columns:1fr}}
+const PLAIN={fed45:"Madison's promising that the national government only gets a short list of jobs, mostly things like war, peace, and dealing with other countries. The states keep a long list of jobs that touch everyday life: your safety, your freedom, your property, and how things run close to home."};  // Earl reads these "In plain words" summaries
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 11 (Home) Intro" and "Lesson 11 (Home) Recap" YouTube IDs
   audio: {
     intro: "Lesson-11-Home.mp3",      // Quentin: three governments, one address
     fed45: "Lesson-11-Home-federalist.mp3",      // Christopher: Federalist 45
+    pw_fed45: "Lesson-11-Home-plain-fed45.mp3",  // Earl: plain-words summary
     reading1: "Lesson-11-Home-reading-1.mp3",   // Hope: main reading, part 1
     reading2: "Lesson-11-Home-reading-2.mp3"    // Hope: main reading, part 2
   },
@@ -334,7 +343,9 @@ const LESSON = {
 QUIZ.recap=[
  {q:"Which branch of government makes the laws?",o:["The executive branch", "The judicial branch", "The legislative branch", "The states"],a:2,why:"Congress, Article I. (Lesson 10)",hint:"Article I."},
  {q:"Hamilton said the President “holds the sword.” What does that mean?",o:["The President commands the armed forces and enforces the laws", "The President writes the laws", "The President decides court cases", "The President controls taxes"],a:0,why:"The executive enforces the laws and commands the military. (Lesson 10)",hint:"Who commands the army?"},
- {q:"What qualifications does the Constitution list for Supreme Court justices?",o:["At least 35 and born a citizen", "At least 30 and a lawyer", "At least 40 and a former judge", "None at all"],a:3,why:"No rules at all, though every justice so far has been a lawyer. (Lesson 10)",hint:"The hiring desk surprise."}
+ {q:"What qualifications does the Constitution list for Supreme Court justices?",o:["At least 35 and born a citizen", "At least 30 and a lawyer", "At least 40 and a former judge", "None at all"],a:3,why:"No rules at all, though every justice so far has been a lawyer. (Lesson 10)",hint:"The hiring desk surprise."},
+ {q:"Before taking the oath of citizenship, most new citizens must…",o:["Serve in the army","Answer civics questions out loud","Own a house","Write a new law"],a:1,why:"The naturalization civics test. (Lesson 9)",hint:"Remember the Civics Challenge."},
+ {q:"How long is one term for a member of the U.S. House?",o:["2 years","4 years","6 years","Life"],a:0,why:"Senators serve 6 years; the President serves 4. (Lesson 10)",hint:"The shortest term in Congress."}
 ];
 const INTRO="Here is something most people never think about. Right now, you live under at least three governments at the same time. The first is in Washington, DC. The national government, also called the federal government, handles things that affect the whole country, like the military, the mail, passports, and printing money. The second is in Austin. The government of the State of Texas runs things like driver's licenses, state highways, public universities, and most criminal laws. The third is right here at home. The City of Denton, Denton County, and your school district fix streets, run the police and fire departments, collect trash, and run your schools. Each of these governments has its own elected leaders and its own laws. So when something goes wrong, the first question is not just what is the problem. It is which government handles it. In this lesson you are running a citizen help line. The phones are ringing, and it is your job to send each caller to the right place.";
 const FED="The powers delegated by the proposed Constitution to the federal government are few and defined. Those which are to remain in the State governments are numerous and indefinite. The former will be exercised principally on external objects, as war, peace, negotiation, and foreign commerce. The powers reserved to the several States will extend to all the objects which, in the ordinary course of affairs, concern the lives, liberties, and properties of the people, and the internal order, improvement, and prosperity of the State.";
@@ -403,14 +414,14 @@ const KEYTERMS=[
  ["counties","local governments created by the state; Texas has 254"]];
 const STEPS={class:[
  {code:"0EHS4D",name:"Start",html:()=>`<div class="hero"><div><div class="lab">At home · about 45 minutes</div><p class="big">Which government handles what?</p><p>By the end of this lesson you should be able to explain federalism and say which level of government to contact for a problem.</p></div><div>${video("intro","Lesson 11 (Home) Intro: who do I call?")}</div></div>`},
- {code:"0EH8RC",name:"Recap",html:()=>`<div class="lab">Quick recap · last class</div><h2>Three branches</h2><p>Last class you met the three branches: Congress makes the laws, the President carries them out, and the courts decide what they mean. Three quick questions.</p>${quiz(QUIZ.recap,'recap')}`},
+ {code:"0EH8RC",name:"Recap",html:()=>`<div class="lab">Quick recap · last class</div><h2>Three branches</h2><p>Last class you met the three branches: Congress makes the laws, the President carries them out, and the courts decide what they mean. Five quick questions.</p>${quiz(QUIZ.recap,'recap')}`},
  {code:"0EHQ2N",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>Three governments, one address</h2>${reader('r-intro',INTRO,'intro',{list:[[2,3],[4,5],[6,7]],labels:['Washington, DC · Federal','Austin · State of Texas','Denton · Local']})}`},
- {code:"0EHF9K",name:"Founders' voice",html:()=>`<div class="lab">From the founders</div><h2>“Few and defined”</h2><p>In <i>Federalist</i> No. 45, Madison promised worried Americans that the new national government would not swallow the states.</p>${source('r-fed',FED,'fed45','James Madison','<i>Federalist</i> No. 45','1788','Text from the Library of Congress, Federalist Papers full text.','https://guides.loc.gov/federalist-papers/full-text')}
+ {code:"0EHF9K",name:"Founders' voice",html:()=>`<div class="lab">From the founders</div><h2>“Few and defined”</h2>${pic('Lesson-11-Home-img-madison.jpg','Portrait of James Madison','James Madison, painted by Gilbert Stuart around 1804.','Public domain, via Wikimedia Commons.')}<p>In <i>Federalist</i> No. 45, Madison promised worried Americans that the new national government would not swallow the states.</p>${source('r-fed',FED,'fed45','James Madison','<i>Federalist</i> No. 45','1788','Text from the Library of Congress, Federalist Papers full text.','https://guides.loc.gov/federalist-papers/full-text')}
    <p class="note"><span class="gloss">delegated</span><span class="tip">handed over</span> <span class="gloss">indefinite</span><span class="tip">not listed out; open-ended</span> <span class="gloss">external objects</span><span class="tip">matters outside the country</span> <span class="gloss">prosperity</span><span class="tip">success, doing well</span></p>${quiz(QUIZ.fed,'fed')}`},
  {code:"0EHW7P",name:"Help line",html:swHTML},
  {code:"0EHB3T",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>The words for what you just did</h2><p>Tap each card, then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
  {code:"0EHR1M",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Dividing power</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
- {code:"0EHR2V",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Austin and city hall</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
+ {code:"0EHR2V",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Austin and city hall</h2>${pic('Lesson-11-Home-img-txcapitol.jpg','The Texas State Capitol in Austin','The Texas State Capitol in Austin, where the Texas Legislature meets.','Photo: Appitecture, CC BY-SA 4.0, via Wikimedia Commons.')}<p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
  {code:"0EHZ6Y",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>Three governments</h2><p>An informed citizen can say this: <b>under federalism, Washington handles the nation, Austin handles the state, and local governments handle the services closest to home, and the Constitution is the supreme law over all of them.</b></p>
    <div class="takeaways"><div><b>Delegated</b>National: war, money, mail</div><div><b>Reserved</b>States: licenses, elections, schools</div><div><b>Concurrent</b>Both: taxes, roads, laws</div></div>
    <p>Next class: your rights and your responsibilities, and the Bill of Rights in plain words.</p>
@@ -420,7 +431,7 @@ const REQ={class:[
  ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
  ()=>QUIZ.recap.map((q,i)=>['q:recap-'+i,`Answer recap question ${i+1}`]),
  ()=>[['audio:intro','Listen all the way through']],
- ()=>[['audio:fed45','Listen to Madison all the way through'],...QUIZ.fed.map((q,i)=>['q:fed-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:fed45','Listen to Madison all the way through'],['audio:pw_fed45','Listen to the plain-words version'],...QUIZ.fed.map((q,i)=>['q:fed-'+i,`Answer question ${i+1}`])],
  ()=>[['switch','Connect all eight callers']],
  ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],

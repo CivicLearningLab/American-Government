@@ -131,6 +131,9 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root{--sea:light-dark(#0f5e5a,#0a3d3a);--sea2:light-dark(#1f9d94,#5fd3c8)} .council{border-radius:18px;border:2px solid var(--line);padding:16px;margin-top:10px;background:var(--paper)}.scene{display:flex;gap:14px;align-items:flex-start}.scene .em{font-size:40px;line-height:1}.scene p{margin:0;font:500 18px/1.45 "Source Serif 4",serif}.meters{display:grid;gap:8px;margin:14px 0}.mrow{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;font:700 14px "Libre Franklin",sans-serif}.mbar{height:14px;border-radius:8px;background:var(--line);overflow:hidden}.mbar i{display:block;height:100%;transition:width .6s}.m-p i{background:#2f9e44}.m-g i{background:#1c7ed6}.m-e i{background:#ae3ec9}.step2{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}.lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lens .opt{text-align:center}@media(max-width:620px){.lens{grid-template-columns:1fr}.mrow{grid-template-columns:100px 1fr 30px}}
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +257,12 @@ function reader(id, text, audioKey, opt){
     `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
     <div class="reader" id="${id}">${body}</div>`;
 }
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
 function source(id,text,ak,who,work,date,fc,link){
-  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>`;
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
 }
 function paraReader(id,text,ak){
   const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
@@ -333,7 +340,9 @@ const LESSON = {
 QUIZ.flash=[
  {q:"Lincoln's “four score and seven years ago” pointed back to which year?",o:["1863","1787","1776","1791"],a:2,why:"87 years before 1863: the Declaration. (Lesson 15)",hint:"A score is twenty."},
  {q:"“Government of the people, by the people, for the people” shows which ideal?",o:["Popular sovereignty","Limited government","Social contract","Natural rights"],a:0,why:"Power comes from the people. (Lesson 15)",hint:"Bingo!"},
- {q:"An election where a party's voters choose its candidate for November is a…",o:["General election","Primary election","Runoff of the Senate","Recall"],a:1,why:"Primaries pick each party's nominee. (Lesson 13)",hint:"It comes first."}
+ {q:"An election where a party's voters choose its candidate for November is a…",o:["General election","Primary election","Runoff of the Senate","Recall"],a:1,why:"Primaries pick each party's nominee. (Lesson 13)",hint:"It comes first."},
+ {q:"A primary source is…",o:["A textbook written today","Something made at the time by someone who was there","A summary on a website","A teacher's notes"],a:1,why:"(Lesson 15)",hint:"Think: created at the time."},
+ {q:"Who creates cities, counties, and school districts?",o:["Congress","The Supreme Court","The President","The states"],a:3,why:"Local governments are created by their state. (Lesson 11)",hint:"Which level is in Austin?"}
 ];
 const INTRO="In a democracy, the people rule. But which people, and how? Political scientists give three different answers. Participatory democracy says power belongs to as many citizens as possible, taking part directly through voting, meetings, protests, and petitions. Pluralist democracy says power belongs to groups, like unions, business associations, and advocacy organizations, that compete and compromise with each other. Elite democracy says a small number of wealthy, educated, or well-connected people hold most of the influence, whether we like it or not. All three describe something true about America. Today you will sit on the Denton City Council, watch a real decision unfold, and figure out which kind of democracy is driving it.";
 const CARDS=[
@@ -399,8 +408,8 @@ function ONCLICK(t){
 const BRAINBREAKS=[{after:6,title:"250,000 people, one day (1963)",blurb:"Participatory democracy at its biggest: on August 28, 1963, about 250,000 people marched in Washington for jobs, freedom, and voting rights. Read their signs.",src:"Lesson-16-bb-march.mp4",poster:"Lesson-16-bb-march.jpg",credit:"The March on Washington (1963), U.S. Information Agency, National Archives."}];
 const STEPS={class:[
  {code:"1BCS2H",name:"Start",html:()=>`<div class="hero"><div><div class="lab">In class · about 50 minutes</div><p class="big">In a democracy, who really holds the power?</p><p>By the end of class you should be able to explain participatory, pluralist, and elite democracy and spot each one in a real decision.</p></div><div>${video("intro","Lesson 16 Intro: who really decides?")}</div></div>`},
- {code:"1BCF6N",name:"Flashback",html:()=>`<div class="lab">Flashback · 3 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
- {code:"1BCQ4T",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>Three answers to one question</h2>${reader('r-intro',INTRO,'intro',{list:[[2],[3],[4]],labels:['🧍 Participatory','👥 Pluralist','💼 Elite'],terms:[['participatory democracy','many citizens take part directly'],['pluralist democracy','organized groups compete and compromise'],['elite democracy','a powerful few hold most influence']]})}`},
+ {code:"1BCF6N",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
+ {code:"1BCQ4T",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>Three answers to one question</h2>${pic('Lesson-16-img-capitol.jpg','The U.S. Capitol building','The U.S. Capitol in Washington, D.C., where Congress meets.','Architect of the Capitol. Public domain, via Wikimedia Commons.')}${reader('r-intro',INTRO,'intro',{list:[[2],[3],[4]],labels:['🧍 Participatory','👥 Pluralist','💼 Elite'],terms:[['participatory democracy','many citizens take part directly'],['pluralist democracy','organized groups compete and compromise'],['elite democracy','a powerful few hold most influence']]})}`},
  {code:"1BCN9K",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Words for who has power</h2><p>Tap each card, then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
  {code:"1BCR1D",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>People and groups</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
  {code:"1BCR2X",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Elites, and a Constitution that mixes all three</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
