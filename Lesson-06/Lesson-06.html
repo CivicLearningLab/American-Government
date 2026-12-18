@@ -133,6 +133,7 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
 .pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
 .plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.dsec{margin:14px 0 20px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.dsec figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:8px}
 .pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -337,7 +338,9 @@ const LESSON = {
     fed10: "Lesson-06-federalist.mp3",      // Christopher: Federalist 10
     pw_fed10: "Lesson-06-plain-fed10.mp3",  // Earl: plain-words summary
     reading1: "Lesson-06-reading-1.mp3",   // Hope: main reading, part 1
-    reading2: "Lesson-06-reading-2.mp3"   // Hope: main reading, part 2
+    reading2: "Lesson-06-reading-2.mp3",   // Hope: main reading, part 2
+    //MISSING reading3: "Lesson-06-reading-3.mp3",   // Hope: more ways to rule (added Dec 18; record Dec 28)
+    //MISSING reading4: "Lesson-06-reading-4.mp3",   // Hope: where does the power sit? (added Dec 18; record Dec 28)
   },
   unlockCode: "civics"
 };
@@ -367,6 +370,16 @@ QUIZ.r2=[
  {q:"What did the founders worry a majority might do?",o:["Refuse to vote", "Trample the rights of a minority", "Leave the country", "Elect a king"],a:1,why:"That's why American government mixes popular rule with limits.",hint:"Look back at the reading."}
 ];
 const KEYTERMS=[
+ ["theocracy","government by religious leaders under religious law"],
+ ["tribal government","a Native American nation's own government, recognized as sovereign"],
+ ["classical republic","an ancient republic like Rome, with elected leaders but power held by an upper class"],
+ ["authoritarian","one leader or party holds power without real limits"],
+ ["socialist","describing socialism, an economic system in which the government owns or controls major industries"],
+ ["unitary system","the national government holds nearly all the power"],
+ ["confederal system","independent states keep most of the power; the central government is weak"],
+ ["federal system","power is divided between a national government and states"],
+ ["presidential system","voters choose the president separately from the legislature"],
+ ["parliamentary system","the majority in parliament chooses the prime minister"],
  ["autocracy","one person holds supreme power"],
  ["absolute monarchy","the king or queen's word is law, with no legal limits"],
  ["constitutional monarchies","a monarch is the symbol of the nation, but elected lawmakers govern"],
@@ -416,6 +429,34 @@ function gbHTML(){
 function ONCLICK(t){
   if(t.dataset.gb){const g=S.gb;g[t.dataset.gb]=t.dataset.v;if(g.who&&(g.who==='many'||g.how)&&g.lim){const k=gbType();if(!g.found.includes(k))g.found.push(k);if(g.found.length>=5)markDone('builder')}render();return true}
 }
+const READING3="Some governments answer the question \"who rules?\" in other ways.\n\nIn a theocracy, religious leaders rule, and religious law is the law of the land. Iran today is an example.\n\nTribal government is the way many Native American nations govern themselves. The United States recognizes tribes such as the Cherokee Nation and the Navajo Nation as sovereign, with their own constitutions, elected councils and courts.\n\nThe founders also studied the classical republic of ancient Rome, where citizens elected leaders and a senate, but power stayed with a small upper class.\n\nAuthoritarian governments let one leader or party hold power without real limits. Elections, if they happen, are not free. Socialist systems put major industries and resources under government ownership or control. Some socialist countries hold free elections, and others are authoritarian.";
+const READING4="Countries also differ in where power sits and how leaders are chosen.\n\nIn a unitary system, the national government holds nearly all the power, and local governments do only what it allows. The United Kingdom, France and Japan are unitary. In a confederal system, independent states keep most of the power and the central government is weak, as it was under the Articles of Confederation. In a federal system, like the United States, Canada and Germany, power is divided between the national government and the states, and each has its own powers.\n\nCountries also choose leaders differently. In a presidential system, voters elect the president separately from the legislature, and the two branches check each other. In a parliamentary system, voters elect a parliament, and the majority party chooses the prime minister, who leads both the government and the parliament. The United States and Mexico are presidential. The United Kingdom and Canada are parliamentary.";
+QUIZ.r3=[
+ {q:"In which form of government do religious leaders rule under religious law?",o:["Oligarchy","Theocracy","Direct democracy","Tribal government"],a:1,why:"Iran is an example of a theocracy today.",hint:"Look at the second paragraph."},
+ {q:"How does the United States treat Native American nations such as the Cherokee Nation?",o:["As counties of the states they sit in","As territories run by Congress","As sovereign nations with their own governments","As private organizations"],a:2,why:"Tribes have their own constitutions, elected councils and courts.",hint:"Look at the third paragraph."}
+];
+QUIZ.r4=[
+ {q:"Under the Articles of Confederation, the states kept most of the power and the central government was weak. What kind of system was that?",o:["Unitary","Confederal","Federal","Parliamentary"],a:1,why:"Independent states, weak center: a confederal system.",hint:"The name is hiding in “Articles of Confederation.”"},
+ {q:"In a parliamentary system, who chooses the prime minister?",o:["Voters, in a separate election","The courts","The monarch alone","The majority in parliament"],a:3,why:"The majority party in parliament picks the prime minister.",hint:"Look at the last paragraph."},
+ {q:"Which system divides power between a national government and states?",o:["Federal","Unitary","Confederal","Theocracy"],a:0,why:"The United States, Canada and Germany are federal.",hint:"Look at the first paragraph."}
+];
+SORTS.ucf={items:[
+ ["🇬🇧 United Kingdom","uni","Unitary: Parliament in London holds nearly all the power."],
+ ["🇫🇷 France","uni","Unitary: Paris sets the rules for the whole country."],
+ ["🇯🇵 Japan","uni","Unitary: the national government holds nearly all the power."],
+ ["📜 The United States under the Articles of Confederation","conf","Confederal: the states kept most of the power, and Congress was weak."],
+ ["🇺🇸 The United States today","fed","Federal: power is divided between Washington and the states."],
+ ["🇨🇦 Canada","fed","Federal: power is divided between Ottawa and the provinces."],
+ ["🇩🇪 Germany","fed","Federal: power is divided between Berlin and the states."]],
+ wrong:"Ask: who holds most of the power, the national government, the states, or both?"};
+SORTS.pp={items:[
+ ["🇺🇸 United States","pres","Presidential: voters choose the president separately from Congress."],
+ ["🇲🇽 Mexico","pres","Presidential: Mexicans elect their president directly."],
+ ["🇧🇷 Brazil","pres","Presidential: Brazilians elect their president directly."],
+ ["🇬🇧 United Kingdom","parl","Parliamentary: the majority in Parliament chooses the prime minister."],
+ ["🇨🇦 Canada","parl","Parliamentary: the majority in Parliament chooses the prime minister."],
+ ["🇯🇵 Japan","parl","Parliamentary: the Diet, Japan's parliament, chooses the prime minister."]],
+ wrong:"Ask: do voters pick the leader directly, or does the parliament pick?"};
 SORTS.who={items:[
  ["🇸🇦 Saudi Arabia: a king from the royal family makes the laws. There is no elected legislature.","mon","An absolute monarchy: inherited power, no real limits."],
  ["🇬🇧 United Kingdom: King Charles III is head of state, but an elected Parliament makes the laws.","dem","Tricky one! It's a constitutional monarchy: the king reigns, but elected lawmakers govern. That makes it a democracy."],
@@ -435,10 +476,15 @@ const STEPS={class:[
  {code:"0CCUED",name:"Founders' voice",html:()=>`<div class="lab">From the founders</div><h2>Democracy or republic?</h2>${pic('Lesson-06-img-madison.jpg','Portrait of James Madison','James Madison, painted by Gilbert Stuart around 1804.','Public domain, via Wikimedia Commons.')}<p>In 1787, James Madison explained why the new country should be a republic instead of a “pure democracy.” Faction means a group fighting for its own interests at the expense of others.</p>${source('r-fed',FED,'fed10','James Madison','<i>Federalist</i> No. 10','1787','Spelling and capitalization modernized. The Founders\' Constitution, Vol. 1, Ch. 4, Doc. 19.','https://press-pubs.uchicago.edu/founders/documents/v1ch4s19.html')}
    <p class="note"><span class="gloss">administer</span><span class="tip">run, manage</span> <span class="gloss">mischiefs of faction</span><span class="tip">harm done by selfish groups</span> <span class="gloss">prospect</span><span class="tip">possibility</span></p>${quiz(QUIZ.fed,'fed')}`},
  {code:"0CCAKG",name:"Who's in charge?",html:()=>`<div class="lab">Sort it · ${Math.min((S.sorts.who||{i:0}).i,8)} of 8</div><h2>Who's in charge here?</h2><p>Real governments, past and present. Sort each one by who really holds the power.</p>${sorter('who',SORTS.who.items,[["mon","👑 Monarchy"],["dict","⚔️ Dictatorship"],["olig","👥 Oligarchy"],["dem","🗳️ Democracy"]],'All sorted. The real test is never the label. It is who actually decides.')}`},
- {code:"0CCGGK",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Rule by one, rule by a few</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
- {code:"0DCR2V",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Rule by the many</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
+ {code:"0CCGGK",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 4</div><h2>Rule by one, rule by a few</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
+ {code:"0DCR2V",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 4</div><h2>Rule by the many</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
+ {code:"0CCW3T",name:"More ways to rule",html:()=>`<div class="lab">Reading, part 3 of 4</div><h2>More ways to rule</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read3',READING3,'reading3')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r3,'r3')}`},
+ {code:"0CCJ7F",name:"Where does the power sit?",html:()=>`<div class="lab">Reading, part 4 of 4</div><h2>Where does the power sit?</h2><p>Listen and read along. Then sort the countries and answer the questions below.</p>${paraReader('r-read4',READING4,'reading4')}
+   <h3 style="margin-top:22px">Sort it · ${Math.min((S.sorts.ucf||{i:0}).i,7)} of 7: unitary, confederal or federal?</h3>${sorter('ucf',SORTS.ucf.items,[["uni","🏛️ Unitary"],["conf","🤝 Confederal"],["fed","⚖️ Federal"]],'All sorted. Where the power sits is a separate question from who rules.')}
+   <h3 style="margin-top:22px">Sort it · ${Math.min((S.sorts.pp||{i:0}).i,6)} of 6: presidential or parliamentary?</h3>${sorter('pp',SORTS.pp.items,[["pres","🗳️ Presidential"],["parl","🏛️ Parliamentary"]],'All sorted. The United States picked a president who answers to voters, not to Congress.')}
+   <h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r4,'r4')}`},
  {code:"0CC257",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>Three questions for any government</h2><p>An informed citizen can ask this about any country, including their own: <b>Who really holds power? How did they get it? What limits them?</b> The United States answers: the people, through free elections, limited by a written Constitution. That's a <b>representative democracy</b>, or <b>constitutional republic</b>.</p>
-   <div class="takeaways"><div><b>One</b>Monarchy or dictatorship</div><div><b>A few</b>Oligarchy</div><div><b>The many, directly</b>Direct democracy</div><div><b>The many, through representatives</b>Republic</div></div>
+   <div class="takeaways"><div><b>One</b>Monarchy or dictatorship</div><div><b>A few</b>Oligarchy</div><div><b>The many, directly</b>Direct democracy</div><div><b>The many, through representatives</b>Republic</div><div><b>Where power sits</b>Unitary, confederal or federal</div><div><b>Choosing the leader</b>Presidential or parliamentary</div></div>
    <p>Tomorrow at home: a speech that summed up American government in ten words, “government of the people, by the people, for the people.”</p>
    <h3>Recap video</h3><div style="max-width:560px;margin:0 0 18px">${video("recap","Lesson 6 Recap: who rules?")}</div><div class="canvas"><b>Before you leave:</b> Fill in this lesson's workbook page, then take the check-in in Canvas: <b>Lesson 6 Check-in</b>.</div>`}
 ]};
@@ -452,8 +498,13 @@ const REQ={class:[
  ()=>[['sort:who','Sort all eight governments']],
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
  ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:reading3','Listen to part 3 all the way through'],...QUIZ.r3.map((q,i)=>['q:r3-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:reading4','Listen to part 4 all the way through'],['sort:ucf','Sort all seven countries by where power sits'],['sort:pp','Sort all six countries by how they choose a leader'],...QUIZ.r4.map((q,i)=>['q:r4-'+i,`Answer question ${i+1}`])],
  ()=>LESSON.videos.recap?[['video:recap','Watch the recap video to the end']]:[]
 ]};
+/* AUDIO_PENDING: audio still waiting on ElevenLabs credits shows a placeholder (no browser voice) and isn't gated. Recorded files switch on automatically via audiosync.py. */
+{const PH='<div class="player"><span class="note">🎧 Audio recording coming soon. Read along for now.</span></div>',ph=(f)=>(id,t,ak,...r)=>{const h=f(id,t,ak,...r);return LESSON.audio[ak]?h:h.replace(/<div class="player">[\s\S]*?<\/div>/,PH)};reader=ph(reader);paraReader=ph(paraReader);
+ REQ.class=REQ.class.map(fn=>()=>fn().filter(([k])=>!k.startsWith('audio:')||LESSON.audio[k.slice(6)]||!/^audio:(reading\d|pw_)/.test(k)));}
 
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
