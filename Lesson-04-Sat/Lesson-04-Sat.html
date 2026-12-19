@@ -133,6 +133,7 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
 .pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
 .plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.dsec{margin:14px 0 20px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.dsec figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:8px}
 .pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -333,11 +334,13 @@ const LESSON = {
   videos: { intro: "", recap: "" },   // optional short Saturday videos; leave "" to skip
   audio: {
     preamble: "Lesson-04-Sat-preamble.mp3",      // Christopher: the Preamble
-    pw_preamble: "Lesson-04-Sat-plain-preamble.mp3",  // Earl: plain-words summary
+    pw_preamble: "Lesson-04-Sat-plain-preamble.mp3",  // Earl: plain-words summary,
+    //MISSING reading1: "Lesson-04-Sat-reading-1.mp3",   // Hope: main reading, part 1 (added Dec 19; record Dec 28)
+    //MISSING reading2: "Lesson-04-Sat-reading-2.mp3",   // Hope: main reading, part 2 (added Dec 19; record Dec 28)
   },
   unlockCode: "civics"
 };
-const KEYTERMS=[];
+const KEYTERMS=[["Preamble", "the one-sentence introduction to the Constitution"], ["Committee of Style", "the convention group that polished the final wording"], ["popular sovereignty", "the people are the source of power"], ["ordain and establish", "officially create"], ["domestic Tranquility", "peace at home"], ["general Welfare", "the well-being of all the people"], ["posterity", "the generations still to come"]];
 QUIZ.flash=[
  {q:"The Declaration says governments get their just powers from…",o:["The king","The consent of the governed","The army","The richest citizens"],a:1,why:"Consent of the governed. Power comes from the people. (Lesson 3)",hint:"Remember the word “deriving.”"},
  {q:"What did Locke say people give up when they join the social contract?",o:["Their right to life","The power to be the judge in their own case","All their property","Their religion"],a:1,why:"You hand judging and punishing to fair courts, and keep your natural rights. (Lesson 2 (Home))",hint:"Think about the fishing cove."},
@@ -375,11 +378,23 @@ QUIZ.head=[
  {q:"📰 “Court strikes down law that banned peaceful protests”",o:[P[2],P[0],P[5],P[1]],a:2,why:"Protecting freedoms like speech and assembly secures the blessings of liberty.",hint:"Which purpose is about freedom?"},
  {q:"📰 “Your Texas driver's license works when you drive to Oklahoma”",o:[P[1],P[0],P[3],P[4]],a:1,why:"States honoring each other's records helps them work together as a more perfect union.",hint:"States working together."}
 ];
+const READING1="The Preamble is the one-sentence introduction to the Constitution. It was written near the end of the Constitutional Convention in the summer of 1787, when a small group called the Committee of Style was asked to polish the final wording. One of its members, Gouverneur Morris of Pennsylvania, wrote most of the Preamble. An earlier draft opened by listing the states one by one, from New Hampshire down to Georgia. Morris replaced that list with three words: We the People. The change mattered. It said the new government would rest on popular sovereignty, the idea that power comes from the people, not from the states or a king. The Articles of Confederation had been a league of states. The Constitution claimed to speak for the whole nation. The Preamble also uses two strong verbs, ordain and establish, which mean to officially create something. The people, not the government, are the ones doing the creating.";
+const READING2="After naming who is acting, the Preamble lists six goals. To form a more perfect Union means to tie the states together more firmly than the Articles had. To establish Justice means to create fair laws and courts. To insure domestic Tranquility means to keep peace at home, a goal on many minds after Shays' Rebellion. To provide for the common defence means to protect the country from attack. To promote the general Welfare means to look after the well-being of all the people. To secure the Blessings of Liberty means to protect freedom for people living now and for their posterity, the generations still to come. The Preamble states purposes, but it does not give the government any power by itself. The powers come from the articles that follow. In Jacobson v. Massachusetts, in 1905, the Supreme Court said exactly that. Still, Americans quote the Preamble often, because it explains what the whole Constitution is for.";
+QUIZ.r1=[
+ {q:"Who wrote most of the final wording of the Preamble?",o:["Gouverneur Morris", "George Washington", "Thomas Jefferson", "John Jay"],a:0,why:"He served on the Committee of Style.",hint:"Second and third sentences."},
+ {q:"In an earlier draft, what came where “We the People” is now?",o:["A list of the states", "A list of the signers", "The name of the king", "The Bill of Rights"],a:0,why:"Morris swapped the states for the people.",hint:"New Hampshire down to Georgia."}
+];
+QUIZ.r2=[
+ {q:"Which goal means keeping peace at home?",o:["Provide for the common defence", "Insure domestic Tranquility", "Form a more perfect Union", "Establish Justice"],a:1,why:"Tranquility means calm; domestic means at home.",hint:"Think of Shays' Rebellion."},
+ {q:"Does the Preamble give the government any power by itself?",o:["Yes, all of its powers", "Only the power to tax", "Only in wartime", "No, the powers come from the articles that follow"],a:3,why:"Jacobson v. Massachusetts, 1905.",hint:"Near the end of the reading."}
+];
 const STEPS={class:[
  {code:"0S1A6C",name:"Start",html:()=>`<div class="lab">Saturday · half lesson · about 25 minutes</div><h2>One sentence, six goals</h2><p class="big">The Constitution starts with a single sentence that says who is in charge and what the government is for.</p><p>Today you'll rebuild it piece by piece and spot its six goals in real headlines.</p>${LESSON.videos.intro?video("intro","Lesson 4 (Sat) Intro"):''}`},
  {code:"0S1KPU",name:"Flashback",html:()=>`<div class="lab">Flashback · 4 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
  {code:"0S1FDS",name:"Founders' voice",html:()=>`<div class="lab">From the founders</div><h2>The Preamble</h2>${pic('Lesson-04-Sat-img-const1.jpg','First page of the Constitution with We the People in large script','The first page of the Constitution. “We the People” is written in the largest letters on the page.','National Archives. Public domain, via Wikimedia Commons.')}<p>In 1787, delegates in Philadelphia wrote a new plan of government. They opened it with this sentence. <b><u>Notice the first three words.</u></b> Last lesson, the Declaration said power comes from the people. Here the people speak for themselves.</p>${source('r-pre',PRE,'preamble','The Constitutional Convention','Preamble to the Constitution of the United States','1787','Text from the National Archives transcription.','https://www.archives.gov/founding-docs/constitution-transcript')}
    <p class="note"><span class="gloss">insure</span><span class="tip">make sure of</span> <span class="gloss">tranquility</span><span class="tip">peace and calm</span> <span class="gloss">posterity</span><span class="tip">future generations</span> <span class="gloss">ordain</span><span class="tip">officially order, set up</span></p>`},
+ {code:"0S1Y1R",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Who wrote “We the People”?</h2>${pic('Lesson-04-Sat-img-const1.jpg','First page of the Constitution with We the People in large script','The first page of the Constitution. “We the People” is written in the largest letters on the page.','National Archives. Public domain, via Wikimedia Commons.')}<p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
+ {code:"0S1KXP",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Six goals, zero powers</h2>${pic('Lesson-04-Sat-img-signing.jpg','Painting of delegates signing the Constitution','<i>Scene at the Signing of the Constitution</i>, painted by Howard Chandler Christy in 1940.','Architect of the Capitol. Public domain, via Wikimedia Commons.')}<p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
  {code:"0S1N4Q",name:"Rebuild it",html:puzzleHTML},
  {code:"0S1YNA",name:"Six goals",html:()=>`<div class="lab">Key phrases · tap each card</div><h2>The six goals, in plain words</h2><p>Tap each card.</p>${cards(CARDS)}`},
  {code:"0S1MHZ",name:"In the news",html:()=>`<div class="lab">In the news · 6 headlines</div><h2>Which goal is the government working on?</h2><p class="note">Retry until you get each one.</p>${quiz(QUIZ.head,'head')}
@@ -389,10 +404,16 @@ const REQ={class:[
  ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
  ()=>QUIZ.flash.map((q,i)=>['q:flash-'+i,`Answer question ${i+1}`]),
  ()=>[['audio:preamble','Listen to the Preamble all the way through'],['audio:pw_preamble','Listen to the plain-words version']],
+ ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],
  ()=>[['puzzle','Rebuild the whole Preamble']],
  ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
  ()=>QUIZ.head.map((q,i)=>['q:head-'+i,`Headline ${i+1}`])
 ]};
+
+/* AUDIO_PENDING: audio still waiting on ElevenLabs credits shows a placeholder (no browser voice) and isn't gated. Recorded files switch on automatically via audiosync.py. */
+{const PH='<div class="player"><span class="note">🎧 Audio recording coming soon. Read along for now.</span></div>',ph=(f)=>(id,t,ak,...r)=>{const h=f(id,t,ak,...r);return LESSON.audio[ak]?h:h.replace(/<div class="player">[\s\S]*?<\/div>/,PH)};reader=ph(reader);paraReader=ph(paraReader);
+ REQ.class=REQ.class.map(fn=>()=>fn().filter(([k])=>!k.startsWith('audio:')||LESSON.audio[k.slice(6)]||!/^audio:(reading\d|pw_)/.test(k)));}
 
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
