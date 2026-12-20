@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 34: Draft Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: warm, clear, a little adventurous; seniors, not kids
+   IDEA a field guide to founding a community: each lesson is a page you work through, starting on an island
+   PICTURE the island camp drawn large; it changes (water, cove, wall, store) as students decide
+   COLOUR deep sea teal ground band, sand paper, signal red accent for choices that matter
+   TYPE Libre Franklin (civic signage) + Source Serif 4 for reading
+   LAYOUT top band with title + part switch; step rail left on laptops, dots on phones; one stage card */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6ea,#0e1a1d);--paper:light-dark(#ffffff,#152427);--ink:light-dark(#14211f,#ecf1ee);
+--soft:light-dark(#5a6a66,#a9b9b4);--sea:light-dark(#0d5c63,#0b4a50);--sea2:light-dark(#5fb3b0,#3d8f8c);
+--sand:light-dark(#f1dfb6,#3a3423);--red:light-dark(#c6283a,#ff6b78);--line:light-dark(#e2d8c2,#28393c);
+--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e3f4ea,#173326);--nobg:light-dark(#fbe6e8,#3a1c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,.lab,.rail,.meter,.chip{font-family:"Libre Franklin",system-ui,sans-serif}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--sea2)}
+.top{background:var(--sea);color:#fff;padding:22px max(4vw,16px) 18px}
+.top .meta{font:600 15px "Libre Franklin",sans-serif;opacity:.85;margin-bottom:6px}
+.parts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.parts button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+.parts button[aria-pressed=true]{background:#fff;color:var(--sea);border-color:#fff}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+.rail{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.rail button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;font-size:15px;color:var(--soft)}
+.rail button .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;font-weight:700}
+.rail button.done .n{background:var(--sea2);border-color:var(--sea2);color:#fff}
+.rail button.on{background:var(--paper);color:var(--ink);font-weight:700}
+.rail button.on .n{border-color:var(--red);color:var(--red)}
+.rail button:focus-visible{outline:3px solid var(--red)}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);min-height:520px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{font-weight:700;font-size:16px;border-radius:12px;padding:12px 20px;min-height:44px;cursor:pointer;border:2px solid var(--sea);background:var(--sea);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lab{font-size:14px;font-weight:700;color:var(--red);margin-bottom:6px}
+.note{font-size:15px;color:var(--soft)}
+.slot{border:2px dashed var(--sea2);border-radius:14px;padding:18px;background:color-mix(in srgb,var(--sea2) 8%,transparent)}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b2f33;color:#cfe;display:grid;place-items:center;text-align:center;padding:16px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.scene{width:100%;height:auto;display:block;border-radius:14px}
+.big{font-size:clamp(20px,2.4vw,24px);line-height:1.35;font-weight:600}
+.reader{background:var(--bg);border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
+.reader .s{border-radius:4px;transition:background .2s}
+.reader .s.hl{background:color-mix(in srgb,var(--sea2) 35%,transparent)}
+.player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.player audio{width:min(100%,360px)}
+.q{margin:18px 0 8px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--paper);font-family:"Libre Franklin",sans-serif;font-size:16px;min-height:22px}
+.opt:hover{border-color:var(--sea2)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.picked{border-color:var(--sea2);background:color-mix(in srgb,var(--sea2) 14%,transparent)}
+.opt.wrong{border-color:var(--red);background:var(--nobg)}
+.fb{margin-top:8px;font-size:16px;min-height:1.4em}
+.sim{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.meters{display:grid;gap:8px;margin-top:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sea2);transition:width .5s}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sand);color:var(--ink);margin:0 6px 6px 0}
+.outcome{border-left:4px solid var(--red);padding:10px 14px;background:var(--bg);border-radius:0 10px 10px 0;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.card{cursor:pointer;border:2px solid var(--line);border-radius:14px;padding:16px;min-height:150px;background:var(--bg);display:flex;flex-direction:column;justify-content:center;font-family:"Libre Franklin",sans-serif}
+.card .t{font-size:20px;font-weight:800}
+.card .d{display:none;font-family:"Source Serif 4",serif;font-size:16px}
+.card.flip{background:var(--paper);border-color:var(--sea2)}
+.card.flip .t{font-size:15px;color:var(--sea2)}
+.card.flip .d{display:block}
+.sortq{font:800 22px "Libre Franklin",sans-serif;margin:8px 0 14px;min-height:2.4em}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;font-size:15px}
+.tally div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.tally ul{margin:4px 0 0;padding-left:18px}
+.ps{margin:14px 0;padding:18px 20px 16px;border-radius:6px;background:light-dark(#f6ecd2,#2e2718);border:1px solid light-dark(#d9c49a,#5a4b2e);box-shadow:inset 0 0 0 4px light-dark(#fbf4e2,#262013)}
+.pslab{font:800 13px "Libre Franklin",sans-serif;color:light-dark(#7a4b12,#e7c27d);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.oa .pslab::before{clip-path:none;border-radius:50%;width:16px;height:16px;box-shadow:inset 0 0 0 4px light-dark(#f6ecd2,#2e2718)}
+.pslab::before{content:"";width:18px;height:22px;background:currentColor;clip-path:polygon(0 0,70% 0,100% 25%,100% 100%,0 100%)}
+.ps .reader{background:transparent;border:0;padding:4px 0 0 0;font-size:19px;font-style:italic;line-height:1.6}
+.ps .reader::before{content:"\201C";font:700 54px/0 "Source Serif 4",serif;color:light-dark(#b0864a,#c9a465);vertical-align:-.42em;margin-right:4px}
+.ps .reader::after{content:"\201D";font:700 54px/0 "Source Serif 4",serif;color:light-dark(#b0864a,#c9a465);vertical-align:-.42em;margin-left:2px}
+.ps figcaption{margin-top:10px;font:600 15px "Libre Franklin",sans-serif}
+.ps figcaption .cite{margin:4px 0 0;font-weight:400}
+blockquote{margin:0;padding:18px 20px;background:var(--sand);border-radius:14px;font-size:19px;line-height:1.5}
+.cite{font-size:14px;color:var(--soft);margin-top:8px}
+.gloss{border-bottom:2px dotted var(--sea2);cursor:help}
+.tip{display:block;font:15px "Libre Franklin",sans-serif;color:var(--sea2);margin-top:4px}
+textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.takeaways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
+.takeaways div{background:var(--bg);border-radius:14px;padding:16px;border-top:6px solid var(--sea2)}
+.takeaways b{font:800 18px "Libre Franklin",sans-serif;display:block;margin-bottom:4px}
+.canvas{background:var(--sea);color:#fff;border-radius:14px;padding:16px 18px;font-family:"Libre Franklin",sans-serif}
+.gate{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font:600 15px "Libre Franklin",sans-serif}
+.gate ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.gate li::before{content:"\25CB";display:inline-block;width:1.4em;color:var(--red)}
+.gate li.ok{color:var(--soft)}.gate li.ok::before{content:"\2713";color:var(--ok)}
+.gate.all{border-color:var(--ok);background:var(--okbg)}
+.rail button:disabled{opacity:.45;cursor:not-allowed}
+.check{display:flex;gap:10px;align-items:center;font:600 16px "Libre Franklin",sans-serif;margin-top:14px;cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--sea)}
+.code{position:fixed;right:10px;bottom:8px;font:600 12px "Libre Franklin",monospace;letter-spacing:.06em;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 7px;z-index:5;user-select:all}
+.osx{margin:14px 0;padding:18px 20px;border-radius:10px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--sea2)}
+.oslab{font:800 13px "Libre Franklin",sans-serif;color:var(--sea2);margin-bottom:8px}
+.osr p{margin:0 0 12px}
+.osx figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.deeper summary{cursor:pointer;font:700 16px "Libre Franklin",sans-serif;color:var(--sea2);min-height:44px;display:flex;align-items:center}
+.ktw{position:relative;display:inline}
+.kt{all:unset;cursor:pointer;font-weight:600;border-bottom:2px solid var(--sea2);border-radius:3px;padding:0 2px;transition:background .4s,color .4s}
+.kt.lit{background:color-mix(in srgb,var(--red) 18%,transparent);border-color:var(--red)}
+.kt:focus-visible{outline:3px solid var(--red)}
+.kdef{position:absolute;left:0;top:1.6em;z-index:6;width:max-content;max-width:min(280px,70vw);background:var(--ink);color:var(--bg);font:500 15px/1.4 "Libre Franklin",sans-serif;padding:10px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dots{display:none}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.rail{display:none}.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--red)}.dots i.done{background:var(--sea2)}}
+@media(max-width:700px){.hero,.sim{grid-template-columns:minmax(0,1fr)}.bins,.tally{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--sea:light-dark(#0f2a4a,#0a1d33);--sea2:light-dark(#c8102e,#ff6b81)} .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}.pick{all:unset;cursor:pointer;border-radius:14px;border:2px solid var(--line);padding:10px 12px;background:var(--paper);font:700 14px/1.3 "Libre Franklin",sans-serif;display:flex;gap:8px;align-items:center}.pick .em{font-size:24px}.pick:disabled{cursor:default;opacity:.45}.pick.wrong{border-color:var(--red);animation:shake .35s}.pick.got{border-color:var(--sea2);background:color-mix(in srgb,var(--sea2) 14%,var(--paper));opacity:1}.slots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.slots span{border-radius:10px;border:2px dashed var(--line);padding:6px 10px;font:700 12px "Libre Franklin",sans-serif;color:var(--soft)}.slots span.ok{border-style:solid;border-color:var(--sea2);color:var(--ink)}.ev{border-radius:16px;border:2px solid var(--line);padding:14px 16px;background:var(--paper);margin-top:10px}.ev .where{font:800 12px "Libre Franklin",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}.ev .sit{font:600 18px/1.45 "Source Serif 4",serif;margin:6px 0 10px}.fi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fi .opt{text-align:center}.res{margin-top:10px;border-radius:12px;padding:10px 12px;background:var(--okbg);font:600 14px/1.45 "Libre Franklin",sans-serif}.tally{display:flex;gap:16px;font:800 14px "Libre Franklin",sans-serif;margin-top:8px}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media(prefers-reduced-motion:reduce){.pick.wrong{animation:none}}
+.rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.dsec{margin:14px 0 20px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.dsec figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- ===== Citizen Basics game layer: XP, levels, streaks, badges, brain breaks. Shared by every lesson. ===== -->
+<style>
+#hud{position:fixed;top:10px;right:10px;z-index:50;display:flex;align-items:center;gap:8px;background:light-dark(rgba(255,255,255,.94),rgba(20,30,32,.94));color:var(--ink,#222);border:1px solid var(--line,#ddd);border-radius:999px;padding:6px 8px 6px 12px;font:700 13px "Libre Franklin",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+#hud .lv{white-space:nowrap}#hud .bar{width:84px;height:8px;border-radius:6px;background:var(--line,#ddd);overflow:hidden}#hud .bar i{display:block;height:100%;background:linear-gradient(90deg,#f5b700,#f08a24);transition:width .5s}
+#hud .xp{min-width:52px;text-align:right}#hud .st{color:#e8590c}#hud button{all:unset;cursor:pointer;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:15px}#hud button:focus-visible{outline:2px solid var(--red,#c00)}
+.gpop{position:fixed;z-index:60;pointer-events:none;font:800 18px "Libre Franklin",sans-serif;color:#e8890c;text-shadow:0 1px 0 #fff,0 0 8px rgba(255,255,255,.8);animation:gup 1.1s ease-out forwards}
+@keyframes gup{0%{opacity:0;transform:translate(-50%,0) scale(.7)}15%{opacity:1;transform:translate(-50%,-8px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-56px) scale(1)}}
+.gbit{position:fixed;z-index:59;pointer-events:none;font-size:18px;animation:gbit .9s ease-out forwards}
+@keyframes gbit{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}
+.gtoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:61;background:#1d2b2e;color:#fff;border-radius:14px;padding:12px 18px;font:700 15px "Libre Franklin",sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center;animation:gin .35s ease-out}
+.gtoast button{all:unset;cursor:pointer;background:#f5b700;color:#222;border-radius:10px;padding:6px 12px}
+@keyframes gin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.gmodal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;animation:gfade .25s}
+.gmodal .box{background:var(--paper,#fff);color:var(--ink,#222);border-radius:18px;max-width:640px;width:100%;padding:22px;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.4)}
+.gmodal .big{font-size:56px;line-height:1.1}.gmodal h2{margin:8px 0}.gmodal video,.gmodal iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+@keyframes gfade{from{opacity:0}to{opacity:1}}
+.gsum{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}.gsum div{border:2px solid var(--line,#ddd);border-radius:14px;padding:10px 16px;font:700 15px "Libre Franklin",sans-serif}.gsum b{display:block;font-size:24px}
+.gbadges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.gbadges span{border-radius:999px;padding:4px 12px;background:light-dark(#fff4d6,#3a3218);font:700 13px "Libre Franklin",sans-serif}.gbadges span.off{opacity:.35;filter:grayscale(1)}
+.gtime{display:inline-block;margin-left:8px;font:700 12px "Libre Franklin",sans-serif;color:var(--muted,#777);vertical-align:middle}
+@media(max-width:620px){#hud{top:auto;bottom:10px;right:10px}#hud .bar{width:56px}}
+@media(prefers-reduced-motion:reduce){.gpop,.gtoast,.gmodal{animation:none}.gbit{display:none}}
+</style>
+<script>
+const GAME=(()=>{
+  const LK='L34', SK='cb-game-v1';
+  const LEVELS=[[0,'Resident','🏠'],[150,'Neighbor','🤝'],[400,'Citizen','🪪'],[750,'Voter','🗳️'],[1200,'Juror','⚖️'],[1800,'Volunteer','🙋'],[2600,'Council Member','🏛️'],[3600,'Mayor','🏙️'],[4800,'State Representative','⭐'],[6200,'State Senator','🌟'],[8000,'Governor','🤠'],[10000,'Member of Congress','🦅'],[12500,'U.S. Senator','🏛️'],[15500,'Justice','👩‍⚖️'],[19000,'President','🇺🇸'],[23000,'Founder','📜']];
+  const BADGES={first:['🎓','First lesson finished'],five:['📚','Five lessons finished'],ten:['🏅','Ten lessons finished'],flawless:['💎','Flawless: a lesson with no wrong answers'],streak10:['🔥','Hot streak: 10 right in a row'],cards50:['🃏','Card shark: 50 word cards flipped'],breaks3:['🧠','Brain breaker: 3 brain breaks opened']};
+  let G={xp:0,streak:0,best:0,cards:0,breaks:0,sound:true,badges:[],L:{}};
+  try{Object.assign(G,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
+  const me=()=>G.L[LK]||(G.L[LK]={k:[],miss:0,xp:0,fin:false,bb:[]});
+  const save=()=>{try{localStorage.setItem(SK,JSON.stringify(G))}catch(e){}};
+  const lv=x=>{let i=0;while(i<LEVELS.length-1&&x>=LEVELS[i+1][0])i++;return i};
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let X=innerWidth/2,Y=innerHeight/2;
+  addEventListener('pointerdown',e=>{X=e.clientX;Y=e.clientY},true);
+  let AC=null;
+  function tone(notes){if(!G.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;notes.forEach(([f,d,s],i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+s);g.gain.linearRampToValueAtTime(.09,t+s+.015);g.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(g).connect(AC.destination);o.start(t+s);o.stop(t+s+d+.05)})}catch(e){}}
+  let lastC=0;const chime=()=>{lastC=Date.now();tone([[784,.18,0],[1175,.28,.08]])};
+  const fanfare=()=>tone([[523,.2,0],[659,.2,.12],[784,.2,.24],[1047,.5,.36]]);
+  function pop(text,x=X,y=Y){const d=document.createElement('div');d.className='gpop';d.textContent=text;d.style.left=x+'px';d.style.top=(y-18)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1150)}
+  function burst(n=10,x=X,y=Y,set='⭐✨🎉💫'){if(reduce())return;const em=[...set];for(let i=0;i<n;i++){const b=document.createElement('span');b.className='gbit';b.textContent=em[i%em.length];const a=Math.random()*Math.PI*2,r=40+Math.random()*70;b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--dx',Math.cos(a)*r+'px');b.style.setProperty('--dy',Math.sin(a)*r-20+'px');b.style.setProperty('--r',(Math.random()*120-60)+'deg');document.body.appendChild(b);setTimeout(()=>b.remove(),950)}}
+  function toast(html,ms=3200){document.querySelectorAll('.gtoast').forEach(t=>t.remove());const t=document.createElement('div');t.className='gtoast';t.setAttribute('role','status');t.innerHTML=html;document.body.appendChild(t);if(ms)setTimeout(()=>t.remove(),ms);return t}
+  function modal(html){const m=document.createElement('div');m.className='gmodal';m.innerHTML=`<div class="box" role="dialog" aria-modal="true">${html}<p style="margin-top:14px"><button class="btn" data-gclose>Back to the lesson</button></p></div>`;m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-gclose]')){m.querySelectorAll('video,audio').forEach(v=>v.pause());m.remove()}});document.body.appendChild(m);m.querySelector('[data-gclose]').focus();return m}
+  function hud(){let h=document.getElementById('hud');if(!h){h=document.createElement('div');h.id='hud';document.body.appendChild(h)}
+    const i=lv(G.xp),[a,name,ic]=LEVELS[i],nx=LEVELS[i+1],pct=nx?Math.round(100*(G.xp-a)/(nx[0]-a)):100;
+    h.innerHTML=`<span class="lv" title="Level ${i+1}: ${name}">${ic} Lv ${i+1}</span><span class="bar" title="${nx?`${nx[0]-G.xp} XP to ${nx[1]}`:'Top level!'}"><i style="width:${pct}%"></i></span><span class="xp">${G.xp} XP</span>${G.streak>=2?`<span class="st" title="Right on the first try, in a row">🔥${G.streak}</span>`:''}<button data-gme title="My level and badges" aria-label="My level and badges">🏆</button><button data-gsnd title="Sound ${G.sound?'on':'off'}" aria-label="Sound ${G.sound?'on':'off'}">${G.sound?'🔊':'🔇'}</button>`}
+  function badge(id){if(G.badges.includes(id))return;G.badges.push(id);save();const [ic,l]=BADGES[id];setTimeout(()=>{toast(`<span style="font-size:26px">${ic}</span> Badge earned: ${l}`,4200);fanfare()},900)}
+  function add(n,label){if(!n)return;const before=lv(G.xp);G.xp+=n;me().xp+=n;save();pop(`+${n} XP${label?' '+label:''}`);hud();
+    const after=lv(G.xp);if(after>before){const [,name,ic]=LEVELS[after];setTimeout(()=>{fanfare();burst(24,innerWidth/2,innerHeight/2,'🎉⭐🎊✨');modal(`<div class="big">${ic}</div><h2>Level up!</h2><p class="big" style="font-size:20px">You're now <b>Level ${after+1}: ${name}</b></p>`)},700)}}
+  const val=k=>/^[qp]:/.test(k)?10:/^card:/.test(k)?2:/^(audio|video|read):/.test(k)?5:/^sort:/.test(k)?20:k==='finished'?0:30;
+  const missed=new Set();
+  return {
+    done(k){const L=me();if(L.k.includes(k))return;L.k.push(k);let n=val(k),label='';
+      if(/^[qp]:/.test(k)){if(!missed.has(k)){n+=5;G.streak++;G.best=Math.max(G.best,G.streak);label=G.streak>=3?`· 🔥${G.streak}`:'';
+          if([3,5,10,15,20].includes(G.streak)){const sv=G.streak;setTimeout(()=>{toast(`🔥 ${sv} in a row! +${sv} bonus XP`);add(sv,'· streak')},650)}
+          if(G.streak>=10)badge('streak10')}
+        chime();burst(8)}
+      else if(/^card:/.test(k)){G.cards++;if(G.cards>=50)badge('cards50')}
+      else if(/^(sort|audio|video)/.test(k)||val(k)===30){chime();burst(12)}
+      save();add(n,label)},
+    miss(k){if(k)missed.add(k);me().miss++;G.streak=0;save();hud()},
+    cheer(){if(Date.now()-lastC<400)return;chime();burst(6)},
+    toggleSound(){G.sound=!G.sound;save();hud();if(G.sound)chime()},
+    finish(){const L=me();if(L.fin)return;L.fin=true;save();add(50,'· lesson done');fanfare();burst(30,innerWidth/2,innerHeight/3,'🎉🎊⭐✨🏆');
+      const n=Object.values(G.L).filter(l=>l.fin).length;badge('first');if(n>=5)badge('five');if(n>=10)badge('ten');
+      if(L.miss===0){setTimeout(()=>add(25,'· flawless'),900);badge('flawless')}},
+    summary(){const L=me(),i=lv(G.xp),[,name,ic]=LEVELS[i];return `<div class="gsum"><div><b>+${L.xp}</b>XP this lesson</div><div><b>${ic} ${i+1}</b>${name}</div><div><b>${G.xp}</b>total XP</div><div><b>🔥${G.best}</b>best streak</div></div><div class="gbadges">${Object.entries(BADGES).map(([id,[b,l]])=>`<span class="${G.badges.includes(id)?'':'off'}" title="${l}">${b} ${l.split(':')[0]}</span>`).join('')}</div>`},
+    /* brain breaks: lesson may define BRAINBREAKS=[{after:stepIndex, title, blurb, src|yt, credit}] -> unlocks once step `after` is complete */
+    step(stepIdx,ok){const BB=window.__BB;if(!BB||!ok)return;const L=me();BB.forEach((b,i)=>{if(b.after===stepIdx&&!L.bb.includes(i)){L.bb.push(i);save();setTimeout(()=>{const t=toast(`🎁 Brain break unlocked! <button data-gbb="${i}">Open it</button>`,9000);fanfare()},500)}})},
+    openBreak(i){const b=(window.__BB||[])[i];if(!b)return;const media=b.src?`<video controls playsinline preload="metadata" src="${b.src}" ${b.poster?`poster="${b.poster}"`:''}></video>`:b.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${b.yt}?rel=0" title="${b.title}" allow="encrypted-media" allowfullscreen></iframe>`:'';
+      modal(`<div class="lab">🎁 Brain break</div><h2>${b.title}</h2><p>${b.blurb||''}</p>${media}${b.fact?`<p class="big" style="font-size:18px">${b.fact}</p>`:''}<p class="note">${b.credit||''}</p>`);
+      const L=me(),k='bb:'+i;if(!L.k.includes(k)){L.k.push(k);G.breaks++;save();add(10,'· brain break');if(G.breaks>=3)badge('breaks3')}},
+    me(){const i=lv(G.xp),[,name,ic]=LEVELS[i],nx=LEVELS[i+1];modal(`<div class="big">${ic}</div><h2>Level ${i+1}: ${name}</h2><p>${G.xp} XP${nx?` · ${nx[0]-G.xp} XP to ${nx[2]} ${nx[1]}`:' · Top level!'}</p>${this.summary()}<p class="note">Earn XP by answering questions (bonus for getting it on the first try), flipping word cards, listening to sources, finishing activities, and finishing lessons. Your XP follows you from lesson to lesson.</p>`)},
+    hud, time(el){/* rough minutes for a screen: reading at ~150 wpm plus 20 s per question */const w=(el.innerText||'').split(/\s+/).length,q=el.querySelectorAll('.qb').length;return Math.max(1,Math.round(w/150+q/3))}
+  };
+})();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gsnd],[data-gme],[data-gbb]');if(!b)return;e.stopPropagation();
+  if(b.hasAttribute('data-gsnd'))GAME.toggleSound();
+  if(b.hasAttribute('data-gme'))GAME.me();
+  if(b.hasAttribute('data-gbb')){b.closest('.gtoast')?.remove();GAME.openBreak(+b.dataset.gbb)}},true);
+addEventListener('DOMContentLoaded',()=>GAME.hud());
+</script>
+<!-- ===== end game layer ===== -->
+
+<header class="top">
+  <div class="meta" id="meta">Unit 2 · The Three Branches · Lesson 34</div><form id="unlock" hidden style="margin:6px 0"><input id="ucode" type="password" aria-label="Teacher code" style="font-size:16px;padding:6px 10px;border-radius:8px;border:0"> <button class="btn ghost" style="color:#fff;border-color:#fff;min-height:36px;padding:6px 12px">Unlock</button> <button type="button" id="ureset" class="btn ghost" style="color:#fff;border-color:#fff;min-height:36px;padding:6px 12px">Reset my progress</button></form>
+  <h1>Draft day: the president's toolkit</h1>
+  
+</header>
+<div class="wrap">
+  <nav class="rail" id="rail" aria-label="Steps"></nav>
+  <main>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <section class="stage" id="stage" aria-live="polite"></section>
+  </main>
+</div>
+
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+
+function video(k,label){const id=LESSON.videos[k];return `<div class="video">${id?`<iframe data-vk="${k}" src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0&enablejsapi=1" title="${esc(label)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`:`<div><b style="font:800 18px Libre Franklin">Teacher video</b><br><span class="note" style="color:#cfe">${esc(label)}</span></div>`}</div>`}
+/* ---------- island scene (SVG) ---------- */
+/* ---------- read-aloud: MP3 if provided, otherwise browser voice with sentence highlight ---------- */
+function reader(id, text, audioKey, opt){
+  const sents = text.match(/(?:\b(?:No|Mr|Mrs|Dr|St)\.\s|[^.!?])+[.!?]+["”’]?\s*/g) || [text];
+  const tu=new Set(), tm=(h)=>{((opt&&opt.terms)||[]).forEach(([t,d],k)=>{if(tu.has(k))return;const re=new RegExp('\\b'+t.replace(/[-]/g,'\\-')+'\\b','i');const m=h.match(re);if(!m)return;tu.add(k);h=h.replace(re,`<span class="ktw"><button class="kt" data-kt="${k}">${m[0]}</button><span class="kdef" hidden><b>${esc(t)}</b>: ${esc(d)}</span></span>`)});return h};
+  const sp=i=>`<span class="s" data-i="${i}">${tm(esc(sents[i]))}</span>`;
+  let body=sents.map((s,i)=>sp(i)).join('');
+  if(opt&&opt.list){ tu.clear(); /* opt.list = [[sentence idx,...],...], opt.labels = [html,...]: render those sentences as a bulleted list */
+    const first=opt.list[0][0], last=opt.list[opt.list.length-1].slice(-1)[0], r=(a,b)=>Array.from({length:Math.max(0,b-a)},(_,k)=>sp(a+k)).join('');
+    body=`<p style="margin:0 0 8px">${r(0,first)}</p><ul class="rlist">${opt.list.map((g,j)=>`<li>${opt.labels&&opt.labels[j]?`<b class="rlab">${opt.labels[j]}</b> `:''}${g.map(sp).join('')}</li>`).join('')}</ul><p style="margin:8px 0 0">${r(last+1,sents.length)}</p>`;
+  }
+  const mp3 = LESSON.audio[audioKey];
+  return `<div class="player">${mp3?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${audioKey}" src="${esc(mp3)}"></audio>`:
+    `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
+    <div class="reader" id="${id}">${body}</div>`;
+}
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
+function source(id,text,ak,who,work,date,fc,link){
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
+}
+function paraReader(id,text,ak){
+  const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
+  const body=text.split(/\n\s*\n/).map(pa=>`<p>${(pa.match(/(?:\b(?:No|Mr|Mrs|Dr|St)\.\s|[^.!?])+[.!?]+["\u201d\u2019)]?\s*/g)||[pa]).map(s=>{
+    let html=esc(s);
+    KEYTERMS.forEach(([t,d],k)=>{if(used.has(k))return;const re=new RegExp('\\b'+t.replace(/[-]/g,'\\-')+'\\b','i');const m=html.match(re);if(!m)return;used.add(k);
+      const at=pos+s.indexOf(m[0]);
+      html=html.replace(re,`<span class="ktw"><button class="kt" data-kt="${k}" data-at="${at}">${m[0]}</button><span class="kdef" hidden><b>${esc(t)}</b>: ${esc(d)}</span></span>`)});
+    const out=`<span class="s" data-i="${n++}" data-c0="${pos}">${html}</span>`; pos+=s.length; return out}).join('')}</p>`).join('');
+  return `<div class="player">${mp3?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${ak}" data-sync="${id}" data-len="${pos}" src="${esc(mp3)}"></audio>`:`<button class="btn" data-say="${id}" data-ak="${ak}" data-voice="female">\u25b6 Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div><p class="note" style="margin:0 0 8px">Key words light up as you listen. Tap any of them for a quick definition.</p><div class="reader osr" id="${id}">${body}</div>`;
+}
+function speak(id,ak){
+  if(!('speechSynthesis' in window)){alert0('This browser cannot read aloud. Read along on your own.');return}
+  speechSynthesis.cancel();
+  const spans=[...$(id).querySelectorAll('.s')];
+  const voices=speechSynthesis.getVoices();
+  const fem=($(id).dataset.voice||document.querySelector(`[data-say="${id}"]`)?.dataset.voice)==='female';
+  const F=/Samantha|Victoria|Karen|Moira|Tessa|Serena|Allison|Ava|Susan|Zira|Aria|Jenny|Michelle|Female|Google US English/i;
+  const v=(fem&&(voices.find(v=>/^en/.test(v.lang)&&v.localService&&F.test(v.name))||voices.find(v=>/^en/.test(v.lang)&&F.test(v.name))))||voices.find(v=>/Google US English/.test(v.name))||voices.find(v=>/en-US/.test(v.lang)&&/Natural|Samantha|Aria|Jenny/.test(v.name))||voices.find(v=>/^en/.test(v.lang));
+  spans.forEach((sp,i)=>{const u=new SpeechSynthesisUtterance(sp.textContent);if(v)u.voice=v;u.rate=.97;
+    u.onstart=()=>{spans.forEach(x=>x.classList.remove('hl'));sp.classList.add('hl');sp.querySelectorAll('.kt').forEach(b=>b.classList.add('lit'))};
+    u.onend=()=>{if(i===spans.length-1){sp.classList.remove('hl');markDone('audio:'+ak)}};speechSynthesis.speak(u)});
+}
+function alert0(m){const f=document.createElement('p');f.className='note';f.textContent=m;$('stage').prepend(f)}
+
+/* ---------- quiz block (retry until right) ---------- */
+function quiz(qs, key){
+  return qs.map((q,qi)=>`<div class="qb" data-q="${key}-${qi}"><p class="q">${qi+1}. ${q.q}</p><div class="opts">${q.o.map((o,oi)=>{const d=DONE.has(`q:${key}-${qi}`);return `<button class="opt ${d&&oi===q.a?'right':''}" data-qk="${key}" data-qi="${qi}" data-oi="${oi}" ${d?'disabled':''}>${o}</button>`}).join('')}</div><div class="fb" id="fb-${key}-${qi}">${DONE.has(`q:${key}-${qi}`)?`<b style="color:var(--ok)">Yes.</b> ${q.why}`:''}</div></div>`).join('');
+}
+const QUIZ = {};
+function answer(btn){
+  const q=QUIZ[btn.dataset.qk][+btn.dataset.qi], oi=+btn.dataset.oi, fb=$(`fb-${btn.dataset.qk}-${btn.dataset.qi}`);
+  if(oi===q.a){btn.classList.add('right');btn.parentNode.querySelectorAll('.opt').forEach(b=>b.disabled=true);fb.innerHTML=`<b style="color:var(--ok)">Yes.</b> ${q.why}`;markDone(`q:${btn.dataset.qk}-${btn.dataset.qi}`)}
+  else{GAME.miss(`q:${btn.dataset.qk}-${btn.dataset.qi}`);btn.classList.add('wrong');fb.innerHTML=`<b style="color:var(--red)">Not quite.</b> ${q.hint||'Try another answer.'}`}
+}
+/* ---------- reusable pieces ---------- */
+/* original historical audio: origAudio(key, {src:"file or https URL .mp3" | yt:"YouTube id", who, what, date, intro, transcript, credit, link})
+   gate key: 'audio:'+key (mp3) or 'video:'+key (YouTube). No file yet -> transcript shown with a note. */
+function origAudio(k,o){
+  const vid=o.src&&/\.mp4$/i.test(o.src);
+  const media=vid?`<video controls preload="metadata" playsinline controlslist="noplaybackrate nodownload" data-ak="${k}" src="${esc(o.src)}" ${o.poster?`poster="${esc(o.poster)}"`:""} style="width:100%;max-width:640px;border-radius:10px;background:#000;display:block"></video>`:o.src?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${k}" src="${esc(o.src)}"></audio>`:o.yt?`<div class="video" style="max-width:560px"><iframe data-vk="${k}" src="https://www.youtube-nocookie.com/embed/${esc(o.yt)}?rel=0&enablejsapi=1" title="${esc(o.what)}" allow="encrypted-media" allowfullscreen></iframe></div>`:`<p class="note">Recording coming soon. Read the transcript for now.</p>`;
+  return `<figure class="ps oa"><div class="pslab">Original ${vid?'video':'audio'} · ${o.date}</div><p style="font:600 16px 'Libre Franklin',sans-serif;margin:0 0 10px">${o.intro}</p>${media}
+   <details class="deeper" ${o.src||o.yt?'':'open'}><summary>Transcript</summary><div class="reader" style="font-style:italic">${o.transcript}</div></details>
+   <figcaption>— ${o.who}, ${o.what}, ${o.date}<p class="cite">${o.credit||''} ${o.link?`<a href="${o.link}" target="_blank" rel="noopener">Source</a>`:''}</p></figcaption></figure>`;
+}
+
+const S={sorts:{}};
+/* flip cards: CARDS=[{t,d}] ; workbook fill-in prompt is lesson text */
+function cards(list){return `<div class="cards">${list.map((c,i)=>`<button class="card ${DONE.has('card:'+i)?'flip':''}" data-card="${i}"><span class="t">${c.t}</span><span class="d">${c.d}</span></button>`).join('')}</div>`}
+/* sorter: items=[[text,binKey,why]], bins=[[key,label]] ; done key = 'sort:'+key */
+function sorter(key,items,bins,doneMsg,wrongMsg){
+  const s=S.sorts[key]||(S.sorts[key]={i:0,placed:{}}), done=s.i>=items.length, cur=items[s.i];
+  return `${done?`<p class="big">${doneMsg||'All sorted.'}</p>`:`<div class="sortq">${cur[0]}</div><div class="bins" style="grid-template-columns:repeat(${bins.length===6?3:Math.min(bins.length,4)},minmax(0,1fr))">${bins.map(([k,l])=>`<button class="opt" data-sk="${key}" data-bin="${k}">${l}</button>`).join('')}</div><div class="fb" id="sfb-${key}">${s.last?`<b style="color:var(--ok)">Right.</b> ${s.last}`:''}</div>`}
+   <div class="tally" style="grid-template-columns:repeat(${bins.length===6?3:Math.min(bins.length,4)},minmax(0,1fr))">${bins.map(([k,l])=>`<div><b>${l}</b><ul>${(s.placed[k]||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+   ${done?`<button class="btn ghost" data-sreset="${key}" style="margin-top:14px">Sort again</button>`:''}`;
+}
+const SORTS={}; /* lesson registers: SORTS[key]={items,wrong} */
+function readCheck(){return `<label class="check"><input type="checkbox" id="readck" ${DONE.has('read:textbook')?'checked disabled':''}> I read the whole reading</label>`}
+
+/* ==== LESSON CONTENT ==== */
+//@title Lesson 34: Draft Day
+//@meta Unit 2 · The Three Branches · Lesson 34
+//@h1 Draft day: the president's toolkit
+//@key L34
+//@css :root{--sea:light-dark(#0f2a4a,#0a1d33);--sea2:light-dark(#c8102e,#ff6b81)} .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}.pick{all:unset;cursor:pointer;border-radius:14px;border:2px solid var(--line);padding:10px 12px;background:var(--paper);font:700 14px/1.3 "Libre Franklin",sans-serif;display:flex;gap:8px;align-items:center}.pick .em{font-size:24px}.pick:disabled{cursor:default;opacity:.45}.pick.wrong{border-color:var(--red);animation:shake .35s}.pick.got{border-color:var(--sea2);background:color-mix(in srgb,var(--sea2) 14%,var(--paper));opacity:1}.slots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.slots span{border-radius:10px;border:2px dashed var(--line);padding:6px 10px;font:700 12px "Libre Franklin",sans-serif;color:var(--soft)}.slots span.ok{border-style:solid;border-color:var(--sea2);color:var(--ink)}.ev{border-radius:16px;border:2px solid var(--line);padding:14px 16px;background:var(--paper);margin-top:10px}.ev .where{font:800 12px "Libre Franklin",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}.ev .sit{font:600 18px/1.45 "Source Serif 4",serif;margin:6px 0 10px}.fi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fi .opt{text-align:center}.res{margin-top:10px;border-radius:12px;padding:10px 12px;background:var(--okbg);font:600 14px/1.45 "Libre Franklin",sans-serif}.tally{display:flex;gap:16px;font:800 14px "Libre Franklin",sans-serif;margin-top:8px}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media(prefers-reduced-motion:reduce){.pick.wrong{animation:none}}
+const LESSON = {
+  videos: { intro: "", recap: "" },   // Tyler's "Lesson 34 Intro" and "Lesson 34 Recap" YouTube IDs go here (slots show until then; not gated while empty)
+  audio: {
+    //MISSING intro: "Lesson-34.mp3",                 // Quentin: Lincoln reads the proclamation to his cabinet
+    //MISSING art2: "Lesson-34-art2.mp3",             // Christopher: Article II, Section 2
+    //MISSING pw_art2: "Lesson-34-plain-art2.mp3",    // Earl: In plain words
+    //MISSING reading1: "Lesson-34-reading-1.mp3",    // Hope: main reading, part 1
+    //MISSING reading2: "Lesson-34-reading-2.mp3"     // Hope: main reading, part 2
+  },
+  unlockCode: "civics"
+};
+/* TRIM NOTE (teacher): if class time is needed for another project, the Draft day screen can be shortened to the draft board alone
+   (set DRAFT_ONLY=true below) and the brain break skipped; that saves about 15 to 20 minutes. Readings, cards and the source stay. */
+const DRAFT_ONLY=false;
+const IMG_HAVE=["Lesson-34-img-emancipation.jpg", "Lesson-34-img-lbjoath.jpg", "Lesson-34-img-truman.jpg", "Lesson-34-img-washington.jpg"];
+function PIC(f,alt,cap,cr){return IMG_HAVE.includes(f)?pic(f,alt,cap,cr):`<div class="slot" style="margin:12px 0 18px"><b>🖼️ Image slot</b> · ${alt}<br><span class="note">${cap}</span></div>`}
+QUIZ.flash=[
+ {q:"In Federalist No. 51, what does Madison say must be made to counteract ambition?",o:["Money","Ambition","The courts","The states"],a:1,why:"Each branch's ambition checks the others. (Lesson 22)",hint:"The same word twice."},
+ {q:"A state's number of electoral votes equals its House seats plus…",o:["Its governors","Its two senators","Its Supreme Court justices","One per million people"],a:1,why:"Texas: 38 seats + 2 senators = 40 electoral votes. (Lesson 29)",hint:"Every state has the same number of these."},
+ {q:"Every bill that raises taxes must start in the…",o:["Senate","House of Representatives","White House","Treasury"],a:1,why:"Article I, Section 7. (Lesson 28)",hint:"The chamber closest to the people."},
+ {q:"In United States v. Lopez (1995), the Court said Congress had stretched which power too far?",o:["The taxing power","The commerce power","The war power","The treaty power"],a:1,why:"Guns near schools were not interstate commerce. (Lesson 26)",hint:"Article I, Section 8, Clause 3."},
+ {q:"Which document had no president and no national executive at all?",o:["The Constitution","The Articles of Confederation","The Bill of Rights","The Declaration of Independence"],a:1,why:"Congress tried to do everything itself. (Lesson 18)",hint:"The first national government, 1781–1789."}
+];
+const INTRO="On July 22, 1862, in the middle of the Civil War, President Abraham Lincoln called his cabinet into his office and read them a draft of a proclamation that would free enslaved people in the states in rebellion. Lincoln didn't ask Congress to pass it. He issued it on his own, as commander in chief of the army and navy, a power the Constitution gives every president. His secretary of state, William Seward, suggested one change: wait for a Union victory, so it wouldn't look like an act of desperation. Lincoln waited, and he issued the final Emancipation Proclamation on January 1, 1863. That scene shows the two sides of the presidency. Some powers are written right into the Constitution. Others grew over time, as presidents found new ways to act. Today you'll learn both kinds, and you'll meet the team that helps a president use them. Then it's draft day: you'll pick your team and choose the right tool for nine real kinds of problems.";
+const CARDS=[
+ {t:"Formal powers",d:"Powers written in the Constitution, such as the veto, commander in chief and treaty-making."},
+ {t:"Informal powers",d:"Powers not spelled out in the Constitution that presidents developed over time, such as executive orders."},
+ {t:"Executive order",d:"A rule the president issues to direct how the executive branch carries out the law. It has the force of law."},
+ {t:"Executive agreement",d:"A deal between the president and another country that does not need the Senate's two-thirds vote."},
+ {t:"Signing statement",d:"A written note the president adds when signing a bill, saying how the president will read or carry out parts of it."},
+ {t:"Executive privilege",d:"The president's claim of a right to keep some advice and conversations with advisers private."},
+ {t:"Cabinet",d:"The heads of the 15 executive departments, plus other top officials, who advise the president."},
+ {t:"Line of succession",d:"The order of officials who would become president if the office became empty: vice president, Speaker, president pro tempore, then the cabinet."}
+];
+const READING1="The Constitution gives the president a short list of formal powers in Article II. The president is commander in chief of the armed forces. The president can make treaties with other countries, but only if two-thirds of the senators present agree. The president nominates ambassadors, judges and top officials, grants pardons for federal crimes, and reports to Congress on the state of the union. Article I adds the veto. When Congress sends a bill, the president can sign it or veto it. Congress can override a veto with a two-thirds vote in both houses, but that's rare. Of roughly 1,500 regular vetoes in American history, Congress has overridden only about 1 in 14. If Congress adjourns within ten days of sending a bill and the president doesn't sign it, the bill dies. That's a pocket veto, and Congress can't override it.\n\nPresidents also use informal powers, which grew out of practice rather than the Constitution's text. An executive order directs how the executive branch carries out the law. In 1948, President Harry Truman used one to end segregation in the armed forces. An executive agreement is a deal with another country that skips the Senate's two-thirds vote, which is why modern presidents make far more executive agreements than treaties. A signing statement is a note the president attaches when signing a bill, explaining how the administration will read it, and sometimes objecting to parts of it. Executive privilege is the claim that a president's private advice from aides can be kept secret. In United States v. Nixon (1974), the Supreme Court agreed the privilege exists but ruled it isn't absolute, and President Richard Nixon had to hand over his secret tapes.";
+const READING2="No president governs alone. The Constitution mentions the principal officers of the executive departments, and George Washington began meeting with his as a group, which became the cabinet. Today the cabinet includes the heads of 15 executive departments, such as the secretary of state, the secretary of defense, the secretary of the treasury and the attorney general, who leads the Justice Department. Each one is nominated by the president and confirmed by the Senate. Closer to the president is the Executive Office of the President, created in 1939 under Franklin Roosevelt. It includes the White House chief of staff, the Office of Management and Budget, which builds the budget the president sends to Congress, and the National Security Council, which advises on foreign and military policy. Most White House staff don't need Senate confirmation, so they answer only to the president.\n\nThe Constitution also plans for the worst. If a president dies, resigns or is removed, the vice president becomes president. That has happened nine times, most recently when Gerald Ford became president after Nixon resigned in 1974. A law passed in 1947 sets the rest of the line of succession: the Speaker of the House, then the president pro tempore of the Senate, then the cabinet, starting with the secretary of state. The Twenty-fifth Amendment, ratified in 1967, filled in the gaps. It lets the president fill an empty vice presidency, with both houses of Congress confirming the choice. It lets a president hand power to the vice president for a short time, as presidents have done for medical procedures. And it sets out a way for the vice president and the cabinet to declare that a president is unable to serve.";
+QUIZ.r1=[
+ {q:"Which of these is a formal power written in the Constitution?",o:["Executive order","Commander in chief","Signing statement","Executive privilege"],a:1,why:"Article II, Section 2. The other three grew from practice.",hint:"First paragraph."},
+ {q:"What happens when Congress adjourns within ten days and the president doesn't sign a bill?",o:["It becomes law","It dies in a pocket veto","It goes to the Supreme Court","It returns to committee"],a:1,why:"Congress can't override a pocket veto.",hint:"End of the first paragraph."},
+ {q:"Why do modern presidents make more executive agreements than treaties?",o:["Executive agreements skip the Senate's two-thirds vote","Treaties are illegal now","The House must approve treaties","Executive agreements last forever"],a:0,why:"Treaties need two-thirds of the senators present.",hint:"Second paragraph."}
+];
+QUIZ.r2=[
+ {q:"The cabinet is made up mainly of…",o:["The heads of the 15 executive departments","The members of the Supreme Court","The leaders of Congress","The governors of the states"],a:0,why:"Secretaries, plus the attorney general.",hint:"First paragraph."},
+ {q:"Which office builds the budget the president sends to Congress?",o:["The National Security Council","The Office of Management and Budget","The Department of State","The Speaker's office"],a:1,why:"It's part of the Executive Office of the President, created in 1939.",hint:"First paragraph."},
+ {q:"After the vice president, who is next in the line of succession?",o:["The secretary of state","The Speaker of the House","The chief justice","The president pro tempore"],a:1,why:"Set by a 1947 law.",hint:"Second paragraph."}
+];
+const KEYTERMS=[
+ ["formal powers","powers written in the Constitution"],
+ ["commander in chief","head of the armed forces"],
+ ["treaties","formal agreements with other countries"],
+ ["pardons","forgiving a federal crime"],
+ ["veto","rejecting a bill"],
+ ["override","Congress passing a bill over a veto, by two-thirds"],
+ ["pocket veto","a bill dies unsigned after Congress adjourns"],
+ ["informal powers","powers that grew from practice"],
+ ["executive order","a directive with the force of law"],
+ ["executive agreement","a deal with another country, no Senate vote"],
+ ["signing statement","a president's note when signing a bill"],
+ ["Executive privilege","keeping advisers' advice private"],
+ ["United States v. Nixon","1974 case: privilege is not absolute"],
+ ["cabinet","heads of the executive departments"],
+ ["attorney general","head of the Justice Department"],
+ ["Executive Office of the President","the president's closest staff agencies, since 1939"],
+ ["chief of staff","manages the White House staff"],
+ ["Office of Management and Budget","builds the president's budget"],
+ ["National Security Council","advises on foreign and military policy"],
+ ["line of succession","who becomes president next"],
+ ["president pro tempore","the Senate's senior presiding officer"],
+ ["Twenty-fifth Amendment","1967 rules for vacancies and disability"]
+];
+const ART2="The President shall be Commander in Chief of the Army and Navy of the United States, and of the Militia of the several States, when called into the actual Service of the United States; he may require the Opinion, in writing, of the principal Officer in each of the executive Departments, upon any Subject relating to the Duties of their respective Offices, and he shall have Power to grant Reprieves and Pardons for Offences against the United States, except in Cases of Impeachment. He shall have Power, by and with the Advice and Consent of the Senate, to make Treaties, provided two thirds of the Senators present concur.";
+const PLAIN={
+ art2:"The president is the boss of the army and navy, and of a state's militia too when it's called up for national service. The president can ask the heads of the departments for their opinion in writing, which is where the cabinet comes from. The president can pardon federal crimes, but can't use a pardon to stop an impeachment. And the president can make treaties, but two-thirds of the senators in the room have to agree."
+};
+QUIZ.src=[
+ {q:"Which phrase in Article II is the root of the cabinet?",o:["“Commander in Chief”","“the principal Officer in each of the executive Departments”","“Reprieves and Pardons”","“two thirds of the Senators present”"],a:1,why:"The president may require their written opinions.",hint:"The middle of the passage."},
+ {q:"What is the one exception to the pardon power?",o:["Treason","Cases of impeachment","State crimes in wartime","Crimes by senators"],a:1,why:"“except in Cases of Impeachment.”",hint:"End of the first sentence."},
+ {q:"How many senators must agree to a treaty?",o:["A majority of all senators","Two-thirds of the senators present","Every senator","Sixty senators"],a:1,why:"“provided two thirds of the Senators present concur.”",hint:"Last sentence."}
+];
+/* ---------- draft day ---------- */
+const TEAM=[
+ {k:"state",em:"🌐",n:"Secretary of State",ex:"Cabinet"},
+ {k:"defense",em:"🎖️",n:"Secretary of Defense",ex:"Cabinet"},
+ {k:"ag",em:"⚖️",n:"Attorney General",ex:"Cabinet"},
+ {k:"cos",em:"📋",n:"White House Chief of Staff",ex:"Executive Office"},
+ {k:"omb",em:"📊",n:"Director of the Office of Management and Budget",ex:"Executive Office"},
+ {k:"vp",em:"🦅",n:"Vice President",ex:"Elected with you"},
+ {k:"speaker",em:"🏛️",n:"Speaker of the House",ex:"Not yours to pick"},
+ {k:"cj",em:"👩‍⚖️",n:"Chief Justice",ex:"Not yours to pick"}
+];
+const PICKS=[
+ {job:"Pick 1: You need someone to run diplomacy and negotiate with other countries.",k:"state",why:"The State Department handles diplomacy. Its secretary is first among the cabinet in the line of succession."},
+ {job:"Pick 2: You need someone to run the Pentagon and the armed forces day to day, under you as commander in chief.",k:"defense",why:"The secretary of defense leads the Defense Department. Civilians control the military."},
+ {job:"Pick 3: You need the government's top lawyer, who leads the Justice Department.",k:"ag",why:"The attorney general is the one department head not called a secretary."},
+ {job:"Pick 4: You need someone to run your White House staff and your schedule. No Senate vote needed.",k:"cos",why:"The chief of staff is part of the Executive Office of the President and answers only to you."},
+ {job:"Pick 5: You need someone to build the budget you'll send to Congress.",k:"omb",why:"The Office of Management and Budget, part of the Executive Office, builds the budget."},
+ {job:"Pick 6: You need someone ready to take over if you die, resign or can't serve.",k:"vp",why:"The vice president is first in line. You choose a running mate, but voters elect you both."}
+];
+const NOPICK={speaker:"The Speaker is chosen by the House, not the president. Congress is a separate branch.",cj:"The chief justice leads the judicial branch. Presidents nominate justices, but a justice isn't on your team."};
+const TOOLS=[["veto","🚫 Veto"],["pocket","👖 Pocket veto"],["cic","🎖️ Commander in chief"],["treaty","📜 Treaty"],["ea","🤝 Executive agreement"],["eo","🖊️ Executive order"],["ss","📝 Signing statement"],["ep","🔒 Executive privilege"],["pardon","🕊️ Pardon"]];
+const EVENTS=[
+ {sit:"Congress, still in session, sends you a farm bill you think wastes money. You have ten days.",t:"veto",f:"formal",who:"Your budget director lists the costly parts for your veto message.",why:"Article I, Section 7. Congress can still override with two-thirds of both houses."},
+ {sit:"Congress passes a bill you oppose, then adjourns for the year three days later. You just don't sign it.",t:"pocket",f:"formal",who:"Your chief of staff keeps the bill off your desk.",why:"Because Congress adjourned, the unsigned bill dies, and there's no override."},
+ {sit:"Pirates seize an American cargo ship off Somalia and hold the captain hostage. You order the Navy to rescue him.",t:"cic",f:"formal",who:"Your secretary of defense passes your order to the commanders.",why:"In 2009, President Obama authorized Navy SEALs to rescue Captain Richard Phillips. The commander in chief power is in Article II."},
+ {sit:"You negotiate a permanent arms-control pact with Russia, and you want it to bind future presidents.",t:"treaty",f:"formal",who:"Your secretary of state signs it, then you send it to the Senate.",why:"A treaty needs two-thirds of the senators present. New START was approved 71 to 26 in 2010."},
+ {sit:"Japan wants a quick deal on trade rules, and you know you'll never get 67 senators to vote yes.",t:"ea",f:"informal",who:"Your secretary of state works out the terms with Japan's leaders.",why:"Executive agreements skip the Senate vote. They aren't named in the Constitution."},
+ {sit:"You want every federal agency to change how it hires workers, using laws already on the books.",t:"eo",f:"informal",who:"Your attorney general checks that the order fits existing law.",why:"An executive order directs the executive branch. Truman ended segregation in the military with one in 1948."},
+ {sit:"You sign a big defense bill, but you write that one section intrudes on your power and you'll read it narrowly.",t:"ss",f:"informal",who:"Your attorney general drafts the wording.",why:"Signing statements grew in use under Presidents Reagan and George W. Bush. Critics say they act like a veto Congress can't override."},
+ {sit:"A House committee demands the private memos your top advisers wrote to you before a big decision.",t:"ep",f:"informal",who:"Your chief of staff and the White House counsel prepare your answer.",why:"Executive privilege isn't in the Constitution. United States v. Nixon (1974) said it has limits."},
+ {sit:"A former soldier convicted of a federal crime decades ago has lived an honest life since, and asks for mercy.",t:"pardon",f:"formal",who:"Your attorney general's Office of the Pardon Attorney reviews the request.",why:"Article II gives the pardon power for federal crimes, except in impeachment cases."}
+];
+S.dd={p:0,got:[],bad:[],e:0,tool:null,tbad:[],fbad:[],score:{formal:0,informal:0}};
+function ddHTML(){
+  const s=S.dd;
+  const slots=`<div class="slots">${PICKS.map((p,i)=>`<span class="${i<s.got.length?'ok':''}">${i<s.got.length?TEAM.find(t=>t.k===s.got[i]).em+' '+TEAM.find(t=>t.k===s.got[i]).n:'Pick '+(i+1)}</span>`).join('')}</div>`;
+  if(s.p<PICKS.length){const p=PICKS[s.p];
+    return `<div class="lab">Draft day · round 1 · pick ${s.p+1} of ${PICKS.length}</div><h2>Draft your team</h2><p>You just won the election. Before your first crisis, fill six seats on your team. Read each job, then tap the person who fills it.</p>${slots}
+     <div class="ev"><div class="where">On the clock</div><div class="sit">${p.job}</div></div>
+     <div class="board">${TEAM.map(t=>`<button class="pick ${s.got.includes(t.k)?'got':''} ${s.bad.includes(t.k)?'wrong':''}" data-dpick="${t.k}" ${s.got.includes(t.k)||s.bad.includes(t.k)?'disabled':''}><span class="em">${t.em}</span><span>${t.n}<br><span class="note">${t.ex}</span></span></button>`).join('')}</div>
+     ${s.p>0?`<div class="res">✓ ${PICKS[s.p-1].why}</div>`:''}${s.msg?`<p class="note" style="margin-top:8px">${s.msg}</p>`:''}`}
+  if(DRAFT_ONLY){markDone('draft');return `<div class="lab">Draft day</div><h2>Your team is set</h2>${slots}<div class="res">✓ ${PICKS[PICKS.length-1].why}</div>`}
+  if(s.e<EVENTS.length){const ev=EVENTS[s.e];
+    const used=EVENTS.slice(0,s.e).map(x=>x.t);
+    const step2=s.tool?`<p style="margin:12px 0 4px;font:700 15px 'Libre Franklin',sans-serif">✓ ${TOOLS.find(t=>t[0]===ev.t)[1]}. Now: is it a formal power (written in the Constitution) or an informal power (grown from practice)?</p><div class="fi">${['formal','informal'].map(f=>`<button class="opt ${s.fbad.includes(f)?'wrong':''}" data-dform="${f}" ${s.fbad.includes(f)?'disabled':''}>${f==='formal'?'📜 Formal':'🛠️ Informal'}</button>`).join('')}</div>`:'';
+    return `<div class="lab">Draft day · round 2 · event ${s.e+1} of ${EVENTS.length}</div><h2>Use your toolkit</h2><p>Each tool works once. Pick the right one, then say what kind of power it is.</p>${slots}
+     <div class="ev"><div class="where">Event ${s.e+1}</div><div class="sit">${ev.sit}</div>
+     <div class="board">${TOOLS.map(([k,l])=>`<button class="pick ${used.includes(k)?'got':''} ${s.tbad.includes(k)?'wrong':''}" data-dtool="${k}" ${used.includes(k)||s.tbad.includes(k)||s.tool?'disabled':''}>${l}</button>`).join('')}</div>${step2}
+     ${s.tbad.length&&!s.tool?`<p class="note" style="margin-top:8px">Not that one. Reread the event: who has to agree, and when?</p>`:''}</div>
+     ${s.last?`<div class="res">Last event: ${s.last}</div>`:''}`}
+  return `<div class="lab">Draft day · final</div><h2>Toolkit empty</h2>${slots}<div class="res">Last event: ${s.last}</div>
+   <div class="ev"><p class="big" style="margin:0">You handled all nine events.</p><div class="tally"><span>📜 Formal powers used: ${s.score.formal}</span><span>🛠️ Informal powers used: ${s.score.informal}</span></div>
+   <p style="margin-top:8px">Notice the pattern: the informal tools mostly let a president act <b>without</b> waiting for Congress or the Senate. That's a big reason presidential power has grown. Next class, you'll see how Congress and the courts push back.</p></div>`;
+}
+function ONCLICK(t){
+  const s=S.dd;
+  if(t.dataset.dpick){const k=t.dataset.dpick,p=PICKS[s.p];if(!p)return true;
+    if(k===p.k){s.got.push(k);GAME.done('p:dd-pick-'+s.p);s.p++;s.bad=[];s.msg=''}
+    else{s.bad.push(k);GAME.miss('p:dd-pick-'+s.p);s.msg=NOPICK[k]||'That person has a different job. Read the job description again.'}
+    render();return true}
+  if(t.dataset.dtool){const ev=EVENTS[s.e];if(!ev||s.tool)return true;
+    if(t.dataset.dtool===ev.t){s.tool=ev.t}else{s.tbad.push(t.dataset.dtool);GAME.miss('p:dd-ev-'+s.e)}
+    render();return true}
+  if(t.dataset.dform){const ev=EVENTS[s.e];if(!ev||!s.tool)return true;
+    if(t.dataset.dform===ev.f){s.score[ev.f]++;s.last=`${ev.who} ${ev.why}`;GAME.done('p:dd-ev-'+s.e);s.e++;s.tool=null;s.tbad=[];s.fbad=[];if(s.e>=EVENTS.length)markDone('draft')}
+    else{s.fbad.push(t.dataset.dform);GAME.miss('p:dd-ev-'+s.e)}
+    render();return true}
+}
+const BRAINBREAKS=[{after:6,title:"🦃 The pardon nobody objects to",blurb:"Article II gives the president the power to pardon. Every November, presidents use it on a turkey. Here are President Trump's 2026 birds, Feathers and Freedom. (Strictly speaking, it isn't a legal pardon, since turkeys haven't broken any federal law.)",yt:"AnoPLCUp1_4",credit:"USA TODAY, “Trump pardons turkeys ‘Feathers’ and ‘Freedom’ during 2026 Thanksgiving presidential ceremony.” Linked from YouTube; not part of the lesson."}];
+const STEPS={class:[
+ {code:"2CC4WD",name:"Start",html:()=>`<div class="hero"><div><div class="lab">In class · about 50 minutes</div><p class="big">What can a president do alone, and who helps?</p><p>By the end of class you should be able to tell formal from informal presidential powers, compare treaties with executive agreements, explain executive orders and signing statements, and describe the cabinet, the Executive Office of the President and the line of succession.</p></div><div>${video("intro","Lesson 34 Intro: the president's toolkit (video coming soon)")}</div></div>`},
+ {code:"2CCF7K",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
+ {code:"2CCX2N",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>Lincoln's cabinet hears the news</h2>${PIC('Lesson-34-img-emancipation.jpg','Painting of Lincoln reading the Emancipation Proclamation to his cabinet','First Reading of the Emancipation Proclamation of President Lincoln: Lincoln and his cabinet, July 22, 1862. Secretary of State William Seward sits in front of the table.','Painting by Francis Bicknell Carpenter, 1864. Public domain, via Wikimedia Commons.')}${reader('r-intro',INTRO,'intro',{terms:[['cabinet','the president\u2019s top department heads'],['commander in chief','head of the armed forces'],['Emancipation Proclamation','Lincoln\u2019s 1863 order freeing enslaved people in rebel states']]})}`},
+ {code:"2CCP9H",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Words for presidential power</h2><p>Tap each card, then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
+ {code:"2CCB3R",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Formal and informal powers</h2><p>Listen and read along. Then answer the questions below.</p>${PIC('Lesson-34-img-truman.jpg','President Harry Truman at his desk','President Harry Truman, who ended segregation in the armed forces with Executive Order 9981 in 1948.','National Archives and Records Administration. Public domain, via Wikimedia Commons.')}${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
+ {code:"2CCM6V",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>The team and the line of succession</h2><p>Listen and read along. Then answer the questions below.</p>${PIC('Lesson-34-img-lbjoath.jpg','Lyndon Johnson takes the oath of office aboard Air Force One','Vice President Lyndon Johnson takes the oath of office aboard Air Force One in Dallas on November 22, 1963, hours after President John F. Kennedy was assassinated. Jacqueline Kennedy stands beside him.','Photo: Cecil Stoughton, White House. Public domain, via Wikimedia Commons.')}${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
+ {code:"2CCD8T",name:"Draft day",html:ddHTML},
+ {code:"2CCJ5Q",name:"In their own words",html:()=>`<div class="lab">Original source</div><h2>Article II, Section 2</h2>${PIC('Lesson-34-img-washington.jpg','Portrait of George Washington','George Washington, the first president, turned the Constitution\u2019s “principal Officer in each of the executive Departments” into a cabinet that met as a group.','Engraving after Gilbert Stuart\u2019s 1797 portrait, Library of Congress.')}<p>Here is how the Constitution itself lists several of the president's formal powers. Listen as you read, and use the word help below.</p>
+   ${source('r-art2',ART2,'art2','The framers of the Constitution','United States Constitution, Article II, Section 2, Clauses 1 and 2','1787','Text from the National Archives; also in The Founders\u2019 Constitution, Article 2, Section 2.','https://www.archives.gov/founding-docs/constitution-transcript')}
+   <p class="note"><span class="gloss">Militia</span><span class="tip">a state\u2019s citizen soldiers, today\u2019s National Guard</span> <span class="gloss">principal Officer</span><span class="tip">the head of a department</span> <span class="gloss">Reprieves</span><span class="tip">delays of a punishment</span> <span class="gloss">Offences</span><span class="tip">crimes</span> <span class="gloss">concur</span><span class="tip">agree</span></p>${quiz(QUIZ.src,'src')}`},
+ {code:"2CCW1L",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>The president's toolkit</h2><p>An informed citizen can say this: <b>the Constitution gives the president formal powers, such as the veto, commander in chief, treaties and pardons. Presidents have added informal powers, such as executive orders, executive agreements, signing statements and executive privilege, that let them act without Congress. The cabinet and the Executive Office of the President help, and the Twenty-fifth Amendment and the line of succession make sure someone is always in charge.</b></p>
+   <div class="takeaways"><div><b>📜 Formal</b>Veto, commander in chief, treaties, pardons</div><div><b>🛠️ Informal</b>Orders, agreements, signing statements, privilege</div><div><b>👥 The team</b>Cabinet, Executive Office, vice president</div></div>
+   <p>Next: why did the framers want one president instead of a committee? Alexander Hamilton explains.</p>
+   <h3>Recap video</h3><div style="max-width:560px;margin:0 0 18px">${video("recap","Lesson 34 Recap: the president's toolkit (video coming soon)")}</div><div class="canvas"><b>Before you leave:</b> Fill in this lesson's workbook page, then take the check-in in Canvas: <b>Lesson 34 Check-in</b>.</div>`}
+]};
+const REQ={class:[
+ ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
+ ()=>QUIZ.flash.map((q,i)=>['q:flash-'+i,`Answer question ${i+1}`]),
+ ()=>[['audio:intro','Listen all the way through']],
+ ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
+ ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],
+ ()=>[['draft','Draft your team and handle every event']],
+ ()=>[['audio:art2','Listen to Article II all the way through'],['audio:pw_art2','Listen to the plain-words version'],...QUIZ.src.map((q,i)=>['q:src-'+i,`Answer question ${i+1}`])],
+ ()=>LESSON.videos.recap?[['video:recap','Watch the recap video to the end']]:[]
+]};
+
+/* AUDIO_PENDING: audio still waiting on ElevenLabs credits shows a placeholder (no browser voice) and isn't gated. Recorded files switch on automatically via audiosync.py. */
+{const PH='<div class="player"><span class="note">🎧 Audio recording coming soon. Read along for now.</span></div>',ph=(f)=>(id,t,ak,...r)=>{const h=f(id,t,ak,...r);return LESSON.audio[ak]?h:h.replace(/<div class="player">[\s\S]*?<\/div>/,PH)};reader=ph(reader);paraReader=ph(paraReader);
+ REQ.class=REQ.class.map(fn=>()=>fn().filter(([k])=>!k.startsWith('audio:')||LESSON.audio[k.slice(6)]));}
+
+window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
+/* ==== END LESSON CONTENT ==== */
+const RESETKEYS=['cb-L34-done','cb-L34-unlock','cb-L34'];
+function resetAll(){try{RESETKEYS.forEach(k=>localStorage.removeItem(k))}catch(e){}}
+if(/[?&#]reset=1/.test(location.search+location.hash)){resetAll()}
+document.addEventListener('click',e=>{if(e.target.id==='ureset'){resetAll();location.reload()}});
+let DONE=new Set(), UNLOCKED=false;
+try{DONE=new Set(JSON.parse(localStorage.getItem('cb-L34-done')||'[]'));UNLOCKED=localStorage.getItem('cb-L34-unlock')==='1'}catch(e){}
+function save(){try{localStorage.setItem('cb-L34-done',JSON.stringify([...DONE]))}catch(e){}}
+function markDone(k){if(DONE.has(k))return;DONE.add(k);save();GAME.done(k);gate()}
+const reqs=(pt,i)=>REQ[pt][i]();
+const met=(pt,i)=>UNLOCKED||reqs(pt,i).every(([k])=>DONE.has(k));
+function reach(pt){let i=0;while(i<STEPS[pt].length-1&&met(pt,i))i++;return i}
+
+const part='class'; let step=0;
+try{const sv=JSON.parse(localStorage.getItem('cb-L34')||'{}');if(Number.isInteger(sv.step))step=sv.step}catch(e){}
+function gate(){
+  const list=STEPS[part], r=reach(part);
+  $('rail').innerHTML=list.map((s,i)=>`<button data-go="${i}" class="${i===step?'on':''} ${i!==step&&met(part,i)&&i<r?'done':''}" ${i===step?'aria-current="step"':''} ${i>r?'disabled':''}><span class="n">${i+1}</span>${s.name}</button>`).join('');
+  $('dots').innerHTML=list.map((s,i)=>`<i class="${i===step?'on':i<r?'done':''}"></i>`).join('');
+  const items=reqs(part,step), ok=met(part,step), g=$('gate'), nx=$('next');
+  if(g){g.hidden=!items.length;g.className='gate'+(ok?' all':'');g.innerHTML=ok?'✓ All done on this page. You can move on.':`To unlock the next page: ${items.filter(([k])=>DONE.has(k)).length} of ${items.length} done<ul>${items.map(([k,l])=>`<li class="${DONE.has(k)?'ok':''}">${l}</li>`).join('')}</ul>`}
+  if(nx)nx.disabled=!ok;
+  GAME.step(step,ok);
+}
+function render(){
+  const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
+  $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
+  wireMedia(); gate();
+  {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
+  try{localStorage.setItem('cb-L34',JSON.stringify({step}))}catch(e){}
+}
+/* audio: no skipping ahead until a clip has been heard once */
+function wireMedia(){
+  document.querySelectorAll('audio[data-ak],video[data-ak]').forEach(a=>{
+    const k='audio:'+a.dataset.ak; let max=0;
+    a.addEventListener('timeupdate',()=>{if(!a.seeking&&a.currentTime>max&&a.currentTime-max<2)max=a.currentTime});
+    a.addEventListener('seeking',()=>{if(!DONE.has(k)&&!UNLOCKED&&a.currentTime>max+.5)a.currentTime=max});
+    a.addEventListener('ratechange',()=>{if(a.playbackRate>1.5)a.playbackRate=1.5});
+    a.addEventListener('ended',()=>markDone(k));
+    if(a.dataset.sync){const box=$(a.dataset.sync),len=+a.dataset.len,ss=[...box.querySelectorAll('.s')],kts=[...box.querySelectorAll('.kt')];
+      a.addEventListener('timeupdate',()=>{if(!a.duration)return;const c=len*a.currentTime/a.duration;
+        let cur=null;ss.forEach(s=>{if(+s.dataset.c0<=c)cur=s});if(cur&&!cur.classList.contains('hl')&&!a.paused){const r=cur.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)cur.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}ss.forEach(s=>s.classList.toggle('hl',s===cur&&!a.paused));
+        kts.forEach(b=>{if(+b.dataset.at<=c)b.classList.add('lit')})});
+      a.addEventListener('pause',()=>ss.forEach(s=>s.classList.remove('hl')));}
+  });
+  document.querySelectorAll('iframe[data-vk]').forEach(f=>f.addEventListener('load',()=>{try{
+    f.contentWindow.postMessage(JSON.stringify({event:'listening',id:f.dataset.vk,channel:'widget'}),'*');
+    f.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange'],id:f.dataset.vk,channel:'widget'}),'*')}catch(e){}}));
+}
+/* YouTube reports "ended" (state 0) through postMessage */
+window.addEventListener('message',e=>{
+  if(!/youtube(-nocookie)?\.com$/.test(new URL(e.origin||'http://x').hostname))return;
+  let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}
+  const st=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);
+  if(st===0){const f=[...document.querySelectorAll('iframe[data-vk]')].find(f=>f.contentWindow===e.source);if(f)markDone('video:'+f.dataset.vk)}
+});
+let metaClicks=0,metaT=0;
+$('meta').addEventListener('click',()=>{const n=Date.now();metaClicks=n-metaT<600?metaClicks+1:1;metaT=n;if(metaClicks>=3){$('unlock').hidden=false;$('ucode').focus()}});
+$('unlock').addEventListener('submit',e=>{e.preventDefault();if($('ucode').value===LESSON.unlockCode){UNLOCKED=true;try{localStorage.setItem('cb-L34-unlock','1')}catch(_){}$('unlock').hidden=true;render()}else $('ucode').value=''});
+document.addEventListener('change',e=>{if(e.target.id==='readck'&&e.target.checked){markDone('read:textbook');e.target.disabled=true}});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t)return;
+  if(typeof ONCLICK==='function'){const r0=document.querySelectorAll('.right').length;if(ONCLICK(t)){if(document.querySelectorAll('.right').length>r0)GAME.cheer();return}}
+  if(t.dataset.go){if(+t.dataset.go>reach(part))return;step=+t.dataset.go;stopSpeech();render();window.scrollTo({top:0});return}
+  if(t.id==='next'&&t.dataset.finish){if(!met(part,step))return;stopSpeech();DONE.add('finished');save();GAME.finish();
+    $('stage').innerHTML=`<div style="text-align:center;padding:48px 12px"><div style="font-size:64px" aria-hidden="true">✅</div><h2>Lesson complete!</h2><p class="big">You finished <b>${esc(document.title)}</b></p><p style="margin:0 auto">Make sure this lesson's workbook page is filled in. Then go back to Canvas and take this lesson's check-in.</p>${GAME.summary()}<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn ghost" id="reopen">Back to the lesson</button></div></div>`;
+    $('rail').querySelectorAll('button').forEach(b=>b.classList.add('done'));window.scrollTo({top:0});return}
+  if(t.id==='reopen'){render();return}
+  if(t.id==='next'){if(!met(part,step))return;step++;stopSpeech();render();window.scrollTo({top:0});return}
+  if(t.id==='prev'){step--;stopSpeech();render();window.scrollTo({top:0});return}
+  if(t.dataset.kt){const d=t.nextElementSibling;const open=d.hidden;document.querySelectorAll('.kdef').forEach(x=>x.hidden=true);d.hidden=!open;t.classList.add('lit');return}
+  if(t.dataset.say){speak(t.dataset.say,t.dataset.ak);return}
+  if(t.dataset.stop){stopSpeech();return}
+  if(t.dataset.qk){answer(t);return}
+  if(t.dataset.card){t.classList.toggle('flip');markDone('card:'+t.dataset.card);return}
+  if(t.dataset.sk){const key=t.dataset.sk,cfg=SORTS[key],s=S.sorts[key],cur=cfg.items[s.i];if(t.dataset.bin===cur[1]){GAME.cheer();(s.placed[cur[1]]=s.placed[cur[1]]||[]).push(cur[0]);s.last=cur[2];s.i++;if(s.i>=cfg.items.length)markDone('sort:'+key);render()}else{GAME.miss();t.classList.add('wrong');$('sfb-'+key).innerHTML=`<b style="color:var(--red)">Think again.</b> ${cfg.wrong||'Try the other choice.'}`}return}
+  if(t.dataset.sreset){S.sorts[t.dataset.sreset]={i:0,placed:{}};render();return}
+});
+function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.s.hl').forEach(x=>x.classList.remove('hl'))}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+render();
+}
+</script>
+</body>
+</html>
