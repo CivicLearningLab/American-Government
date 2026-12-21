@@ -133,6 +133,7 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
 .pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
 .plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.dsec{margin:14px 0 20px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.dsec figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:8px}
 .pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -331,10 +332,13 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 27 (Sat) Intro" (optional, short)
   audio: {
-    intro: "Lesson-27-Sat.mp3"       // Quentin: the story of a texting ban
+    intro: "Lesson-27-Sat.mp3"       // Quentin: the story of a texting ban,
+    //MISSING reading1: "Lesson-27-Sat-reading-1.mp3",   // Hope: main reading, part 1 (added Dec 19; record Dec 28)
+    //MISSING reading2: "Lesson-27-Sat-reading-2.mp3",   // Hope: main reading, part 2 (added Dec 19; record Dec 28)
   },
   unlockCode: "civics"
 };
+const KEYTERMS=[["Federalism", "power divided between the national government and the states"], ["access points", "places where citizens can try to influence government"], ["police power", "a state's power to protect health, safety and welfare"], ["ordinances", "laws made by a city or county"], ["categorical grant", "federal money for a specific purpose, with conditions"], ["South Dakota v. Dole", "1987 case allowing Congress to attach conditions to highway money"], ["lobbying", "trying to persuade lawmakers"]];
 QUIZ.flash=[
  {q:"In United States v. Lopez, the Court ruled that Congress…",o:["Could regulate any activity","Went beyond its Commerce Clause power","Had to ban guns everywhere","Could overrule state courts"],a:1,why:"(Lesson 26) 5–4, 1995.",hint:"A gun near a school isn't commerce."},
  {q:"Federal money that comes with strings attached for a specific purpose is a…",o:["Block grant","Categorical grant","Reserved power","Treaty"],a:1,why:"(Lesson 25)",hint:"Narrow category."},
@@ -385,10 +389,22 @@ QUIZ.check=[
  {q:"How did Congress try to influence states to ban texting while driving?",o:["It ordered every state to pass a ban","It offered grants to states that passed bans","It sued Texas","It amended the Constitution"],a:1,why:"Fiscal federalism: money as a tool.",hint:"💵"},
  {q:"Why could Austin pass its own rule before Texas had a statewide ban?",o:["Cities can pass ordinances on local matters like traffic safety","Austin is the national capital","The Supreme Court ordered it","The governor signed it"],a:0,why:"Local governments get their power from the state.",hint:"🏙️"}
 ];
+const READING1="Federalism divides power between the national government and the states, and the states in turn create counties and cities. One result is that Americans have many access points, places where citizens and groups can try to influence government. If a city council says no, a group can go to the state legislature. If the state says no, it can turn to Congress, a federal agency or the courts. Traffic safety is a good example. Driving laws mostly belong to the states, through their police power, the power to protect public health, safety and welfare. Cities can pass ordinances, laws made by a city or county, as long as they do not conflict with state law. The national government cannot simply order a state to pass a driving law. It can, however, set rules for trucks and buses that cross state lines, and it can offer money to states that adopt safety rules.";
+const READING2="Washington often shapes state law with money. A categorical grant comes with strings attached: money for a specific purpose, given only to states that meet certain conditions. Congress has offered highway safety grants to states that ban texting while driving, a carrot rather than a command. Earlier, Congress used a bigger stick. In 1984 it told states to raise their drinking age to twenty-one or lose part of their federal highway money, and in South Dakota v. Dole, in 1987, the Supreme Court allowed it. Texas shows how the levels work together. Cities moved first with their own texting rules, which left a patchwork that changed from town to town. Families and advocates kept lobbying, trying to persuade lawmakers, and in 2017 the Texas Legislature passed a statewide ban. Now one state law applies everywhere in Texas, and some cities keep stricter hands-free rules of their own. Knowing which level to approach is one of the most useful skills a citizen can have.";
+QUIZ.r1=[
+ {q:"What is an access point?",o:["A place where citizens can try to influence government", "A highway on-ramp", "A polling place", "A federal courthouse"],a:0,why:"City councils, legislatures, Congress, agencies and courts.",hint:"Second sentence."},
+ {q:"A law passed by a city or county is called…",o:["An amendment", "An ordinance", "A treaty", "An act of Congress"],a:1,why:"It can't conflict with state law.",hint:"Near the end."}
+];
+QUIZ.r2=[
+ {q:"In South Dakota v. Dole, the Supreme Court allowed Congress to…",o:["Tie highway money to a drinking age of 21", "Ban texting while driving nationwide", "Take away the states' police power", "Set every state's speed limits directly"],a:0,why:"A condition on federal money, not a direct order.",hint:"The 1987 case."},
+ {q:"Which level of government passed the statewide texting ban in Texas?",o:["Congress", "The Texas Legislature", "The Denton City Council", "The Supreme Court"],a:1,why:"In 2017, after cities moved first.",hint:"End of the reading."}
+];
 const STEPS={class:[
  {code:"1GSH4T",name:"Start",html:()=>`<div class="hero"><div><div class="lab">Saturday · half lesson · about 25 minutes</div><p class="big">When one door closes, try another.</p><p>Today you'll follow one real Texas issue through local, state, and national government, and see why federalism gives citizens many access points.</p></div><div>${video("intro","Lesson 27 (Sat) Intro")}</div></div>`},
  {code:"1GSF7M",name:"Flashback",html:()=>`<div class="lab">Flashback · 4 questions</div><h2>From this week</h2>${quiz(QUIZ.flash,'flash')}`},
  {code:"1GSQ2X",name:"The story",html:()=>`<div class="lab">Read and listen</div><h2>The story of a texting ban</h2>${pic('Lesson-27-Sat-img-txcapitol.jpg','The Texas State Capitol in Austin','The Texas State Capitol in Austin, where the Texas Legislature meets.','Photo: Appitecture, CC BY-SA 4.0, via Wikimedia Commons.')}${reader('r-intro',INTRO,'intro',{terms:[['access point','any place in government where citizens can try to influence policy'],['vetoed','rejected the bill'],['federal agency','a department that carries out national laws']]})}<h3 style="margin-top:22px">Key words · tap each card</h3>${cards(CARDS)}`},
+ {code:"1GSO17",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Many doors into government</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
+ {code:"1GSCHX",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Carrots, sticks and a statewide ban</h2>${pic('Lesson-27-Sat-img-txcapitol.jpg','The Texas State Capitol in Austin','The Texas State Capitol in Austin, where the Texas Legislature meets.','Photo: Appitecture, CC BY-SA 4.0, via Wikimedia Commons.')}<p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
  {code:"1GSP8D",name:"Passport",html:ppHTML},
  {code:"1GSC5V",name:"Check",html:()=>`<div class="lab">Check · 4 questions</div><h2>Quick check</h2><p>Answer each question.</p>${quiz(QUIZ.check,'check')}`},
  {code:"1GSZ3K",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up · end of Unit 1</div><h2>Many doors</h2><p>An informed citizen can say this: <b>because power is divided among national, state, and local governments, citizens have many access points; when one level says no, advocates can try another.</b></p>
@@ -400,10 +416,16 @@ const REQ={class:[
  ()=>[],
  ()=>QUIZ.flash.map((q,i)=>['q:flash-'+i,`Answer question ${i+1}`]),
  ()=>[['audio:intro','Listen all the way through'],...CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`])],
+ ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],
  ()=>[['passport','Stamp every door and finish the timeline']],
  ()=>QUIZ.check.map((q,i)=>['q:check-'+i,`Answer question ${i+1}`]),
  ()=>[]
 ]};
+
+/* AUDIO_PENDING: audio still waiting on ElevenLabs credits shows a placeholder (no browser voice) and isn't gated. Recorded files switch on automatically via audiosync.py. */
+{const PH='<div class="player"><span class="note">🎧 Audio recording coming soon. Read along for now.</span></div>',ph=(f)=>(id,t,ak,...r)=>{const h=f(id,t,ak,...r);return LESSON.audio[ak]?h:h.replace(/<div class="player">[\s\S]*?<\/div>/,PH)};reader=ph(reader);paraReader=ph(paraReader);
+ REQ.class=REQ.class.map(fn=>()=>fn().filter(([k])=>!k.startsWith('audio:')||LESSON.audio[k.slice(6)]||!/^audio:(reading\d|pw_)/.test(k)));}
 
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */

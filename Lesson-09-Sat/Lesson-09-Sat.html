@@ -133,6 +133,7 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
 .pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
 .plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.dsec{margin:14px 0 20px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.dsec figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:8px}
 .pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -331,11 +332,13 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 const LESSON = {
   videos: { intro: "", recap: "" },   // optional short Saturday video; leave "" to skip
   audio: {
-    intro: "Lesson-09-Sat.mp3"      // Quentin: the citizenship test
+    intro: "Lesson-09-Sat.mp3"      // Quentin: the citizenship test,
+    //MISSING reading1: "Lesson-09-Sat-reading-1.mp3",   // Hope: main reading, part 1 (added Dec 19; record Dec 28)
+    //MISSING reading2: "Lesson-09-Sat-reading-2.mp3",   // Hope: main reading, part 2 (added Dec 19; record Dec 28)
   },
   unlockCode: "civics"
 };
-const KEYTERMS=[];
+const KEYTERMS=[["Fourteenth Amendment", "says people born or naturalized here are citizens"], ["naturalization", "the legal process by which an immigrant becomes a citizen"], ["lawful permanent resident", "an immigrant allowed to live here permanently; a green card holder"], ["civics", "the study of how government works and of citizens' rights and duties"], ["Oath of Allegiance", "the public promise new citizens make to support the Constitution"], ["natural-born citizen", "a citizen from birth"], ["Selective Service", "the system young men register with at eighteen in case of a draft"], ["civic engagement", "taking part in the life of your community and country"]];
 QUIZ.flash=[
  {q:"Which part of the Constitution creates Congress?",o:["The Preamble","Article I","Article III","The Tenth Amendment"],a:1,why:"Article I: the legislative branch comes first. (Lesson 8)",hint:"Think of the scavenger hunt's first article."},
  {q:"Madison's “double security” divides power between national and state governments, and then…",o:["Between the rich and the poor","Among three separate branches","Between two presidents","Among the thirteen colonies"],a:1,why:"Federalism plus separation of powers. (Lesson 8)",hint:"Legislative, executive, judicial."},
@@ -402,11 +405,23 @@ function resultsHTML(){
    <p class="note">This score doesn't go in the gradebook. You'll take the same challenge again at the end of the semester and compare.</p>
    <div class="canvas" style="margin-top:20px"><b>To finish:</b> Fill in this lesson's workbook page, then take the check-in in Canvas: <b>Lesson 9 (Sat) Check-in</b>.</div>`;
 }
-const BRAINBREAKS=[{after:3,title:"Are you a good citizen? (1949)",blurb:"In this 1949 classroom film, a whole town honors its \"First Citizen,\" and a reporter shows his checklist for a good citizen. How many of the five do you already do?",src:"Lesson-09-Sat-bb-good-citizen.mp4",poster:"Lesson-09-Sat-bb-good-citizen.jpg",credit:"Are You a Good Citizen? (1949), Coronet Instructional Films. Public domain, via the Prelinger Archives."}];
+const BRAINBREAKS=[{after:5,title:"Are you a good citizen? (1949)",blurb:"In this 1949 classroom film, a whole town honors its \"First Citizen,\" and a reporter shows his checklist for a good citizen. How many of the five do you already do?",src:"Lesson-09-Sat-bb-good-citizen.mp4",poster:"Lesson-09-Sat-bb-good-citizen.jpg",credit:"Are You a Good Citizen? (1949), Coronet Instructional Films. Public domain, via the Prelinger Archives."}];
+const READING1="There are two main ways to become a citizen of the United States. The first is by birth. The Fourteenth Amendment, ratified in 1868, says that all persons born or naturalized in the United States, and subject to its jurisdiction, are citizens. Children born in another country to American parents can also be citizens at birth. The second way is naturalization, the legal process by which an immigrant becomes a citizen. In general, an applicant must be at least eighteen, must have been a lawful permanent resident, often called a green card holder, for five years, or three years if married to a citizen, and must show good moral character. Applicants also take a test of English and of civics, the study of how government works and of the rights and duties of citizens. The final step is the Oath of Allegiance, a public promise to support and defend the Constitution. A naturalized citizen has the same rights as a citizen by birth, with one exception: only a natural-born citizen can become president.";
+const READING2="Citizenship brings rights that belong to everyone living here, and some that belong only to citizens. Free speech, freedom of religion and a fair trial protect every person in the country. Voting in federal elections, serving on a federal jury and running for most federal offices are reserved for citizens. Citizenship also brings responsibilities. Some are required by law: obeying the law, paying taxes, serving on a jury when called and, for young men, registering with the Selective Service at eighteen. Others are voluntary but just as important to a democracy: voting, staying informed about issues, respecting the rights of others and taking part in the community. Political scientists call these habits civic engagement. A democracy depends on citizens who know how their government works. That is why new citizens are asked many of the same questions you are about to try.";
+QUIZ.r1=[
+ {q:"What is naturalization?",o:["Being born in the United States", "Moving from one state to another", "The legal process by which an immigrant becomes a citizen", "Registering to vote"],a:2,why:"It ends with the Oath of Allegiance.",hint:"Second way."},
+ {q:"Which amendment says people born in the United States are citizens?",o:["The First Amendment", "The Tenth Amendment", "The Fourteenth Amendment", "The Nineteenth Amendment"],a:2,why:"Ratified in 1868, after the Civil War.",hint:"Second sentence group."}
+];
+QUIZ.r2=[
+ {q:"Which of these responsibilities is required by law?",o:["Joining a political party", "Serving on a jury when called", "Volunteering at a food bank", "Going to city council meetings"],a:1,why:"The others are voluntary.",hint:"The required list."},
+ {q:"Which right is reserved for citizens?",o:["Freedom of speech", "A fair trial", "Voting in federal elections", "Freedom of religion"],a:2,why:"Speech, religion and a fair trial protect every person.",hint:"Second sentence."}
+];
 const STEPS={class:[
  {code:"0S2H7K",name:"Start",html:()=>`<div class="lab">Saturday · half lesson · about 25 minutes</div><h2>Could you pass the citizenship test?</h2><p class="big">People who become U.S. citizens have to answer civics questions out loud. Today you find out how many you already know.</p><p>Twenty squares, four categories. It's a pre-check, so just do your best.</p>${LESSON.videos.intro?video("intro","Lesson 9 (Sat) Intro"):''}`},
  {code:"0S2QWM",name:"Flashback",html:()=>`<div class="lab">Flashback · 4 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
  {code:"0S2BRT",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>The test new citizens take</h2>${reader('r-intro',INTRO,'intro')}`},
+ {code:"0S2CP4",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Two roads to citizenship</h2>${pic('Lesson-09-Sat-img-naturalization.jpg','New citizens stand in the rotunda of the National Archives during a naturalization ceremony','A naturalization ceremony in the rotunda of the National Archives in Washington, D.C., in December 2015, a few steps from the original Constitution.','Photo: U.S. Department of Homeland Security. Public domain, via Wikimedia Commons.')}<p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
+ {code:"0S252L",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Rights and responsibilities</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
  {code:"0S2VXN",name:"Challenge board",html:boardHTML},
  {code:"0S2DLC",name:"Results",html:resultsHTML}
 ]};
@@ -414,9 +429,15 @@ const REQ={class:[
  ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
  ()=>QUIZ.flash.map((q,i)=>['q:flash-'+i,`Answer question ${i+1}`]),
  ()=>[['audio:intro','Listen all the way through']],
+ ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],
  ()=>[['board','Answer all 20 squares']],
  ()=>[]
 ]};
+
+/* AUDIO_PENDING: audio still waiting on ElevenLabs credits shows a placeholder (no browser voice) and isn't gated. Recorded files switch on automatically via audiosync.py. */
+{const PH='<div class="player"><span class="note">🎧 Audio recording coming soon. Read along for now.</span></div>',ph=(f)=>(id,t,ak,...r)=>{const h=f(id,t,ak,...r);return LESSON.audio[ak]?h:h.replace(/<div class="player">[\s\S]*?<\/div>/,PH)};reader=ph(reader);paraReader=ph(paraReader);
+ REQ.class=REQ.class.map(fn=>()=>fn().filter(([k])=>!k.startsWith('audio:')||LESSON.audio[k.slice(6)]||!/^audio:(reading\d|pw_)/.test(k)));}
 
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */

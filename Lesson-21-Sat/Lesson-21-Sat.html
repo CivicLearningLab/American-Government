@@ -133,6 +133,7 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 .rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
 .pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
 .plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.dsec{margin:14px 0 20px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.dsec figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:8px}
 .pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -331,10 +332,13 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 21 (Sat) Intro" (optional, short)
   audio: {
-    intro: "Lesson-21-Sat.mp3"       // Quentin: four pieces of an argument
+    intro: "Lesson-21-Sat.mp3"       // Quentin: four pieces of an argument,
+    //MISSING reading1: "Lesson-21-Sat-reading-1.mp3",   // Hope: main reading, part 1 (added Dec 19; record Dec 28)
+    //MISSING reading2: "Lesson-21-Sat-reading-2.mp3",   // Hope: main reading, part 2 (added Dec 19; record Dec 28)
   },
   unlockCode: "civics"
 };
+const KEYTERMS=[["ratified", "formally approved"], ["Federalists", "supporters of the Constitution and a stronger national government"], ["Anti-Federalists", "opponents who feared a powerful central government"], ["Publius", "the pen name of Hamilton, Madison and Jay"], ["Federalist Papers", "the 85 essays that defended the Constitution"], ["faction", "a group working against others' rights or the common good"], ["large republic", "Madison's answer to faction"]];
 QUIZ.flash=[
  {q:"What did the Great Compromise create?",o:["A House by population and a Senate with two senators per state","A one-house Congress","A president chosen by Congress","A national bank"],a:0,why:"Roger Sherman's deal. (Lesson 20)",hint:"Convention floor, issue 1."},
  {q:"Which clause did Brutus warn had no clear limit?",o:["The Preamble","The Necessary and Proper Clause","The Twenty-sixth Amendment","The Establishment Clause"],a:1,why:"The elastic clause. (Lesson 19)",hint:"Elastic."},
@@ -388,10 +392,22 @@ QUIZ.check=[
  {q:"“A large republic is better because it is large.” What is wrong with this reasoning?",o:["It's circular: it just repeats the claim","It uses a quote","It's too specific","Nothing"],a:0,why:"Reasoning has to explain how the evidence proves the claim.",hint:"It goes in a circle."},
  {q:"Madison and Brutus disagreed most directly about…",o:["Whether to have a Senate","Whether a free republic can work over a large territory","Whether to declare independence","Whether to keep slavery"],a:1,why:"Madison: bigger is safer. Brutus: free republics must be small.",hint:"Size."}
 ];
+const READING1="After the Constitution was signed in September 1787, it had to be ratified, or formally approved, by special conventions in nine of the thirteen states. Americans split into two camps. Federalists supported the Constitution and a stronger national government. Anti-Federalists opposed it, fearing that a powerful central government would swallow the states and threaten liberty. Both sides took their case to the newspapers. In New York, Alexander Hamilton, James Madison and John Jay wrote eighty-five essays under the pen name Publius. Collected as a book, they became the Federalist Papers. Anti-Federalist writers used pen names too, such as Brutus, who was probably the New York judge Robert Yates. The debate changed the outcome. To win over doubters, Federalists promised to add a bill of rights, and the Constitution was ratified in 1788.";
+const READING2="The sharpest disagreement was about size. Brutus leaned on a well-known idea from the French writer Montesquieu: a free republic must be small, so that citizens share similar interests and can keep an eye on their leaders. In a country as large as the United States, Brutus warned, representatives would be few and far away, ordinary people would not know them, and the national government would grow until it crushed the states. Madison turned that argument around in Federalist No. 10. A faction, he wrote, is a group united by an interest that works against the rights of others or the good of the whole. In a small republic, one faction can easily become a majority and push everyone else around. In a large republic, there are so many different interests that no single faction is likely to control the government. Size, Madison argued, protects liberty. Each side backed its claim with evidence and reasoning, which is exactly what you will practice next.";
+QUIZ.r1=[
+ {q:"How many states had to ratify the Constitution before it took effect?",o:["Thirteen", "Seven", "Nine", "Twelve"],a:2,why:"Nine of the thirteen state conventions.",hint:"First sentence."},
+ {q:"What did Federalists promise in order to win over doubters?",o:["To add a bill of rights", "To keep the Articles of Confederation", "To get rid of the Senate", "To let each state print money"],a:0,why:"The promise became the first ten amendments.",hint:"End of the reading."}
+];
+QUIZ.r2=[
+ {q:"Whose idea did Brutus use to argue that a free republic must be small?",o:["Thomas Hobbes", "John Locke", "Montesquieu", "William Blackstone"],a:2,why:"The French writer who also argued for separating powers.",hint:"Second sentence."},
+ {q:"Why did Madison think a large republic protects liberty?",o:["A large army can defend it", "Representatives live close to every voter", "So many interests make it hard for one faction to take control", "The states keep all the power"],a:2,why:"Federalist No. 10.",hint:"End of the reading."}
+];
 const STEPS={class:[
  {code:"1DSH5N",name:"Start",html:()=>`<div class="hero"><div><div class="lab">Saturday · half lesson · about 25 minutes</div><p class="big">Madison or Brutus: can you make the case?</p><p>Today you'll learn the four pieces of a strong argument and build one, on either side of the biggest debate of 1787.</p></div><div>${video("intro","Lesson 21 (Sat) Intro: build the argument")}</div></div>`},
  {code:"1DSF8C",name:"Flashback",html:()=>`<div class="lab">Flashback · 4 questions</div><h2>From this week</h2>${quiz(QUIZ.flash,'flash')}`},
  {code:"1DSQ3W",name:"Four pieces",html:()=>`<div class="lab">Read and listen</div><h2>Four pieces of an argument</h2>${pic('Lesson-21-Sat-img-federalist.jpg','Title page of The Federalist, 1788','The title page of the first book edition of <i>The Federalist</i>, 1788.','Public domain, via Wikimedia Commons.')}${reader('r-intro',INTRO,'intro',{list:[[3],[4],[5],[6]],labels:['1 · Claim','2 · Evidence','3 · Reasoning','4 · Rebuttal'],terms:[['claim','a statement someone could reasonably disagree with'],['rebuttal','a fair response to the other side']]})}<h3 style="margin-top:22px">Tap each card</h3>${cards(CARDS)}`},
+ {code:"1DSH2J",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>The great ratification debate</h2>${pic('Lesson-21-Sat-img-federalist.jpg','Title page of The Federalist, 1788','The title page of the first book edition of <i>The Federalist</i>, 1788.','Public domain, via Wikimedia Commons.')}<p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
+ {code:"1DSM1N",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>Large republic or small?</h2>${pic('Lesson-21-Sat-img-madison.jpg','Portrait of James Madison','James Madison, painted by Gilbert Stuart around 1804.','Public domain, via Wikimedia Commons.')}<p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
  {code:"1DSA7K",name:"Argument assembly",html:abHTML},
  {code:"1DSC2P",name:"Check",html:()=>`<div class="lab">Check · 4 questions</div><h2>Quick check</h2><p>Answer each question.</p>${quiz(QUIZ.check,'check')}`},
  {code:"1DSZ6R",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>Make your case</h2><p>An informed citizen can say this: <b>a strong argument has a defensible claim, specific evidence, reasoning that connects them, and a fair rebuttal, and both Madison and Brutus used evidence and reasoning to argue about the size of a free republic.</b></p><p>Monday: Federalist No. 51 and how checks and balances make ambition counteract ambition.</p><div class="canvas"><b>Before you finish:</b> Fill in this lesson's workbook page, then take the check-in in Canvas: <b>Lesson 21 (Sat) Check-in</b>.</div>`}
@@ -400,10 +416,16 @@ const REQ={class:[
  ()=>[],
  ()=>QUIZ.flash.map((q,i)=>['q:flash-'+i,`Answer question ${i+1}`]),
  ()=>[['audio:intro','Listen all the way through'],...CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`])],
+ ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
+ ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],
  ()=>[['argument','Build all four pieces']],
  ()=>QUIZ.check.map((q,i)=>['q:check-'+i,`Answer question ${i+1}`]),
  ()=>[]
 ]};
+
+/* AUDIO_PENDING: audio still waiting on ElevenLabs credits shows a placeholder (no browser voice) and isn't gated. Recorded files switch on automatically via audiosync.py. */
+{const PH='<div class="player"><span class="note">🎧 Audio recording coming soon. Read along for now.</span></div>',ph=(f)=>(id,t,ak,...r)=>{const h=f(id,t,ak,...r);return LESSON.audio[ak]?h:h.replace(/<div class="player">[\s\S]*?<\/div>/,PH)};reader=ph(reader);paraReader=ph(paraReader);
+ REQ.class=REQ.class.map(fn=>()=>fn().filter(([k])=>!k.startsWith('audio:')||LESSON.audio[k.slice(6)]||!/^audio:(reading\d|pw_)/.test(k)));}
 
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
