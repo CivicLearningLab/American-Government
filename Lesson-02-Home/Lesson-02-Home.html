@@ -130,6 +130,7 @@ textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;paddin
 .pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
 .plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
 .pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
+.chain{list-style:none;margin:0 0 14px;padding:0}.chain li{position:relative;margin:0 0 18px;padding:12px 16px;border:2px solid var(--sea2);border-radius:12px;background:var(--bg)}.chain li b{display:block;font:800 14px "Libre Franklin",sans-serif;color:var(--sea2)}.chain li span{display:block;font-size:15px;color:var(--soft);margin-top:4px}.chain li+li::before{content:"";position:absolute;left:28px;top:-20px;width:4px;height:18px;background:var(--sea2)}
 </style>
 </head>
 <body>
@@ -234,7 +235,7 @@ addEventListener('DOMContentLoaded',()=>GAME.hud());
 <script>
 {
 /* ===== TEACHER SETTINGS: fill these in, nothing else needs to change ===== */
-const PLAIN={hobbes:"Old Hobbes is saying that without somebody in charge, it's every person for himself. Nobody plants a crop or builds a thing, because somebody might just take it. Everybody lives scared. And life ends up lonely, poor, mean, rough, and short.",locke1:"Locke's saying that before there's any government, folks are naturally free. You can run your own life and handle your own things however you see fit, without asking anybody's permission, as long as you stay inside the basic rules of right and wrong.",locke3:"Even with no government, Locke says there's still a rule everybody ought to follow, and plain common sense teaches it. We're all equal, so nobody's got the right to hurt somebody else's life, health, freedom, or property.",locke2:"Here's the problem Locke sees. When everybody gets to be the judge in their own fight, folks go easy on themselves and their friends, and they go too hard on everybody else. That makes a mess. So the fix is a government with fair judges."};  // Earl reads these "In plain words" summaries
+const PLAIN={hobbes:"Old Hobbes is saying that without somebody in charge, it's every person for himself. Nobody plants a crop or builds a thing, because somebody might just take it. Everybody lives scared. And life ends up lonely, poor, mean, rough, and short.",locke1:"Locke's saying that before there's any government, folks are naturally free. You can run your own life and handle your own things however you see fit, without asking anybody's permission, as long as you stay inside the basic rules of right and wrong.",locke3:"Even with no government, Locke says there's still a rule everybody ought to follow, and plain common sense teaches it. We're all equal, so nobody's got the right to hurt somebody else's life, health, freedom, or property.",locke2:"Here's the problem Locke sees. When everybody gets to be the judge in their own fight, folks go easy on themselves and their friends, and they go too hard on everybody else. That makes a mess. So the fix is a government with fair judges.",locke6:"Locke's saying God made every one of us, so we belong to him. That means no king and no neighbor gets to treat your life like it's theirs.",locke27:"The earth is here for everybody, Locke says, but you belong to yourself. So the work you do with your own two hands is yours, and nobody else can claim it.",decl:"Here's what they're saying. Everybody's born equal, and God gave every person rights nobody can take away. We set up governments to protect those rights, and a government only gets its power because the people agree to it.",hamilton:"Hamilton's saying you don't need to dig through old papers to find your rights. God wrote them into human nature itself, plain as sunlight, and no ruler on earth can rub them out."};  // Earl reads these "In plain words" summaries
 const LESSON = {
   videos: {                 // unlisted YouTube video IDs (the part after watch?v=); leave "" to show a placeholder
     intro: "5TlRY2OqNC4",            // "Lesson 2 (Home) Intro" video, plays at Start
@@ -251,7 +252,15 @@ const LESSON = {
     locke2: "Lesson-02-Home-2.mp3",//                       Christopher: Locke sec. 13
     pw_locke2: "Lesson-02-Home-plain-locke2.mp3",  // Earl: plain-words summary
     reading1: "Lesson-02-Home-reading-1.mp3",   //   Hope: main reading, part 1
-    reading2: "Lesson-02-Home-reading-2.mp3"   //   Hope: main reading, part 2
+    reading2: "Lesson-02-Home-reading-2.mp3",  //   Hope: main reading, part 2
+    decl: "Lesson-02-Home-declaration.mp3",    //   Christopher: Declaration, first half of the 2nd paragraph (cut from Lesson 3's clip)
+    locke6: "Lesson-02-Home-locke6.mp3",   //   Christopher: Locke § 6, second half
+    locke27: "Lesson-02-Home-locke27.mp3",   //   Christopher: Locke § 27
+    pw_locke6: "Lesson-02-Home-plain-locke6.mp3",      // Earl: plain-words summaries
+    pw_locke27: "Lesson-02-Home-plain-locke27.mp3",
+    pw_decl: "Lesson-02-Home-plain-decl.mp3",
+    pw_hamilton: "Lesson-02-Home-plain-hamilton.mp3",
+    hamilton: "Lesson-02-Home-hamilton.mp3"   //   Christopher: Hamilton, The Farmer Refuted
   },
   unlockCode: "civics"      // teacher unlock: triple-click the lesson code at the top, type this, and every step opens on that device
 };
@@ -290,7 +299,7 @@ function reader(id, text, audioKey){
   const sents = text.match(/[^.!?]+[.!?]+["”’]?\s*/g) || [text];
   const mp3 = LESSON.audio[audioKey];
   return `<div class="player">${mp3?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${audioKey}" src="${esc(mp3)}"></audio>`:
-    `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
+    `<span class="note">Audio recording coming soon. Read this one on your own.</span>`}</div>
     <div class="reader" id="${id}">${sents.map((s,i)=>`<span class="s" data-i="${i}">${esc(s)}</span>`).join('')}</div>`;
 }
 function pic(src,alt,cap,credit){
@@ -358,6 +367,31 @@ QUIZ.shelf=[
  {q:"What does Locke call the “proper remedy” for people judging their own cases (§ 13)?",o:["A strong king with total power","Civil government","Revenge","Leaving the community"],a:1,why:"An agreed-on government with fair judges fixes the problem of everyone judging their own fight.",hint:"He names it near the end of the passage."}
 ];
 
+/* ---------- Founding principles check: test a modern claim against the founding texts ---------- */
+QUIZ.claim=[
+ {q:"What belief does the speaker say unites Christian nationalists?",o:["That the president should pick the church","That our rights come from God, not from Congress or the Supreme Court","That only Christians should have rights","That the Supreme Court has too few judges"],a:1,why:"That is the claim to test: that this belief is what marks the group.",hint:"Open the transcript and look for the word “believe.”"},
+ {q:"Which group does the speaker say this describes?",o:["All Christians","Everyone who votes","Christian nationalists, who the speaker says are very different from Christians","The Supreme Court"],a:2,why:"A fair test starts with what the person really said, including the part you might disagree with.",hint:"Listen for “not Christians.”"}
+];
+const LOCKE6="For men being all the workmanship of one omnipotent, and infinitely wise maker; all the servants of one sovereign master, sent into the world by his order, and about his business; they are his property, whose workmanship they are.";
+const LOCKE27="Though the earth, and all inferior creatures, be common to all men, yet every man has a property in his own person: this no body has any right to but himself. The labour of his body, and the work of his hands, we may say, are properly his.";
+const DECL="We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness. That to secure these rights, Governments are instituted among Men, deriving their just powers from the consent of the governed.";
+const HAMILTON="The sacred rights of mankind are not to be rummaged for, among old parchments, or musty records. They are written, as with a sun beam, in the whole volume of human nature, by the hand of the divinity itself; and can never be erased or obscured by mortal power.";
+/* the chain, in order; SHUF is the order the buttons appear in */
+const CHAIN=[
+ {n:"Life",t:"God made me, and I am alive.",why:"Locke starts here. People are God's “workmanship,” so a life doesn't belong to a king.",hint:"Start at the very beginning. What has to be true before anything else?"},
+ {n:"Right to life",t:"So no one may take my life. I have the right to keep living.",why:"If your life was not a gift from the government, the government can't rightly take it away.",hint:"You're alive. What right comes straight from that?"},
+ {n:"Liberty",t:"To keep living, I must be free to work for food and shelter.",why:"A right to live means little if someone can stop you from doing what living takes.",hint:"You have a right to keep living. What do you need to be free to do?"},
+ {n:"Property",t:"My work is mine, so the crop I grow and the house I build are mine.",why:"This is Locke's argument for property: your labor belongs to you, so what you earn with it does too.",hint:"You've worked. Who owns what your work produced?"},
+ {n:"Pursuit of happiness",t:"With what I've earned, I can feed my family and build a good life.",why:"Life, liberty, property, and now a life worth building. Jefferson called it “the pursuit of Happiness.”",hint:"You own what you earned. What can you do with it?"}
+];
+const SHUF=[3,0,4,2,1];
+const VERDICT=[
+ {t:"Our rights don't come from Congress or the Supreme Court. They come from God.",a:"y",why:"The Declaration says people are “endowed by their Creator” with rights, and that governments are created “to secure these rights.” Secure means protect. It doesn't mean hand out.",hint:"Reread the Declaration. Who does the endowing?"},
+ {t:"Believing that is what makes someone a Christian nationalist.",a:"n",why:"Congress put this idea in the Declaration in 1776. Hamilton wrote it, and President Kennedy said it in 1961. It's a founding American idea, so it can't be what sets one modern group apart.",hint:"Who did you just hear say the same thing?"},
+ {t:"It's a problem when people claim to know what God is saying about rights.",a:"p",why:"The founders shared part of this worry. They rejected kings who claimed God had chosen them to rule, because no one could question a king like that. But their answer was never that rights come from government. Their answer was the consent of the governed, with religious people free to speak up and take part like everyone else.",hint:"Think of the divine right of kings. Did the founders share any of this worry? Did they give the same answer?"}
+];
+const VOPTS=[["y","Lines up"],["p","Partly"],["n","Doesn't line up"]];
+
 const INTRO = "Last class you started a community on an island and watched it build a government one problem at a time. Now go back one step further. Picture the island on the very first morning, before any meeting, any rules, or anyone in charge. Political thinkers have a name for that: the state of nature. Two English writers imagined it very differently. Thomas Hobbes lived through a bloody civil war. He believed that without a government, life would be one long fight, so people should hand almost all of their power to one strong ruler. John Locke was more hopeful. He believed people are born free and equal, with rights that no ruler gives them and no ruler can rightly take away. For Locke, people create a government by agreement, so it can protect those rights better than they could alone. That agreement is called the social contract. The American founders read Locke closely. In this lesson you will make your own deal. What would you hand over to a government, and what would you never give up?";
 
 const HOBBES = "During the time men live without a common power to keep them all in awe, they are in that condition which is called war; and such a war as is of every man against every man. In such condition there is no place for industry, because the fruit thereof is uncertain; and which is worst of all, continual fear, and danger of violent death; and the life of man, solitary, poor, nasty, brutish, and short.";
@@ -407,12 +441,12 @@ const SORT=[
 ];
 
 /* ---------- steps ---------- */
-const S={deal:{i:0,picks:[]},sort:{i:0,c:[],m:[]}};
+const S={deal:{i:0,picks:[]},sort:{i:0,c:[],m:[]},chain:{i:0,msg:''},verdict:{i:0,msg:''}};
 const BRAINBREAKS=[{after:5,title:"The respect scale (1946)",blurb:"A classroom film from 1946 asked how you can tell a democracy from a despotism, a government run by one all-powerful ruler. Its first test is a \"respect scale.\" Where would your own community land?",src:"Lesson-02-Home-bb-despotism.mp4",poster:"Lesson-02-Home-bb-despotism.jpg",credit:"Despotism (1946), Encyclopaedia Britannica Films. Public domain, via the Prelinger Archives."}];
 window.__BB=BRAINBREAKS;
 const STEPS={
 class:[
- {code:"0AHRNV",name:"Start",html:()=>`<div class="hero"><div><div class="lab">At home · about 45 minutes</div><p class="big">Where does a government's power come from?</p>
+ {code:"0AHRNV",name:"Start",html:()=>`<div class="hero"><div><div class="lab">At home · about 55 minutes</div><p class="big">Where does a government's power come from?</p>
    <p>By the end of this lesson you should be able to explain the deal Locke said free people make when they create a government.</p>
    ${video("intro","Lesson 2 (Home): before anyone is in charge")}</div>
    <div>${island({})}<p class="note" style="margin-top:8px">The island on its very first morning: no rules, no one in charge.</p></div></div>`},
@@ -435,12 +469,67 @@ class:[
  {code:"0AH9XP",name:"Check your reading",html:()=>`<div class="lab">Check your reading</div><h2>What are Hobbes and Locke saying?</h2>${quiz(QUIZ.shelf,'shelf')}`},
  {code:"0AHTEH",name:"Reading, part 1",html:()=>`<div class="lab">Reading, part 1 of 2</div><h2>Before anyone is in charge</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read1',READING1,'reading1')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r1,'r1')}`},
  {code:"0AHR2W",name:"Reading, part 2",html:()=>`<div class="lab">Reading, part 2 of 2</div><h2>The deal, and the right to break it</h2><p>Listen and read along. Then answer the questions below.</p>${paraReader('r-read2',READING2,'reading2')}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ.r2,'r2')}`},
+ {code:"0AHK8W",name:"Check a claim",html:claimHTML},
+ {code:"0AHM4C",name:"Build the chain",html:chainHTML},
+ {code:"0AHV7N",name:"Hear the founders",html:foundersHTML},
+ {code:"0AHT9D",name:"The verdict",html:verdictHTML},
  {code:"0AHFFF",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>The deal, in one breath</h2><p>An informed citizen can say this: <b>people are born with natural rights, they agree to create a government to protect those rights, and a government that attacks those rights loses its claim to obey it.</b></p>
-   <div class="takeaways"><div><b>State of nature</b>No government. Everyone judges their own case.</div><div><b>Hobbes</b>Life is a war. Give nearly all power to one ruler.</div><div><b>Locke</b>Born free and equal, with rights to life, liberty, and property.</div><div><b>Social contract</b>Give up judging your own case; government protects your rights.</div></div>
+   <div class="takeaways"><div><b>State of nature</b>No government. Everyone judges their own case.</div><div><b>Hobbes</b>Life is a war. Give nearly all power to one ruler.</div><div><b>Locke</b>Born free and equal, with rights to life, liberty, and property.</div><div><b>Social contract</b>Give up judging your own case; government protects your rights.</div><div><b>Where rights come from</b>The founders said the Creator. Government's job is to protect them.</div></div>
    <p>Next class you'll see Locke's ideas in the most famous sentence in American history: the opening of the <b>Declaration of Independence</b>.</p>
    <h3>Recap video</h3><div style="max-width:560px;margin:0 0 18px">${video("recap","Recap: the social contract")}</div><div class="canvas"><b>Before you finish:</b> Fill in this lesson's workbook page, then take the check-in in Canvas: <b>Lesson 2 (Home) Check-in</b>.</div>`}
 ]};
 
+function claimHTML(){
+  const w=DONE.has('video:claim');
+  return `<div class="lab">Founding principles check · 1 of 4</div><h2>Where do your rights come from?</h2>
+   <p>Locke said your rights are yours before any government exists. People still argue about that on TV. In February 2024, a news show was discussing Christian nationalism, and reporter Heidi Przybyla explained what she thinks unites the people in that movement.</p>
+   <p class="note"><b>Christian nationalism</b> is a label people define in different ways. Most use it for the idea that America's government and identity should be officially tied to Christianity.</p>
+   <figure class="ps"><div class="pslab">Modern claim · February 22, 2024</div>
+   <div class="video"><iframe src="https://archive.org/embed/MSNBCW_20240223_010000_All_In_With_Chris_Hayes?start=1932&end=1974" title="Heidi Przybyla on All In With Chris Hayes, 42 seconds" allow="fullscreen" allowfullscreen></iframe></div>
+   <p style="margin:12px 0 4px"><button class="btn" id="claimseen" ${w?'disabled':''}>${w?'✓ Clip watched':'I watched the whole clip'}</button> <span class="note" id="claimnote">${w?'':'This button works after 42 seconds, the length of the clip.'}</span></p>
+   <details class="deeper" open><summary>Transcript</summary><div class="reader">And the one thing that unites all of them, because there's many different groups orbiting Trump, but the thing that unites them as Christian nationalists, not Christians, by the way, because Christian nationalists are very different, is that they believe that our rights as Americans, as all human beings, don't come from any earthly authority. They don't come from Congress, they don't come from the Supreme Court, they come from God. The problem with that is that they are determining, man, men, and it is men, are determining what God is telling them. In the past, that so-called natural law is, it is a pillar of Catholicism, for instance, it has been used for good in social justice campaigns. Martin Luther King evoked it in talking about civil rights.</div></details>
+   <figcaption>— Heidi Przybyla, reporter for Politico, on MSNBC's <i>All In With Chris Hayes</i><p class="cite">Clip from the Internet Archive's TV News collection. <a href="https://archive.org/details/MSNBCW_20240223_010000_All_In_With_Chris_Hayes/start/1932/end/1974" target="_blank" rel="noopener">Source</a></p></figcaption></figure>
+   <h3>First, what was actually said?</h3><p class="note">We test the claim, not the person or a political party.</p>${quiz(QUIZ.claim,'claim')}`;
+}
+function chainHTML(){
+  const s=S.chain; if(DONE.has('chain')&&!s.redo)s.i=CHAIN.length;
+  const done=s.i>=CHAIN.length;
+  return `<div class="lab">Founding principles check · 2 of 4</div><h2>Follow the chain from life to property</h2>
+   <p>Why would anyone say rights come <b>before</b> government? Build the argument one link at a time. Each link has to follow from the one before it.</p>
+   <ol class="chain">${CHAIN.slice(0,s.i).map(c=>`<li><b>${c.n}</b>${c.t}<span>${c.why}</span></li>`).join('')}</ol>
+   ${done?`<div class="outcome"><b>Look back at your chain.</b> No king, Congress or court handed you a single link. Government shows up <i>after</i> the chain is built, and its job is to protect it.</div>
+    <h3>Now hear the argument from Locke</h3>
+    ${pic('Lesson-02-Home-img-locke.jpg','Portrait of John Locke','John Locke, painted by Godfrey Kneller in 1697.','Public domain, via Wikimedia Commons.')}
+    ${source('r-l6b',LOCKE6,'locke6','John Locke','<i>Second Treatise of Government</i> § 6','1689','Spelling modernized. The Founders\' Constitution, Vol. 1, Ch. 2, Doc. 1.','https://press-pubs.uchicago.edu/founders/documents/v1ch2s1.html')}
+    <p class="note"><span class="gloss">workmanship</span><span class="tip">something made by a skilled maker</span> <span class="gloss">omnipotent</span><span class="tip">all-powerful</span></p>
+    ${source('r-l27',LOCKE27,'locke27','John Locke','<i>Second Treatise of Government</i> § 27','1689','Spelling modernized. The Founders\' Constitution, Vol. 1, Ch. 16, Doc. 3.','https://press-pubs.uchicago.edu/founders/documents/v1ch16s3.html')}
+    <button class="btn ghost" id="chainreset">Build it again</button>`
+   :`<p class="q">${s.i?'What comes next?':'Which link comes first?'}</p><div class="opts">${SHUF.filter(k=>k>=s.i).map(k=>`<button class="opt" data-link="${k}">${CHAIN[k].t}</button>`).join('')}</div><div class="fb" aria-live="polite">${s.msg}</div>`}`;
+}
+function foundersHTML(){
+  return `<div class="lab">Founding principles check · 3 of 4</div><h2>What would the founders say?</h2>
+   <div class="pics2">${pic('Lesson-02-Home-img-decl.jpg','The Declaration of Independence on parchment','An 1823 copy of the Declaration of Independence, engraved by William Stone from the signed original.','Public domain, via Wikimedia Commons.')}${pic('Lesson-02-Home-img-hamilton.jpg','Portrait of Alexander Hamilton','Alexander Hamilton wrote the second passage below while still a college student in New York. Painted by John Trumbull in 1806.','Public domain, via Wikimedia Commons.')}</div>
+   ${source('r-decl',DECL,'decl','Thomas Jefferson and the Continental Congress','Declaration of Independence','1776','Text from the National Archives transcription.','https://www.archives.gov/founding-docs/declaration-transcript')}
+   <p class="note"><span class="gloss">endowed</span><span class="tip">given, gifted</span> <span class="gloss">unalienable</span><span class="tip">can't be taken away</span> <span class="gloss">secure</span><span class="tip">protect, keep safe</span></p>
+   ${source('r-ham',HAMILTON,'hamilton','Alexander Hamilton','<i>The Farmer Refuted</i>','1775','Text from Founders Online, National Archives.','https://founders.archives.gov/documents/Hamilton/01-01-02-0057')}
+   <p class="note"><span class="gloss">parchments</span><span class="tip">old official documents</span> <span class="gloss">the divinity</span><span class="tip">God</span> <span class="gloss">mortal power</span><span class="tip">any human ruler or government</span></p>
+   <figure class="ps"><div class="pslab">Original video · January 20, 1961</div><p>Nearly 200 years later, a new president said it again.</p>
+   <video controls preload="metadata" playsinline controlslist="noplaybackrate nodownload" data-ak="jfk" src="Lesson-02-Home-jfk.mp4" poster="Lesson-02-Home-jfk.jpg" style="width:100%;max-width:640px;border-radius:10px;background:#000;display:block"></video>
+   <details class="deeper"><summary>Transcript</summary><div class="reader">And yet the same revolutionary beliefs for which our forebears fought are still at issue around the globe: the belief that the rights of man come not from the generosity of the state, but from the hand of God.</div></details>
+   <figcaption>— President John F. Kennedy, Inaugural Address, January 20, 1961<p class="cite">Public domain. <a href="https://www.jfklibrary.org/learn/about-jfk/historic-speeches/inaugural-address" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>
+   <p>Next, you'll use these to test the claim from the clip.</p>`;
+}
+function verdictHTML(){
+  const s=S.verdict; if(DONE.has('verdict'))s.i=VERDICT.length;
+  const done=s.i>=VERDICT.length, cur=VERDICT[s.i], lab=k=>VOPTS.find(o=>o[0]===k)[1];
+  return `<div class="lab">Founding principles check · 4 of 4</div><h2>Your verdict: does the claim line up?</h2>
+   <div class="outcome"><b>The founders' words to test it against:</b> all people are “endowed by their Creator with certain unalienable Rights,” and governments are created “to secure these rights.” (Declaration of Independence, 1776)</div>
+   <p style="margin-top:14px">Here is the claim from the clip, split into three parts and put in plain words. Hold each one up to what you heard from the founders. Does it line up with the founders?</p>
+   ${VERDICT.slice(0,s.i).map(v=>`<div class="outcome"><b>${v.t}</b><br><b style="color:var(--ok)">${lab(v.a)}.</b> ${v.why}</div>`).join('')}
+   ${done?`<div class="canvas" style="margin-top:14px"><b>Case closed:</b> believing your rights come from God is not a fringe idea. The founders put it in the Declaration of Independence.</div>
+    <h3>In fairness</h3><ul><li>A week later, Przybyla wrote that some of her words had been “clumsy” and that what she said was not a good definition of Christian nationalism. Her larger worry was about people using God's name to settle today's political fights.</li><li>The founders didn't all share the same religious beliefs, and people who don't believe in God can defend natural rights too. What the founders agreed on is that rights come <b>before</b> government, so no government can rightly take them away.</li></ul>`
+   :`<div class="sortq">${cur.t}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${VOPTS.map(([k,l])=>`<button class="opt" data-verdict="${k}">${l}</button>`).join('')}</div><div class="fb" aria-live="polite">${s.msg}</div>`}`;
+}
 function dealHTML(){
   const s=S.deal, done=s.i>=DEAL.length, cur=DEAL[s.i], last=s.i>0?DEAL[s.i-1]:null, lp=s.picks[s.i-1];
   const lab=k=>k==='g'?'Give it to the government':'Keep it';
@@ -478,6 +567,10 @@ const REQ={
   ()=>QUIZ.shelf.map((q,i)=>['q:shelf-'+i,`Answer question ${i+1}`]),
  ()=>[['audio:reading1','Listen to part 1 all the way through'],...QUIZ.r1.map((q,i)=>['q:r1-'+i,`Answer question ${i+1}`])],
  ()=>[['audio:reading2','Listen to part 2 all the way through'],...QUIZ.r2.map((q,i)=>['q:r2-'+i,`Answer question ${i+1}`])],
+ ()=>[['video:claim','Watch the clip'],...QUIZ.claim.map((q,i)=>['q:claim-'+i,`Answer question ${i+1}`])],
+ ()=>[['chain','Build all five links'],...(LESSON.audio.locke6?[['audio:locke6','Listen to Locke § 6 all the way through'],['audio:pw_locke6','Hear Locke § 6 in plain words']]:[]),...(LESSON.audio.locke27?[['audio:locke27','Listen to Locke § 27 all the way through'],['audio:pw_locke27','Hear Locke § 27 in plain words']]:[])],
+ ()=>[['audio:decl','Listen to the Declaration all the way through'],['audio:pw_decl','Hear the Declaration in plain words'],...(LESSON.audio.hamilton?[['audio:hamilton','Listen to Hamilton all the way through'],['audio:pw_hamilton','Hear Hamilton in plain words']]:[]),['audio:jfk','Watch President Kennedy all the way through']],
+ ()=>[['verdict','Judge all three parts of the claim']],
   ()=>LESSON.videos.recap?[['video:recap','Watch the recap video to the end']]:[]
  ]};
 const RESETKEYS=['cb-0AH2-done','cb-0AH2-unlock','cb-0AH2'];
@@ -512,7 +605,8 @@ function render(){
 }
 /* audio: no skipping ahead until a clip has been heard once */
 function wireMedia(){
-  document.querySelectorAll('audio[data-ak]').forEach(a=>{
+  {const b=$('claimseen');if(b&&!DONE.has('video:claim')){b.disabled=!UNLOCKED;setTimeout(()=>{if(b.isConnected){b.disabled=false;$('claimnote').textContent=''}},42000)}}
+  document.querySelectorAll('audio[data-ak],video[data-ak]').forEach(a=>{
     const k='audio:'+a.dataset.ak; let max=0;
     a.addEventListener('timeupdate',()=>{if(!a.seeking&&a.currentTime>max&&a.currentTime-max<2)max=a.currentTime});
     a.addEventListener('seeking',()=>{if(!DONE.has(k)&&!UNLOCKED&&a.currentTime>max+.5)a.currentTime=max});
@@ -554,6 +648,10 @@ document.addEventListener('click',e=>{
   if(t.dataset.qk){answer(t);return}
   if(t.dataset.card){t.classList.toggle('flip');markDone('card:'+t.dataset.card);return}
   if(t.dataset.deal){const s=S.deal;s.picks[s.i]=t.dataset.deal;s.i++;if(s.i>=DEAL.length)markDone('deal');render();return}
+  if(t.id==='claimseen'){markDone('video:claim');t.disabled=true;t.textContent='✓ Clip watched';return}
+  if(t.dataset.link){const s=S.chain,c=CHAIN[s.i];if(+t.dataset.link===s.i){s.i++;s.msg='';if(s.i>=CHAIN.length)markDone('chain');else GAME.cheer();render()}else{t.classList.add('wrong');t.parentNode.nextElementSibling.innerHTML='<b style="color:var(--red)">Not yet.</b> '+c.hint}return}
+  if(t.id==='chainreset'){S.chain={i:0,msg:'',redo:true};render();return}
+  if(t.dataset.verdict){const s=S.verdict,v=VERDICT[s.i];if(t.dataset.verdict===v.a){s.i++;const y=scrollY;if(s.i>=VERDICT.length)markDone('verdict');else GAME.cheer();render();window.scrollTo({top:y})}else{t.classList.add('wrong');t.parentNode.nextElementSibling.innerHTML='<b style="color:var(--red)">Look again.</b> '+v.hint}return}
   if(t.id==='dealreset'){S.deal={i:0,picks:[]};render();return}
   if(t.dataset.bin){const s=S.sort,cur=SORT[s.i];if(t.dataset.bin===cur[1]){(cur[1]==='h'?s.c:s.m).push(cur[0]);s.i++;if(s.i>=SORT.length)(markDone('sort'));render();const f=$('sfb');if(f)f.innerHTML=`<b style="color:var(--ok)">Right.</b> ${cur[2]}`;else{}}else{GAME.miss();t.classList.add('wrong');$('sfb').innerHTML=`<b style="color:var(--red)">Think again.</b> Who was hopeful about people, and who expected a war of all against all?`}return}
   if(t.id==='sortreset'){S.sort={i:0,c:[],m:[]};render();return}
