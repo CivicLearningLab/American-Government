@@ -333,6 +333,8 @@ const BRAINBREAKS=[{after:6,title:"The new government opens (1940)",blurb:"A 194
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 20 Intro" and "Lesson 20 Recap" YouTube IDs
   audio: {
+    check: "Lesson-20-check.mp3",      // Christopher: founding principles check
+    pw_check: "Lesson-20-plain-check.mp3",   // Earl: In plain words
     intro: "Lesson-20.mp3",      // Quentin: a hot summer in Philadelphia
     reading1: "Lesson-20-reading-1.mp3",   // Hope: main reading, part 1
     reading2: "Lesson-20-reading-2.mp3",   // Hope: main reading, part 2
@@ -429,6 +431,9 @@ QUIZ.hughes=[
  {q:"Fountain Hughes was born in 1848. How many years after the Constitution was signed was that?",o:["11","61","101","161"],a:1,why:"1848 − 1787 = 61. The compromises of 1787 were still shaping his life.",hint:"Subtract."},
  {q:"How does Fountain Hughes's memory connect to the Three-Fifths Compromise?",o:["It shows enslaved people could vote","It shows enslaved people were treated as property, even as they were counted for other people's political power","It shows the compromise ended slavery","It has no connection"],a:1,why:"They were counted to give slaveholders seats, while being bought and sold.",hint:"What did he say they were sold like?"}
 ];
+/* FOUNDING-CHECK start: edit founding-checks/checks_data.py and run founding-checks/apply.py, not this block */
+const CHECK={"title": "Is the Constitution “trash”?", "intro": "<p>In March 2022, an author was a guest on the talk show <i>The View</i>. A host asked if the Constitution should be thrown out.</p>", "claims": [{"date": "March 4, 2022", "html": "It's certainly not sacred. … The Constitution is kind of trash. … It was written by slavers and colonists and White people willing to make deals with slavers and colonists. … They didn't ask anybody who looked like me what they thought about the Constitution.", "who": "Elie Mystal, author and writer for <i>The Nation</i>, on ABC's <i>The View</i>", "cite": "Quoted by Mediaite. The dots mark places where other words were left out.", "link": "https://www.mediaite.com/media/tv/elie-mystal-calls-the-constitution-kind-of-trash-on-the-view/"}], "q": [{"q": "Which part of this quote is only an opinion, not something you could check?", "o": ["It was written by slavers and people willing to make deals with them", "The Constitution is kind of trash", "They didn't ask Black Americans what they thought"], "a": 1, "why": "“Trash” is an opinion, so it won't be scored. The other parts can be checked against history.", "hint": "Which one could no document ever prove or disprove?"}], "src": {"pic": ["Lesson-20-img-check-madison.jpg", "Portrait of James Madison", "James Madison, painted by Gilbert Stuart around 1804.", "Public domain, via Wikimedia Commons."], "date": "1787", "text": "Mr. Madison thought it wrong to admit in the Constitution the idea that there could be property in men.", "who": "James Madison", "work": "notes on the debates at the Constitutional Convention, August 25", "cite": "Text from the Avalon Project, Yale Law School. Madison wrote about himself by name in his notes.", "link": "https://avalon.law.yale.edu/18th_century/debates_825.asp", "pre": "<p>The delegates in Philadelphia were arguing over the slave trade. James Madison, who enslaved people himself, objected to some of the wording.</p>", "plain": "Madison said it would be wrong to put words in the Constitution that say one human being can own another."}, "sq": [{"q": "What idea did Madison want to keep out of the Constitution?", "o": ["That the president can veto", "That states can vote", "That people can be property", "That Congress can tax"], "a": 2, "why": "That is one reason the words “slave” and “slavery” never appear in the Constitution of 1787, even though it made deals about them.", "hint": "“Property in men” means owning people."}], "parts": [{"t": "It was written by “slavers” and people “willing to make deals with” them.", "a": "y", "why": "Many of the delegates enslaved people, Madison included. The deals are in the text: the Three-Fifths Compromise, and a rule that kept Congress from ending the slave trade for twenty years.", "hint": "Think about the slavery compromises you just studied."}, {"t": "It is “certainly not sacred.”", "a": "y", "why": "The founders didn't think it was perfect either. They put in Article V so later Americans could fix it, and the Thirteenth Amendment used it to end slavery.", "hint": "Did the founders leave a way to change it?"}, {"t": "“They didn't ask anybody who looked like me what they thought.”", "a": "p", "why": "No Black Americans were delegates in Philadelphia, and enslaved people had no say. But in a few states, some free Black men could vote when the Constitution was ratified.", "hint": "Think about the convention, and then about the voting in each state afterward."}], "closed": "Overall, <b>partly</b>. The deals with slavery are real. So is Madison's refusal to write “property in men” into the Constitution, and so is the amendment process that later ended slavery.", "fair": ["Frederick Douglass, who escaped slavery, first called the Constitution a pro-slavery document. Later Douglass changed positions and argued that its own words could be used against slavery.", "“Trash” is an opinion. You can agree or disagree with it, and it isn't scored.", "Elie Mystal is a liberal commentator and doesn't hold public office."], "codes": ["1DCLC4", "1DCFTN"]};
+/* FOUNDING-CHECK end */
 const STEPS={class:[
  {code:"1DCS6P",name:"Start",html:()=>`<div class="hero"><div><div class="lab">In class · about 50 minutes</div><p class="big">How do you get twelve states that disagree about everything to sign one document?</p><p>By the end of class you should be able to explain the major compromises of the Constitutional Convention and who paid the price for some of them.</p></div><div>${video("intro","Lesson 20 Intro: a hot summer in Philadelphia")}</div></div>`},
  {code:"1DCF2K",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
@@ -455,6 +460,50 @@ const REQ={class:[
  ()=>LESSON.videos.recap?[['video:recap','Watch the recap video to the end']]:[]
 ]};
 
+/* ==== FOUNDING PRINCIPLES CHECK (shared) ====
+   A lesson defines const CHECK={codes:[a,b],title,intro,claims:[{date,html,who,cite,link,video:{src|yt,secs,title}}],q:[..],
+   src:{text,pre,who,work,date,cite,link,plain,pic},sq:[..],parts:[{t,a,why,hint}],closed,fair:[..],before?:stepName}.
+   It adds two screens before the last screen (or before the screen named in CHECK.before). a: y lines up, p partly, n doesn't, d founders disagreed. */
+const CKO=[["y","Lines up"],["p","Partly"],["n","Doesn’t line up"],["d","The founders disagreed"]];
+function ckClaim(){
+  const C=CHECK, w=DONE.has('video:check');
+  return `<div class="lab">Founding principles check · 1 of 2</div><h2>${C.title}</h2>${C.intro}
+   ${C.claims.map(c=>{const v=c.video;return `<figure class="ps"><div class="pslab">Modern claim · ${c.date}</div>
+   ${v?`<div class="video"><iframe ${v.yt?'data-vk="check" ':''}src="${v.yt?`https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0&enablejsapi=1`:esc(v.src)}" title="${esc(v.title)}, ${v.secs} seconds" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+   <p style="margin:12px 0 4px"><button class="btn" id="ckseen" data-secs="${v.secs}" ${w?'disabled':''}>${w?'✓ Clip watched':'I watched the whole clip'}</button> <span class="note" id="cknote">${w?'':`This button works after ${v.secs} seconds, the length of the clip.`}</span></p>
+   <details class="deeper" open><summary>${v.label||'Transcript'}</summary><div class="reader">${c.html}</div></details>`:`<div class="reader">${c.html}</div>`}
+   <figcaption>— ${c.who}<p class="cite">${c.cite} <a href="${c.link}" target="_blank" rel="noopener">Source</a></p></figcaption></figure>`}).join('')}
+   <h3>First, what was actually said?</h3><p class="note">We test the claim, not the person or a political party.</p>${quiz(QUIZ.ckq,'ckq')}`;
+}
+function ckVerdict(){
+  const C=CHECK,o=C.src,s=S.check; if(DONE.has('check'))s.i=C.parts.length;
+  const done=s.i>=C.parts.length, cur=C.parts[s.i], lab=k=>CKO.find(x=>x[0]===k)[1];
+  return `<div class="lab">Founding principles check · 2 of 2</div><h2>The verdict</h2>${o.pre||''}${o.pic?pic(...o.pic):''}
+   <figure class="ps"><div class="pslab">Original source · ${o.date}</div>${reader('r-check',o.text,'check')}<figcaption>— ${o.who}, ${o.work}, ${o.date}<p class="cite">${o.cite} <a href="${o.link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>
+   <div class="plainw"><div class="pslab">In plain words</div>${reader('r-check-pw',o.plain,'pw_check')}</div>${o.note||''}
+   ${quiz(QUIZ.cks,'cks')}
+   <h3>Your verdict</h3><p>Here is the claim again, one part at a time. Hold each part up to the founders' words. Does it line up?</p><p class="note">You are judging the match, not whether you like the idea or the speaker.</p>
+   ${C.parts.slice(0,s.i).map(v=>`<div class="outcome"><b>${v.t}</b><br><b style="color:var(--ok)">${lab(v.a)}.</b> ${v.why}</div>`).join('')}
+   ${done?`<div class="canvas" style="margin-top:14px"><b>Case closed:</b> ${C.closed}</div><h3>In fairness</h3><ul>${C.fair.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>Workbook:</b> fill in the Founding principles check line on this lesson's page.</p>`
+   :`<div class="sortq">${cur.t}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${CKO.map(([k,l])=>`<button class="opt" data-ck="${k}">${l}</button>`).join('')}</div><div class="fb" id="ckfb" aria-live="polite"></div>`}`;
+}
+if(typeof CHECK!=='undefined'){
+  S.check={i:0,t0:0};QUIZ.ckq=CHECK.q;QUIZ.cks=CHECK.sq;
+  const at=CHECK.before?STEPS.class.findIndex(x=>x.name===CHECK.before):STEPS.class.length-1;
+  STEPS.class.splice(at,0,{code:CHECK.codes[0],name:'Check a claim',html:ckClaim},{code:CHECK.codes[1],name:'The verdict',html:ckVerdict});
+  REQ.class.splice(at,0,
+   ()=>[...(CHECK.claims.some(c=>c.video)?[['video:check','Watch the clip']]:[]),...QUIZ.ckq.map((q,i)=>['q:ckq-'+i,`Answer question ${i+1}`])],
+   ()=>[['audio:check','Listen to the founders’ words'],['audio:pw_check','Listen to the plain-words version'],...QUIZ.cks.map((q,i)=>['q:cks-'+i,`Answer question ${i+1}`]),['check',CHECK.parts.length===2?'Judge both parts of the claim':'Judge all three parts of the claim']]);
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='ckseen'){markDone('video:check');t.disabled=true;t.textContent='✓ Clip watched';return}
+    if(t.dataset.ck){const s=S.check,v=CHECK.parts[s.i];
+      if(t.dataset.ck===v.a){s.i++;if(s.i>=CHECK.parts.length)markDone('check');else GAME.cheer();const y=scrollY;stopSpeech();render();window.scrollTo({top:y})}
+      else{GAME.miss('ck'+s.i);t.classList.add('wrong');$('ckfb').innerHTML=`<b style="color:var(--red)">Look again.</b> ${v.hint}`}}});
+}
+function wireCheck(){const b=$('ckseen');if(!b||DONE.has('video:check')||UNLOCKED)return;
+  if(!S.check.t0)S.check.t0=Date.now();const left=+b.dataset.secs*1000-(Date.now()-S.check.t0);
+  const on=()=>{if(b.isConnected&&!DONE.has('video:check')){b.disabled=false;$('cknote').textContent=''}};
+  if(left<=0)on();else{b.disabled=true;setTimeout(on,left)}}
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
 const RESETKEYS=['cb-L20-done','cb-L20-unlock','cb-L20'];
@@ -483,7 +532,7 @@ function gate(){
 function render(){
   const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
   $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
-  wireMedia(); gate();
+  wireMedia(); wireCheck(); gate();
   {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
   try{localStorage.setItem('cb-L20',JSON.stringify({step}))}catch(e){}
 }

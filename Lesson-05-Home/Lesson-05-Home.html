@@ -333,6 +333,8 @@ const PLAIN={magna:"Now here's what that means in plain words. The king can't ju
 const LESSON = {
   videos: { intro: "rGHDS9EBPPY", recap: "If9HHrqO0S0" },   // "Lesson 5 (Home) Intro" and "Lesson 5 (Home) Recap" YouTube IDs
   audio: {
+    check: "Lesson-05-Home-check.mp3",      // Christopher: founding principles check
+    pw_check: "Lesson-05-Home-plain-check.mp3",   // Earl: In plain words
     intro: "Lesson-05-Home.mp3",      // Quentin: Runnymede, 1215
     magna: "Lesson-05-Home-magna.mp3",      // Christopher: Magna Carta clause 39
     pw_magna: "Lesson-05-Home-plain-magna.mp3",  // Earl: plain-words summary
@@ -435,6 +437,9 @@ QUIZ.check=[
  {q:"The House of Burgesses (1619) was…",o:["A royal palace","The first elected lawmaking assembly in the English colonies","A court for trying pirates","The Pilgrims' ship"],a:1,why:"Representative government came to America in a Jamestown church.",hint:"Remember the church in Virginia."},
  {q:"The Mayflower Compact is an early example of…",o:["A social contract","Divine right of kings","A peace treaty","Military rule"],a:0,why:"People agreed together to form a government and obey its laws.",hint:"Think back to Locke."}
 ];
+/* FOUNDING-CHECK start: edit founding-checks/checks_data.py and run founding-checks/apply.py, not this block */
+const CHECK={"title": "No kings in America?", "intro": "<p>In July 2024, the Supreme Court ruled that a president can't be prosecuted for some official acts. The president at the time went on TV to respond.</p>", "claims": [{"date": "July 1, 2024", "video": {"yt": "k8YHAXowBSo", "secs": 47, "title": "Biden: There are no kings in America", "label": "Key lines"}, "html": "This nation was founded on the principle that there are no kings in America. Each of us is equal before the law. No one, no one is above the law, not even the president of the United States.", "who": "Joe Biden, president of the United States, speaking at the White House", "cite": "Clip from MS NOW on YouTube.", "link": "https://www.govinfo.gov/content/pkg/DCPD-202400563/html/DCPD-202400563.htm"}], "q": [{"q": "What principle does the speaker say the nation was founded on?", "o": ["The Supreme Court is above the president", "Presidents serve for life", "Every state makes its own laws", "There are no kings, and everyone is equal before the law"], "a": 3, "why": "The claim is about the rule of law.", "hint": "Look at the first two sentences."}], "src": {"pic": ["Lesson-05-Home-img-check-hamilton.jpg", "Portrait of Alexander Hamilton", "Alexander Hamilton, painted by John Trumbull in 1806.", "Public domain, via Wikimedia Commons."], "date": "1788", "text": "The President of the United States would be liable to be impeached, tried, and, upon conviction of treason, bribery, or other high crimes or misdemeanors, removed from office; and would afterwards be liable to prosecution and punishment in the ordinary course of law. The person of the king of Great Britain is sacred and inviolable; there is no constitutional tribunal to which he is amenable; no punishment to which he can be subjected without involving the crisis of a national revolution.", "who": "Alexander Hamilton", "work": "Federalist No. 69", "cite": "Text from the Avalon Project, Yale Law School.", "link": "https://avalon.law.yale.edu/18th_century/fed69.asp", "pre": "<p>In 1788, some Americans worried that the new president would turn into a king. Alexander Hamilton answered them by comparing the two.</p>", "plain": "A president who does wrong can be charged by Congress, tried, and kicked out of office. After that, a regular court can put them on trial, same as anybody. Nobody could do that to the king of England. The only way to punish him was to start a revolution."}, "sq": [{"q": "According to Hamilton, what can happen to a president after being removed from office?", "o": ["Being sent out of the country", "A new election the next day", "Nothing more", "A trial in an ordinary court"], "a": 3, "why": "Hamilton says the president can then be put on trial “in the ordinary course of law,” like anyone else.", "hint": "Look for the words “prosecution and punishment.”"}], "parts": [{"t": "“There are no kings in America.”", "a": "y", "why": "Hamilton draws exactly this line. The king is “sacred and inviolable,” which means untouchable. The president isn't.", "hint": "How does Hamilton describe the king, and is the president described the same way?"}, {"t": "“No one is above the law, not even the president of the United States.”", "a": "y", "why": "Hamilton says a president can be impeached, tried, removed, and then prosecuted like anyone else.", "hint": "What did Hamilton say could happen “in the ordinary course of law”?"}], "closed": "Both parts line up. The rule you traced back to Magna Carta, that rulers must obey the law too, is in Hamilton's comparison of a president and a king.", "fair": ["The speech was criticizing <i>Trump v. United States</i> (2024). The justices in the majority also said the president is not above the law. They ruled that some official acts need protection so presidents can do the job. How far that protection should reach is still argued.", "Joe Biden is a Democrat."], "codes": ["0BHLUH", "0BHQYU"]};
+/* FOUNDING-CHECK end */
 const STEPS={class:[
  {code:"0BHBAL",name:"Start",html:()=>`<div class="hero"><div><div class="lab">At home · about 45 minutes</div><p class="big">Is the ruler above the law, or under it?</p><p>By the end of this lesson you should be able to name four old English and colonial ideas the founders built on, and explain the rule of law.</p></div><div>${video("intro","Lesson 5 (Home) Intro: the ruler and the law")}</div></div>`},
  {code:"0BHE84",name:"Recap",html:()=>`<div class="lab">Quick recap · last class</div><h2>The Declaration in one minute</h2>${pic('Lesson-05-Home-img-decl.jpg','The Declaration of Independence on parchment','An 1823 copy of the Declaration of Independence, engraved by William Stone from the signed original.','Public domain, via Wikimedia Commons.')}<p>Last class: people have unalienable rights, governments exist to protect them, and a government's just power comes from the <b>consent of the governed</b>.</p>${quiz(QUIZ.recap,'recap')}`},
@@ -462,6 +467,50 @@ const REQ={class:[
  ()=>LESSON.videos.recap?[['video:recap','Watch the recap video to the end']]:[]
 ]};
 
+/* ==== FOUNDING PRINCIPLES CHECK (shared) ====
+   A lesson defines const CHECK={codes:[a,b],title,intro,claims:[{date,html,who,cite,link,video:{src|yt,secs,title}}],q:[..],
+   src:{text,pre,who,work,date,cite,link,plain,pic},sq:[..],parts:[{t,a,why,hint}],closed,fair:[..],before?:stepName}.
+   It adds two screens before the last screen (or before the screen named in CHECK.before). a: y lines up, p partly, n doesn't, d founders disagreed. */
+const CKO=[["y","Lines up"],["p","Partly"],["n","Doesn’t line up"],["d","The founders disagreed"]];
+function ckClaim(){
+  const C=CHECK, w=DONE.has('video:check');
+  return `<div class="lab">Founding principles check · 1 of 2</div><h2>${C.title}</h2>${C.intro}
+   ${C.claims.map(c=>{const v=c.video;return `<figure class="ps"><div class="pslab">Modern claim · ${c.date}</div>
+   ${v?`<div class="video"><iframe ${v.yt?'data-vk="check" ':''}src="${v.yt?`https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0&enablejsapi=1`:esc(v.src)}" title="${esc(v.title)}, ${v.secs} seconds" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+   <p style="margin:12px 0 4px"><button class="btn" id="ckseen" data-secs="${v.secs}" ${w?'disabled':''}>${w?'✓ Clip watched':'I watched the whole clip'}</button> <span class="note" id="cknote">${w?'':`This button works after ${v.secs} seconds, the length of the clip.`}</span></p>
+   <details class="deeper" open><summary>${v.label||'Transcript'}</summary><div class="reader">${c.html}</div></details>`:`<div class="reader">${c.html}</div>`}
+   <figcaption>— ${c.who}<p class="cite">${c.cite} <a href="${c.link}" target="_blank" rel="noopener">Source</a></p></figcaption></figure>`}).join('')}
+   <h3>First, what was actually said?</h3><p class="note">We test the claim, not the person or a political party.</p>${quiz(QUIZ.ckq,'ckq')}`;
+}
+function ckVerdict(){
+  const C=CHECK,o=C.src,s=S.check; if(DONE.has('check'))s.i=C.parts.length;
+  const done=s.i>=C.parts.length, cur=C.parts[s.i], lab=k=>CKO.find(x=>x[0]===k)[1];
+  return `<div class="lab">Founding principles check · 2 of 2</div><h2>The verdict</h2>${o.pre||''}${o.pic?pic(...o.pic):''}
+   <figure class="ps"><div class="pslab">Original source · ${o.date}</div>${reader('r-check',o.text,'check')}<figcaption>— ${o.who}, ${o.work}, ${o.date}<p class="cite">${o.cite} <a href="${o.link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>
+   <div class="plainw"><div class="pslab">In plain words</div>${reader('r-check-pw',o.plain,'pw_check')}</div>${o.note||''}
+   ${quiz(QUIZ.cks,'cks')}
+   <h3>Your verdict</h3><p>Here is the claim again, one part at a time. Hold each part up to the founders' words. Does it line up?</p><p class="note">You are judging the match, not whether you like the idea or the speaker.</p>
+   ${C.parts.slice(0,s.i).map(v=>`<div class="outcome"><b>${v.t}</b><br><b style="color:var(--ok)">${lab(v.a)}.</b> ${v.why}</div>`).join('')}
+   ${done?`<div class="canvas" style="margin-top:14px"><b>Case closed:</b> ${C.closed}</div><h3>In fairness</h3><ul>${C.fair.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>Workbook:</b> fill in the Founding principles check line on this lesson's page.</p>`
+   :`<div class="sortq">${cur.t}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${CKO.map(([k,l])=>`<button class="opt" data-ck="${k}">${l}</button>`).join('')}</div><div class="fb" id="ckfb" aria-live="polite"></div>`}`;
+}
+if(typeof CHECK!=='undefined'){
+  S.check={i:0,t0:0};QUIZ.ckq=CHECK.q;QUIZ.cks=CHECK.sq;
+  const at=CHECK.before?STEPS.class.findIndex(x=>x.name===CHECK.before):STEPS.class.length-1;
+  STEPS.class.splice(at,0,{code:CHECK.codes[0],name:'Check a claim',html:ckClaim},{code:CHECK.codes[1],name:'The verdict',html:ckVerdict});
+  REQ.class.splice(at,0,
+   ()=>[...(CHECK.claims.some(c=>c.video)?[['video:check','Watch the clip']]:[]),...QUIZ.ckq.map((q,i)=>['q:ckq-'+i,`Answer question ${i+1}`])],
+   ()=>[['audio:check','Listen to the founders’ words'],['audio:pw_check','Listen to the plain-words version'],...QUIZ.cks.map((q,i)=>['q:cks-'+i,`Answer question ${i+1}`]),['check',CHECK.parts.length===2?'Judge both parts of the claim':'Judge all three parts of the claim']]);
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='ckseen'){markDone('video:check');t.disabled=true;t.textContent='✓ Clip watched';return}
+    if(t.dataset.ck){const s=S.check,v=CHECK.parts[s.i];
+      if(t.dataset.ck===v.a){s.i++;if(s.i>=CHECK.parts.length)markDone('check');else GAME.cheer();const y=scrollY;stopSpeech();render();window.scrollTo({top:y})}
+      else{GAME.miss('ck'+s.i);t.classList.add('wrong');$('ckfb').innerHTML=`<b style="color:var(--red)">Look again.</b> ${v.hint}`}}});
+}
+function wireCheck(){const b=$('ckseen');if(!b||DONE.has('video:check')||UNLOCKED)return;
+  if(!S.check.t0)S.check.t0=Date.now();const left=+b.dataset.secs*1000-(Date.now()-S.check.t0);
+  const on=()=>{if(b.isConnected&&!DONE.has('video:check')){b.disabled=false;$('cknote').textContent=''}};
+  if(left<=0)on();else{b.disabled=true;setTimeout(on,left)}}
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
 const RESETKEYS=['cb-0BH-done','cb-0BH-unlock','cb-0BH'];
@@ -490,7 +539,7 @@ function gate(){
 function render(){
   const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
   $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
-  wireMedia(); gate();
+  wireMedia(); wireCheck(); gate();
   {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
   try{localStorage.setItem('cb-0BH',JSON.stringify({step}))}catch(e){}
 }

@@ -334,6 +334,8 @@ const BRAINBREAKS=[{after:6,title:"The power scale (1946)",blurb:"The same 1946 
 const LESSON = {
   videos: { intro: "Ak8vgsZVxj4", recap: "75e0fmsbx4U" },   // "Lesson 6 Intro" and "Lesson 6 Recap" YouTube IDs
   audio: {
+    check: "Lesson-06-check.mp3",      // Christopher: founding principles check
+    pw_check: "Lesson-06-plain-check.mp3",   // Earl: In plain words
     intro: "Lesson-06.mp3",      // Quentin: one, few, or many
     fed10: "Lesson-06-federalist.mp3",      // Christopher: Federalist 10
     pw_fed10: "Lesson-06-plain-fed10.mp3",  // Earl: plain-words summary
@@ -467,6 +469,9 @@ SORTS.who={items:[
  ["A general seizes the capital, shuts down the legislature, and rules by decree.","dict","A dictatorship: power taken by force."],
  ["A handful of generals forms a council, bans opposition parties, and runs the country together.","olig","Rule by a small group: an oligarchy (often called a military junta)."]],
  wrong:"Ask: how many people really hold power, and how did they get it?"};
+/* FOUNDING-CHECK start: edit founding-checks/checks_data.py and run founding-checks/apply.py, not this block */
+const CHECK={"title": "“We're not a democracy”?", "intro": "<p>During a vice presidential debate in October 2020, a U.S. senator posted several short messages online about democracy. People argued about them for days.</p>", "claims": [{"date": "October 2020", "html": "We're not a democracy. … The word ‘democracy’ appears nowhere in the Constitution. … Democracy isn't the objective; liberty, peace, and prosperity are.", "who": "Mike Lee, U.S. senator from Utah, in posts on Twitter", "cite": "Three lines from separate posts, reported by the <i>Salt Lake Tribune</i>.", "link": "https://www.sltrib.com/news/politics/2020/10/08/mike-lee-tweets-that-rank/"}], "q": [{"q": "What does the senator say the objective, or goal, should be?", "o": ["Winning elections", "Liberty, peace, and prosperity", "Democracy", "A stronger president"], "a": 1, "why": "The posts treat democracy as something less than the goal.", "hint": "Read the last line of the quote."}], "src": {"pic": ["Lesson-06-img-check-madison.jpg", "Portrait of James Madison", "James Madison, painted by Gilbert Stuart around 1804.", "Public domain, via Wikimedia Commons."], "date": "1788", "text": "We may define a republic to be, or at least may bestow that name on, a government which derives all its powers directly or indirectly from the great body of the people, and is administered by persons holding their offices during pleasure, for a limited period, or during good behavior.", "who": "James Madison", "work": "Federalist No. 39", "cite": "Text from the Avalon Project, Yale Law School. The first word is capitalized here; the sentence begins earlier.", "link": "https://avalon.law.yale.edu/18th_century/fed39.asp", "pre": "<p>You already heard Madison on why a pure democracy worried him. Here is what James Madison said a republic is.</p>", "plain": "So what's a republic? It's a government that gets every bit of its power from the people. Folks might vote for a leader themselves, or vote for somebody who picks one. And nobody holds the job just because they were born into it."}, "sq": [{"q": "In a republic, where does all of the government's power come from?", "o": ["The richest families", "The great body of the people", "The president", "The army"], "a": 1, "why": "Madison says all of it comes from the people, “directly or indirectly.”", "hint": "Look right after “derives all its powers.”"}], "parts": [{"t": "“We're not a democracy,” if “democracy” means citizens meet and vote on every law themselves.", "a": "y", "why": "In Federalist No. 10, Madison called that a pure democracy and said such democracies were “spectacles of turbulence and contention.” The founders chose elected representatives.", "hint": "Think about what Madison said about pure democracy earlier in this lesson."}, {"t": "“We're not a democracy,” if “democracy” means the government's power comes from the people.", "a": "n", "why": "Madison says a republic gets all its powers from “the great body of the people.” In this sense, power by the people is exactly what the founders built.", "hint": "Compare this meaning of the word with Madison's definition of a republic."}, {"t": "“The word ‘democracy’ appears nowhere in the Constitution.”", "a": "y", "why": "It doesn't. Article IV promises every state “a Republican Form of Government.”", "hint": "This one is a fact you can check. What form of government does Article IV promise?"}], "closed": "Overall, <b>partly</b>. It depends on what the word means. The founders rejected direct democracy, but they rested the whole government on the people.", "fair": ["A spokesperson for the senator pointed to Federalist No. 10, the same essay you read in this lesson.", "Today many people use “democracy” to include governments run by elected representatives. That is why people can say “we're a democracy” and “we're a republic” and both have a point.", "Mike Lee is a Republican."], "codes": ["0CCXTH", "0CC5SW"]};
+/* FOUNDING-CHECK end */
 const STEPS={class:[
  {code:"0CC736",name:"Start",html:()=>`<div class="hero"><div><div class="lab">Today's big question</div><p class="big">Who rules, and how did they get the power?</p><p>By the end of class you should be able to tell a monarchy, a dictatorship, an oligarchy, and a democracy apart, and explain why the founders chose a republic.</p></div><div>${video("intro","Lesson 6 Intro: who rules?")}</div></div>`},
  {code:"0CCPQ2",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
@@ -506,6 +511,50 @@ const REQ={class:[
 {const PH='<div class="player"><span class="note">🎧 Audio recording coming soon. Read along for now.</span></div>',ph=(f)=>(id,t,ak,...r)=>{const h=f(id,t,ak,...r);return LESSON.audio[ak]?h:h.replace(/<div class="player">[\s\S]*?<\/div>/,PH)};reader=ph(reader);paraReader=ph(paraReader);
  REQ.class=REQ.class.map(fn=>()=>fn().filter(([k])=>!k.startsWith('audio:')||LESSON.audio[k.slice(6)]||!/^audio:(reading\d|pw_)/.test(k)));}
 
+/* ==== FOUNDING PRINCIPLES CHECK (shared) ====
+   A lesson defines const CHECK={codes:[a,b],title,intro,claims:[{date,html,who,cite,link,video:{src|yt,secs,title}}],q:[..],
+   src:{text,pre,who,work,date,cite,link,plain,pic},sq:[..],parts:[{t,a,why,hint}],closed,fair:[..],before?:stepName}.
+   It adds two screens before the last screen (or before the screen named in CHECK.before). a: y lines up, p partly, n doesn't, d founders disagreed. */
+const CKO=[["y","Lines up"],["p","Partly"],["n","Doesn’t line up"],["d","The founders disagreed"]];
+function ckClaim(){
+  const C=CHECK, w=DONE.has('video:check');
+  return `<div class="lab">Founding principles check · 1 of 2</div><h2>${C.title}</h2>${C.intro}
+   ${C.claims.map(c=>{const v=c.video;return `<figure class="ps"><div class="pslab">Modern claim · ${c.date}</div>
+   ${v?`<div class="video"><iframe ${v.yt?'data-vk="check" ':''}src="${v.yt?`https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0&enablejsapi=1`:esc(v.src)}" title="${esc(v.title)}, ${v.secs} seconds" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+   <p style="margin:12px 0 4px"><button class="btn" id="ckseen" data-secs="${v.secs}" ${w?'disabled':''}>${w?'✓ Clip watched':'I watched the whole clip'}</button> <span class="note" id="cknote">${w?'':`This button works after ${v.secs} seconds, the length of the clip.`}</span></p>
+   <details class="deeper" open><summary>${v.label||'Transcript'}</summary><div class="reader">${c.html}</div></details>`:`<div class="reader">${c.html}</div>`}
+   <figcaption>— ${c.who}<p class="cite">${c.cite} <a href="${c.link}" target="_blank" rel="noopener">Source</a></p></figcaption></figure>`}).join('')}
+   <h3>First, what was actually said?</h3><p class="note">We test the claim, not the person or a political party.</p>${quiz(QUIZ.ckq,'ckq')}`;
+}
+function ckVerdict(){
+  const C=CHECK,o=C.src,s=S.check; if(DONE.has('check'))s.i=C.parts.length;
+  const done=s.i>=C.parts.length, cur=C.parts[s.i], lab=k=>CKO.find(x=>x[0]===k)[1];
+  return `<div class="lab">Founding principles check · 2 of 2</div><h2>The verdict</h2>${o.pre||''}${o.pic?pic(...o.pic):''}
+   <figure class="ps"><div class="pslab">Original source · ${o.date}</div>${reader('r-check',o.text,'check')}<figcaption>— ${o.who}, ${o.work}, ${o.date}<p class="cite">${o.cite} <a href="${o.link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>
+   <div class="plainw"><div class="pslab">In plain words</div>${reader('r-check-pw',o.plain,'pw_check')}</div>${o.note||''}
+   ${quiz(QUIZ.cks,'cks')}
+   <h3>Your verdict</h3><p>Here is the claim again, one part at a time. Hold each part up to the founders' words. Does it line up?</p><p class="note">You are judging the match, not whether you like the idea or the speaker.</p>
+   ${C.parts.slice(0,s.i).map(v=>`<div class="outcome"><b>${v.t}</b><br><b style="color:var(--ok)">${lab(v.a)}.</b> ${v.why}</div>`).join('')}
+   ${done?`<div class="canvas" style="margin-top:14px"><b>Case closed:</b> ${C.closed}</div><h3>In fairness</h3><ul>${C.fair.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>Workbook:</b> fill in the Founding principles check line on this lesson's page.</p>`
+   :`<div class="sortq">${cur.t}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${CKO.map(([k,l])=>`<button class="opt" data-ck="${k}">${l}</button>`).join('')}</div><div class="fb" id="ckfb" aria-live="polite"></div>`}`;
+}
+if(typeof CHECK!=='undefined'){
+  S.check={i:0,t0:0};QUIZ.ckq=CHECK.q;QUIZ.cks=CHECK.sq;
+  const at=CHECK.before?STEPS.class.findIndex(x=>x.name===CHECK.before):STEPS.class.length-1;
+  STEPS.class.splice(at,0,{code:CHECK.codes[0],name:'Check a claim',html:ckClaim},{code:CHECK.codes[1],name:'The verdict',html:ckVerdict});
+  REQ.class.splice(at,0,
+   ()=>[...(CHECK.claims.some(c=>c.video)?[['video:check','Watch the clip']]:[]),...QUIZ.ckq.map((q,i)=>['q:ckq-'+i,`Answer question ${i+1}`])],
+   ()=>[['audio:check','Listen to the founders’ words'],['audio:pw_check','Listen to the plain-words version'],...QUIZ.cks.map((q,i)=>['q:cks-'+i,`Answer question ${i+1}`]),['check',CHECK.parts.length===2?'Judge both parts of the claim':'Judge all three parts of the claim']]);
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='ckseen'){markDone('video:check');t.disabled=true;t.textContent='✓ Clip watched';return}
+    if(t.dataset.ck){const s=S.check,v=CHECK.parts[s.i];
+      if(t.dataset.ck===v.a){s.i++;if(s.i>=CHECK.parts.length)markDone('check');else GAME.cheer();const y=scrollY;stopSpeech();render();window.scrollTo({top:y})}
+      else{GAME.miss('ck'+s.i);t.classList.add('wrong');$('ckfb').innerHTML=`<b style="color:var(--red)">Look again.</b> ${v.hint}`}}});
+}
+function wireCheck(){const b=$('ckseen');if(!b||DONE.has('video:check')||UNLOCKED)return;
+  if(!S.check.t0)S.check.t0=Date.now();const left=+b.dataset.secs*1000-(Date.now()-S.check.t0);
+  const on=()=>{if(b.isConnected&&!DONE.has('video:check')){b.disabled=false;$('cknote').textContent=''}};
+  if(left<=0)on();else{b.disabled=true;setTimeout(on,left)}}
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
 const RESETKEYS=['cb-L06-done','cb-L06-unlock','cb-L06'];
@@ -534,7 +583,7 @@ function gate(){
 function render(){
   const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
   $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
-  wireMedia(); gate();
+  wireMedia(); wireCheck(); gate();
   {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
   try{localStorage.setItem('cb-L06',JSON.stringify({step}))}catch(e){}
 }

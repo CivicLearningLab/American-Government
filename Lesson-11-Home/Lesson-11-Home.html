@@ -333,6 +333,8 @@ const PLAIN={fed45:"Madison's promising that the national government only gets a
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 11 (Home) Intro" and "Lesson 11 (Home) Recap" YouTube IDs
   audio: {
+    check: "Lesson-11-Home-check.mp3",      // Christopher: founding principles check
+    pw_check: "Lesson-11-Home-plain-check.mp3",   // Earl: In plain words
     intro: "Lesson-11-Home.mp3",      // Quentin: three governments, one address
     fed45: "Lesson-11-Home-federalist.mp3",      // Christopher: Federalist 45
     pw_fed45: "Lesson-11-Home-plain-fed45.mp3",  // Earl: plain-words summary
@@ -413,6 +415,9 @@ const KEYTERMS=[
  ["supremacy clause","Article Six: the Constitution and federal laws are the supreme law of the land"],
  ["ordinances","local laws passed by a city council"],
  ["counties","local governments created by the state; Texas has 254"]];
+/* FOUNDING-CHECK start: edit founding-checks/checks_data.py and run founding-checks/apply.py, not this block */
+const CHECK={"title": "Who created whom?", "intro": "<p>In 1981, a new president used the first speech of the job to talk about federalism, the same topic you just studied.</p>", "claims": [{"date": "January 20, 1981", "video": {"src": "https://archive.org/embed/CSPAN2_20250119_163600_Historic_Inaugural_Speeches_Ronald_Reagan_-_1981?start=642&end=680", "secs": 38, "title": "Ronald Reagan's first inaugural address", "label": "Transcript"}, "html": "It is my intention to curb the size and influence of the Federal establishment and to demand recognition of the distinction between the powers granted to the Federal Government and those reserved to the States or to the people. All of us need to be reminded that the Federal Government did not create the States; the States created the Federal Government.", "who": "Ronald Reagan, president of the United States, First Inaugural Address", "cite": "C-SPAN broadcast, from the Internet Archive's TV News collection.", "link": "https://archive.org/details/CSPAN2_20250119_163600_Historic_Inaugural_Speeches_Ronald_Reagan_-_1981/start/642/end/680"}], "q": [{"q": "According to this speech, who created the federal government?", "o": ["The states", "The king", "The Supreme Court", "The president"], "a": 0, "why": "That is the line we'll test.", "hint": "Listen to the last sentence again."}], "src": {"pic": ["Lesson-11-Home-img-check-madison.jpg", "Portrait of James Madison", "James Madison, painted by Gilbert Stuart around 1804.", "Public domain, via Wikimedia Commons."], "date": "1788", "text": "Each State, in ratifying the Constitution, is considered as a sovereign body, independent of all others, and only to be bound by its own voluntary act. … The proposed Constitution, therefore, is, in strictness, neither a national nor a federal Constitution, but a composition of both.", "who": "James Madison", "work": "Federalist No. 39", "cite": "Text from the Avalon Project, Yale Law School.", "link": "https://avalon.law.yale.edu/18th_century/fed39.asp", "pre": "<p>In 1788, people asked whether the Constitution made one nation or a partnership of states. James Madison gave a careful answer.</p>", "plain": "Every state got to decide for itself whether to join. Nobody could make it sign. But the government they built isn't only a team of states, and it isn't only one big nation. It's some of each."}, "sq": [{"q": "How does Madison describe the Constitution in the end?", "o": ["Purely federal", "Neither one matters", "A mix of national and federal", "Purely national"], "a": 2, "why": "“A composition of both,” Madison says.", "hint": "Look at the last four words."}], "parts": [{"t": "“The Federal Government did not create the States.”", "a": "y", "why": "The thirteen states already had their own governments before the Constitution was written.", "hint": "Which came first, the thirteen state governments or the Constitution?"}, {"t": "“The States created the Federal Government.”", "a": "d", "why": "States sent the delegates, and each state ratified for itself, as Madison says. But the Constitution begins “We the People,” not “We the States,” and founders argued about that very line. Patrick Henry attacked it, and Madison landed on “a composition of both.”", "hint": "Madison gives one point to each side. Think about the first three words of the Constitution too."}, {"t": "Some powers are granted to the federal government, and others are “reserved to the States or to the people.”", "a": "y", "why": "That is almost word for word the Tenth Amendment.", "hint": "Which amendment did you study about reserved powers?"}], "closed": "On the main line, <b>the founders disagreed</b>. The states and the people both had a hand in it, and Americans have argued about which matters more ever since.", "fair": ["The speech was making a case for a smaller federal government. Whether that is a good idea is an opinion, so it isn't scored here.", "Ronald Reagan was a Republican."], "codes": ["0EHPLT", "0EHRND"]};
+/* FOUNDING-CHECK end */
 const STEPS={class:[
  {code:"0EHS4D",name:"Start",html:()=>`<div class="hero"><div><div class="lab">At home · about 45 minutes</div><p class="big">Which government handles what?</p><p>By the end of this lesson you should be able to explain federalism and say which level of government to contact for a problem.</p></div><div>${video("intro","Lesson 11 (Home) Intro: who do I call?")}</div></div>`},
  {code:"0EH8RC",name:"Recap",html:()=>`<div class="lab">Quick recap · last class</div><h2>Three branches</h2><p>Last class you met the three branches: Congress makes the laws, the President carries them out, and the courts decide what they mean. Five quick questions.</p>${quiz(QUIZ.recap,'recap')}`},
@@ -440,6 +445,50 @@ const REQ={class:[
  ()=>LESSON.videos.recap?[['video:recap','Watch the recap video to the end']]:[]
 ]};
 
+/* ==== FOUNDING PRINCIPLES CHECK (shared) ====
+   A lesson defines const CHECK={codes:[a,b],title,intro,claims:[{date,html,who,cite,link,video:{src|yt,secs,title}}],q:[..],
+   src:{text,pre,who,work,date,cite,link,plain,pic},sq:[..],parts:[{t,a,why,hint}],closed,fair:[..],before?:stepName}.
+   It adds two screens before the last screen (or before the screen named in CHECK.before). a: y lines up, p partly, n doesn't, d founders disagreed. */
+const CKO=[["y","Lines up"],["p","Partly"],["n","Doesn’t line up"],["d","The founders disagreed"]];
+function ckClaim(){
+  const C=CHECK, w=DONE.has('video:check');
+  return `<div class="lab">Founding principles check · 1 of 2</div><h2>${C.title}</h2>${C.intro}
+   ${C.claims.map(c=>{const v=c.video;return `<figure class="ps"><div class="pslab">Modern claim · ${c.date}</div>
+   ${v?`<div class="video"><iframe ${v.yt?'data-vk="check" ':''}src="${v.yt?`https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0&enablejsapi=1`:esc(v.src)}" title="${esc(v.title)}, ${v.secs} seconds" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+   <p style="margin:12px 0 4px"><button class="btn" id="ckseen" data-secs="${v.secs}" ${w?'disabled':''}>${w?'✓ Clip watched':'I watched the whole clip'}</button> <span class="note" id="cknote">${w?'':`This button works after ${v.secs} seconds, the length of the clip.`}</span></p>
+   <details class="deeper" open><summary>${v.label||'Transcript'}</summary><div class="reader">${c.html}</div></details>`:`<div class="reader">${c.html}</div>`}
+   <figcaption>— ${c.who}<p class="cite">${c.cite} <a href="${c.link}" target="_blank" rel="noopener">Source</a></p></figcaption></figure>`}).join('')}
+   <h3>First, what was actually said?</h3><p class="note">We test the claim, not the person or a political party.</p>${quiz(QUIZ.ckq,'ckq')}`;
+}
+function ckVerdict(){
+  const C=CHECK,o=C.src,s=S.check; if(DONE.has('check'))s.i=C.parts.length;
+  const done=s.i>=C.parts.length, cur=C.parts[s.i], lab=k=>CKO.find(x=>x[0]===k)[1];
+  return `<div class="lab">Founding principles check · 2 of 2</div><h2>The verdict</h2>${o.pre||''}${o.pic?pic(...o.pic):''}
+   <figure class="ps"><div class="pslab">Original source · ${o.date}</div>${reader('r-check',o.text,'check')}<figcaption>— ${o.who}, ${o.work}, ${o.date}<p class="cite">${o.cite} <a href="${o.link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>
+   <div class="plainw"><div class="pslab">In plain words</div>${reader('r-check-pw',o.plain,'pw_check')}</div>${o.note||''}
+   ${quiz(QUIZ.cks,'cks')}
+   <h3>Your verdict</h3><p>Here is the claim again, one part at a time. Hold each part up to the founders' words. Does it line up?</p><p class="note">You are judging the match, not whether you like the idea or the speaker.</p>
+   ${C.parts.slice(0,s.i).map(v=>`<div class="outcome"><b>${v.t}</b><br><b style="color:var(--ok)">${lab(v.a)}.</b> ${v.why}</div>`).join('')}
+   ${done?`<div class="canvas" style="margin-top:14px"><b>Case closed:</b> ${C.closed}</div><h3>In fairness</h3><ul>${C.fair.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>Workbook:</b> fill in the Founding principles check line on this lesson's page.</p>`
+   :`<div class="sortq">${cur.t}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${CKO.map(([k,l])=>`<button class="opt" data-ck="${k}">${l}</button>`).join('')}</div><div class="fb" id="ckfb" aria-live="polite"></div>`}`;
+}
+if(typeof CHECK!=='undefined'){
+  S.check={i:0,t0:0};QUIZ.ckq=CHECK.q;QUIZ.cks=CHECK.sq;
+  const at=CHECK.before?STEPS.class.findIndex(x=>x.name===CHECK.before):STEPS.class.length-1;
+  STEPS.class.splice(at,0,{code:CHECK.codes[0],name:'Check a claim',html:ckClaim},{code:CHECK.codes[1],name:'The verdict',html:ckVerdict});
+  REQ.class.splice(at,0,
+   ()=>[...(CHECK.claims.some(c=>c.video)?[['video:check','Watch the clip']]:[]),...QUIZ.ckq.map((q,i)=>['q:ckq-'+i,`Answer question ${i+1}`])],
+   ()=>[['audio:check','Listen to the founders’ words'],['audio:pw_check','Listen to the plain-words version'],...QUIZ.cks.map((q,i)=>['q:cks-'+i,`Answer question ${i+1}`]),['check',CHECK.parts.length===2?'Judge both parts of the claim':'Judge all three parts of the claim']]);
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='ckseen'){markDone('video:check');t.disabled=true;t.textContent='✓ Clip watched';return}
+    if(t.dataset.ck){const s=S.check,v=CHECK.parts[s.i];
+      if(t.dataset.ck===v.a){s.i++;if(s.i>=CHECK.parts.length)markDone('check');else GAME.cheer();const y=scrollY;stopSpeech();render();window.scrollTo({top:y})}
+      else{GAME.miss('ck'+s.i);t.classList.add('wrong');$('ckfb').innerHTML=`<b style="color:var(--red)">Look again.</b> ${v.hint}`}}});
+}
+function wireCheck(){const b=$('ckseen');if(!b||DONE.has('video:check')||UNLOCKED)return;
+  if(!S.check.t0)S.check.t0=Date.now();const left=+b.dataset.secs*1000-(Date.now()-S.check.t0);
+  const on=()=>{if(b.isConnected&&!DONE.has('video:check')){b.disabled=false;$('cknote').textContent=''}};
+  if(left<=0)on();else{b.disabled=true;setTimeout(on,left)}}
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
 const RESETKEYS=['cb-L11H-done','cb-L11H-unlock','cb-L11H'];
@@ -468,7 +517,7 @@ function gate(){
 function render(){
   const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
   $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
-  wireMedia(); gate();
+  wireMedia(); wireCheck(); gate();
   {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
   try{localStorage.setItem('cb-L11H',JSON.stringify({step}))}catch(e){}
 }

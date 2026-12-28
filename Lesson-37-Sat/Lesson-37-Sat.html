@@ -332,6 +332,8 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 const LESSON = {
   videos: {},   // Saturday half lessons have no intro or recap video
   audio: {
+    check: "Lesson-37-Sat-check.mp3",      // Christopher: founding principles check
+    pw_check: "Lesson-37-Sat-plain-check.mp3",   // Earl: In plain words
     //MISSING intro: "Lesson-37-Sat.mp3",               // Quentin: thirteen days
     //MISSING farewell: "Lesson-37-Sat-farewell.mp3",   // Christopher: Washington's Farewell Address
     //MISSING pw_farewell: "Lesson-37-Sat-plain-farewell.mp3", // Earl: In plain words
@@ -438,6 +440,9 @@ QUIZ.check=[
  {q:"Which branch has the constitutional power to regulate trade with other countries?",o:["The president","Congress","The Supreme Court","The states"],a:1,why:"Article I, Section 8. Presidents use powers Congress has handed them.",hint:"Article I."}
 ];
 const BRAINBREAKS=[{after:5,title:"📺 “Unmistakable evidence” (1962)",blurb:"Here is part of the speech President Kennedy gave from the Oval Office on October 22, 1962, telling the country about the missiles in Cuba and the naval quarantine. Listen for the word “quarantine.”",yt:"Iy0MyhaL7q8",credit:"John F. Kennedy, address to the nation on the Soviet arms buildup in Cuba, October 22, 1962 (excerpt). Linked from YouTube."}];
+/* FOUNDING-CHECK start: edit founding-checks/checks_data.py and run founding-checks/apply.py, not this block */
+const CHECK={"title": "Can a president order an attack alone?", "intro": "<p>In December 2007, a newspaper asked the candidates for president when a president could bomb another country without asking Congress. Here is one answer.</p>", "claims": [{"date": "December 2007", "html": "The president does not have power under the Constitution to unilaterally authorize a military attack in a situation that does not involve stopping an actual or imminent threat to the nation.", "who": "Barack Obama, U.S. senator from Illinois and candidate for president, answering the <i>Boston Globe</i>", "cite": "Quoted by PolitiFact.", "link": "https://www.politifact.com/factchecks/2011/mar/23/barack-obama/barack-obamas-libya-intervention-flip-flop-what-he/"}], "q": [{"q": "“Unilaterally” means alone. When does this answer say a president <b>can</b> act alone?", "o": ["Whenever it is popular", "To stop an actual or imminent threat", "Only on Saturdays", "Never"], "a": 1, "why": "“Imminent” means about to happen.", "hint": "Look at the end of the quote."}], "src": {"pic": ["Lesson-37-Sat-img-check-madison.jpg", "Portrait of James Madison", "James Madison, painted by Gilbert Stuart around 1804.", "Public domain, via Wikimedia Commons."], "date": "1787", "text": "Mr. Madison and Mr. Gerry moved to insert “declare,” striking out “make” war; leaving to the Executive the power to repel sudden attacks.", "who": "James Madison", "work": "notes on the debates at the Constitutional Convention, August 17", "cite": "Text from the Avalon Project, Yale Law School.", "link": "https://avalon.law.yale.edu/18th_century/debates_817.asp", "pre": "<p>An early draft of the Constitution gave Congress the power to “make war.” James Madison and Elbridge Gerry asked to change one word.</p>", "plain": "Madison and Gerry said, let's change one word. Congress won't “make” war, it will “declare” war. That way, if somebody attacks us out of the blue, the president can fight back right then."}, "sq": [{"q": "Why change “make war” to “declare war”?", "o": ["To save space", "To let the president start any war", "So the president could still fight off sudden attacks", "To give the war power to the courts"], "a": 2, "why": "Congress decides on war, and the president can defend the country when it is attacked.", "hint": "What power is left “to the Executive”?"}], "parts": [{"t": "A president can't order an attack alone when there is no threat to stop.", "a": "y", "why": "Article I gives Congress the power “To declare War.” At the convention, Roger Sherman said the president should be able “to repel and not to commence war.”", "hint": "Which branch has the power to declare war?"}, {"t": "A president can act alone to stop an <b>actual</b> attack.", "a": "y", "why": "That is what “repel sudden attacks” means.", "hint": "Look at the power Madison and Gerry left to the president."}, {"t": "A president can act alone to stop an <b>imminent</b> threat, one that hasn't happened yet.", "a": "p", "why": "The founders wrote about attacks, not threats. Stopping a blow that is about to land is close to their idea, but they didn't say how soon is soon enough. People still argue about it.", "hint": "The notes say “attacks.” Is a threat the same thing?"}], "closed": "Overall, <b>it lines up</b>. The founders gave the decision for war to Congress and left the president free to defend the country.", "fair": ["In 2011, as president, Obama ordered air strikes in Libya without a vote in Congress. PolitiFact compared that with this answer and rated it a “Full Flop.”", "Presidents of both parties have ordered attacks without a vote in Congress.", "Barack Obama is a Democrat."], "codes": ["2DSBAY", "2DS39V"]};
+/* FOUNDING-CHECK end */
 const STEPS={class:[
  {code:"2DSA4N",name:"Start",html:()=>`<div class="hero"><div><div class="lab">Saturday · half lesson · about 25 minutes</div><p class="big">Talks, trade or troops: who decides?</p><p>Today you'll name the goals and tools of foreign policy and who makes it, and analyze a war powers conflict using the War Powers Resolution.</p></div><div>${PIC('Lesson-37-Sat-img-pentagon.jpg','Aerial view of the Pentagon','The Pentagon in Arlington, Virginia, headquarters of the Department of Defense.','Photo: David B. Gleason, CC BY-SA 2.0, via Wikimedia Commons.')}</div></div>`},
  {code:"2DSF8C",name:"Flashback",html:()=>`<div class="lab">Flashback · 4 questions</div><h2>From this week</h2>${quiz(QUIZ.flash,'flash')}`},
@@ -470,6 +475,50 @@ const REQ={class:[
 {const PH='<div class="player"><span class="note">🎧 Audio recording coming soon. Read along for now.</span></div>',ph=(f)=>(id,t,ak,...r)=>{const h=f(id,t,ak,...r);return LESSON.audio[ak]?h:h.replace(/<div class="player">[\s\S]*?<\/div>/,PH)};reader=ph(reader);paraReader=ph(paraReader);
  REQ.class=REQ.class.map(fn=>()=>fn().filter(([k])=>!k.startsWith('audio:')||LESSON.audio[k.slice(6)]));}
 
+/* ==== FOUNDING PRINCIPLES CHECK (shared) ====
+   A lesson defines const CHECK={codes:[a,b],title,intro,claims:[{date,html,who,cite,link,video:{src|yt,secs,title}}],q:[..],
+   src:{text,pre,who,work,date,cite,link,plain,pic},sq:[..],parts:[{t,a,why,hint}],closed,fair:[..],before?:stepName}.
+   It adds two screens before the last screen (or before the screen named in CHECK.before). a: y lines up, p partly, n doesn't, d founders disagreed. */
+const CKO=[["y","Lines up"],["p","Partly"],["n","Doesn’t line up"],["d","The founders disagreed"]];
+function ckClaim(){
+  const C=CHECK, w=DONE.has('video:check');
+  return `<div class="lab">Founding principles check · 1 of 2</div><h2>${C.title}</h2>${C.intro}
+   ${C.claims.map(c=>{const v=c.video;return `<figure class="ps"><div class="pslab">Modern claim · ${c.date}</div>
+   ${v?`<div class="video"><iframe ${v.yt?'data-vk="check" ':''}src="${v.yt?`https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0&enablejsapi=1`:esc(v.src)}" title="${esc(v.title)}, ${v.secs} seconds" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+   <p style="margin:12px 0 4px"><button class="btn" id="ckseen" data-secs="${v.secs}" ${w?'disabled':''}>${w?'✓ Clip watched':'I watched the whole clip'}</button> <span class="note" id="cknote">${w?'':`This button works after ${v.secs} seconds, the length of the clip.`}</span></p>
+   <details class="deeper" open><summary>${v.label||'Transcript'}</summary><div class="reader">${c.html}</div></details>`:`<div class="reader">${c.html}</div>`}
+   <figcaption>— ${c.who}<p class="cite">${c.cite} <a href="${c.link}" target="_blank" rel="noopener">Source</a></p></figcaption></figure>`}).join('')}
+   <h3>First, what was actually said?</h3><p class="note">We test the claim, not the person or a political party.</p>${quiz(QUIZ.ckq,'ckq')}`;
+}
+function ckVerdict(){
+  const C=CHECK,o=C.src,s=S.check; if(DONE.has('check'))s.i=C.parts.length;
+  const done=s.i>=C.parts.length, cur=C.parts[s.i], lab=k=>CKO.find(x=>x[0]===k)[1];
+  return `<div class="lab">Founding principles check · 2 of 2</div><h2>The verdict</h2>${o.pre||''}${o.pic?pic(...o.pic):''}
+   <figure class="ps"><div class="pslab">Original source · ${o.date}</div>${reader('r-check',o.text,'check')}<figcaption>— ${o.who}, ${o.work}, ${o.date}<p class="cite">${o.cite} <a href="${o.link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>
+   <div class="plainw"><div class="pslab">In plain words</div>${reader('r-check-pw',o.plain,'pw_check')}</div>${o.note||''}
+   ${quiz(QUIZ.cks,'cks')}
+   <h3>Your verdict</h3><p>Here is the claim again, one part at a time. Hold each part up to the founders' words. Does it line up?</p><p class="note">You are judging the match, not whether you like the idea or the speaker.</p>
+   ${C.parts.slice(0,s.i).map(v=>`<div class="outcome"><b>${v.t}</b><br><b style="color:var(--ok)">${lab(v.a)}.</b> ${v.why}</div>`).join('')}
+   ${done?`<div class="canvas" style="margin-top:14px"><b>Case closed:</b> ${C.closed}</div><h3>In fairness</h3><ul>${C.fair.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>Workbook:</b> fill in the Founding principles check line on this lesson's page.</p>`
+   :`<div class="sortq">${cur.t}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${CKO.map(([k,l])=>`<button class="opt" data-ck="${k}">${l}</button>`).join('')}</div><div class="fb" id="ckfb" aria-live="polite"></div>`}`;
+}
+if(typeof CHECK!=='undefined'){
+  S.check={i:0,t0:0};QUIZ.ckq=CHECK.q;QUIZ.cks=CHECK.sq;
+  const at=CHECK.before?STEPS.class.findIndex(x=>x.name===CHECK.before):STEPS.class.length-1;
+  STEPS.class.splice(at,0,{code:CHECK.codes[0],name:'Check a claim',html:ckClaim},{code:CHECK.codes[1],name:'The verdict',html:ckVerdict});
+  REQ.class.splice(at,0,
+   ()=>[...(CHECK.claims.some(c=>c.video)?[['video:check','Watch the clip']]:[]),...QUIZ.ckq.map((q,i)=>['q:ckq-'+i,`Answer question ${i+1}`])],
+   ()=>[['audio:check','Listen to the founders’ words'],['audio:pw_check','Listen to the plain-words version'],...QUIZ.cks.map((q,i)=>['q:cks-'+i,`Answer question ${i+1}`]),['check',CHECK.parts.length===2?'Judge both parts of the claim':'Judge all three parts of the claim']]);
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='ckseen'){markDone('video:check');t.disabled=true;t.textContent='✓ Clip watched';return}
+    if(t.dataset.ck){const s=S.check,v=CHECK.parts[s.i];
+      if(t.dataset.ck===v.a){s.i++;if(s.i>=CHECK.parts.length)markDone('check');else GAME.cheer();const y=scrollY;stopSpeech();render();window.scrollTo({top:y})}
+      else{GAME.miss('ck'+s.i);t.classList.add('wrong');$('ckfb').innerHTML=`<b style="color:var(--red)">Look again.</b> ${v.hint}`}}});
+}
+function wireCheck(){const b=$('ckseen');if(!b||DONE.has('video:check')||UNLOCKED)return;
+  if(!S.check.t0)S.check.t0=Date.now();const left=+b.dataset.secs*1000-(Date.now()-S.check.t0);
+  const on=()=>{if(b.isConnected&&!DONE.has('video:check')){b.disabled=false;$('cknote').textContent=''}};
+  if(left<=0)on();else{b.disabled=true;setTimeout(on,left)}}
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
 const RESETKEYS=['cb-L37S-done','cb-L37S-unlock','cb-L37S'];
@@ -498,7 +547,7 @@ function gate(){
 function render(){
   const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
   $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
-  wireMedia(); gate();
+  wireMedia(); wireCheck(); gate();
   {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
   try{localStorage.setItem('cb-L37S',JSON.stringify({step}))}catch(e){}
 }

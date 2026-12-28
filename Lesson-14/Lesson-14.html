@@ -333,6 +333,8 @@ const PLAIN={blackstone:"Blackstone's saying there's a law higher than any king 
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 14 Intro" and "Lesson 14 Recap" YouTube IDs
   audio: {
+    check: "Lesson-14-check.mp3",      // Christopher: founding principles check
+    pw_check: "Lesson-14-plain-check.mp3",   // Earl: In plain words
     intro: "Lesson-14.mp3",      // Quentin: five big ideas
     fdr: "Lesson-14-fdr.mp4", // ORIGINAL VIDEO: FDR Four Freedoms, NARA Paramount newsreel 201-823-3-1 with FDR Library audio (94 s)
     reading1: "Lesson-14-reading-1.mp3",   // Hope: main reading, part 1
@@ -444,6 +446,9 @@ function ONCLICK(t){
   if(t.id==='feedreset'){S.feed={i:0,ok:false,bad:[]};render();return true}
 }
 const BRAINBREAKS=[{after:7,title:"Four Freedoms, four paintings",blurb:"FDR's speech inspired an artist to paint it.",fact:"In 1943 Norman Rockwell painted the Four Freedoms as four scenes of everyday Americans. The paintings toured the country and helped raise more than $130 million in war bonds.",credit:""},{after:3,title:"“Tear down this wall!” (1987)",blurb:"In Berlin in 1987, President Reagan stood near the wall that divided free West Berlin from Communist East Berlin and challenged the Soviet leader to open it. Two years later, the wall came down.",yt:"WX00QkvK-mQ",credit:"C-SPAN, via YouTube."}];
+/* FOUNDING-CHECK start: edit founding-checks/checks_data.py and run founding-checks/apply.py, not this block */
+const CHECK={"title": "Where do rights come from?", "intro": "<p>At a Senate hearing in September 2025, someone nominated for a State Department job said that rights come from the Creator, not from laws or governments. A senator objected.</p>", "claims": [{"date": "September 3, 2025", "html": "The notion that rights don't come from laws and don't come from the government, but come from the Creator — that's what the Iranian government believes. … So, the statement that our rights do not come from our laws or our governments is extremely troubling.", "who": "Tim Kaine, U.S. senator from Virginia, at a Foreign Relations Committee hearing", "cite": "Quoted by the <i>Deseret News</i>.", "link": "https://www.deseret.com/politics/2025/09/09/sen-kaine-criticizes-trump-nominees-god-given-rights-stance"}], "q": [{"q": "What does the senator call “extremely troubling”?", "o": ["Saying that rights don't come from laws or governments", "Letting people vote", "That Iran has a government", "Having hearings on television"], "a": 0, "why": "That is the statement we'll hold up to the Declaration.", "hint": "Read the last sentence of the quote."}], "src": {"pic": ["Lesson-14-img-check-declaration.jpg", "The Declaration of Independence on parchment", "The Declaration of Independence, 1776.", "National Archives. Public domain, via Wikimedia Commons."], "date": "1776", "text": "We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness. That to secure these rights, Governments are instituted among Men, deriving their just powers from the consent of the governed.", "who": "Thomas Jefferson and the Second Continental Congress", "work": "Declaration of Independence", "cite": "Text from the National Archives. The last sentence continues in the original.", "link": "https://www.archives.gov/founding-docs/declaration-transcript", "pre": "<p>Notice the order in this famous passage. What comes first, rights or government?</p>", "plain": "Some things are just plain true. Everybody is created equal, and the Creator gave each of us rights nobody can take away, like life, freedom, and chasing happiness. Folks set up governments to protect those rights, and a government only has the power the people agree to give it."}, "sq": [{"q": "According to the Declaration, why are governments created?", "o": ["To collect taxes", "To choose a religion", "To give people rights", "To protect rights people already have"], "a": 3, "why": "“To secure these rights” means to protect them.", "hint": "What does “secure” mean in “to secure these rights”?"}], "parts": [{"t": "It is “extremely troubling” to say that our rights don't come from our laws or our governments.", "a": "n", "why": "The Declaration says exactly that. People are “endowed by their Creator” with rights, and government comes second.", "hint": "Who does the Declaration say gives people their rights?"}, {"t": "Believing that rights come from the Creator is “what the Iranian government believes.”", "a": "n", "why": "The founders believed it too, and they drew the opposite lesson. Iran's rulers claim religious authority to limit people's rights. The founders said that since government didn't give us our rights, government can't take them away.", "hint": "Did the founders use this belief to give rulers more power or less?"}, {"t": "Rights mean little unless the law protects them. (from the senator's later article, in plain words)", "a": "y", "why": "“To secure these rights, Governments are instituted.” The founders agreed that rights need good government to protect them.", "hint": "Look at the reason the Declaration gives for having governments."}], "closed": "The main claim <b>doesn't line up</b>. In the Declaration, rights come first and government comes second.", "fair": ["The senator later wrote that people are endowed with rights by their Creator, but that rights are “essentially meaningless unless they are protected by law.”", "The senator's worry was about governments that claim to speak for God and then mistreat people of other faiths.", "Tim Kaine is a Democrat."], "codes": ["1ACMYM", "1AC5V6"]};
+/* FOUNDING-CHECK end */
 const STEPS={class:[
  {code:"1ACS4N",name:"Start",html:()=>`<div class="hero"><div><div class="lab">In class · Unit 1 begins</div><p class="big">What ideas is American government built on?</p><p>By the end of class you should be able to name the five founding ideals, say where each came from, and spot them in real life.</p></div><div>${video("intro","Lesson 14 Intro: the ideas behind it all")}</div></div>`},
  {code:"1ACF7B",name:"Flashback",html:()=>`<div class="lab">Flashback · Unit 0</div><h2>Quick check before Unit 1</h2><p>Three questions from Citizen Basics. Get them right on the first try to start a streak.</p>${quiz(QUIZ.flash,'flash')}`},
@@ -478,6 +483,50 @@ const REQ={class:[
 {const PH='<div class="player"><span class="note">🎧 Audio recording coming soon. Read along for now.</span></div>',ph=(f)=>(id,t,ak,...r)=>{const h=f(id,t,ak,...r);return LESSON.audio[ak]?h:h.replace(/<div class="player">[\s\S]*?<\/div>/,PH)};reader=ph(reader);paraReader=ph(paraReader);
  REQ.class=REQ.class.map(fn=>()=>fn().filter(([k])=>!k.startsWith('audio:')||LESSON.audio[k.slice(6)]||!/^audio:(reading\d|pw_)/.test(k)));}
 
+/* ==== FOUNDING PRINCIPLES CHECK (shared) ====
+   A lesson defines const CHECK={codes:[a,b],title,intro,claims:[{date,html,who,cite,link,video:{src|yt,secs,title}}],q:[..],
+   src:{text,pre,who,work,date,cite,link,plain,pic},sq:[..],parts:[{t,a,why,hint}],closed,fair:[..],before?:stepName}.
+   It adds two screens before the last screen (or before the screen named in CHECK.before). a: y lines up, p partly, n doesn't, d founders disagreed. */
+const CKO=[["y","Lines up"],["p","Partly"],["n","Doesn’t line up"],["d","The founders disagreed"]];
+function ckClaim(){
+  const C=CHECK, w=DONE.has('video:check');
+  return `<div class="lab">Founding principles check · 1 of 2</div><h2>${C.title}</h2>${C.intro}
+   ${C.claims.map(c=>{const v=c.video;return `<figure class="ps"><div class="pslab">Modern claim · ${c.date}</div>
+   ${v?`<div class="video"><iframe ${v.yt?'data-vk="check" ':''}src="${v.yt?`https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0&enablejsapi=1`:esc(v.src)}" title="${esc(v.title)}, ${v.secs} seconds" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+   <p style="margin:12px 0 4px"><button class="btn" id="ckseen" data-secs="${v.secs}" ${w?'disabled':''}>${w?'✓ Clip watched':'I watched the whole clip'}</button> <span class="note" id="cknote">${w?'':`This button works after ${v.secs} seconds, the length of the clip.`}</span></p>
+   <details class="deeper" open><summary>${v.label||'Transcript'}</summary><div class="reader">${c.html}</div></details>`:`<div class="reader">${c.html}</div>`}
+   <figcaption>— ${c.who}<p class="cite">${c.cite} <a href="${c.link}" target="_blank" rel="noopener">Source</a></p></figcaption></figure>`}).join('')}
+   <h3>First, what was actually said?</h3><p class="note">We test the claim, not the person or a political party.</p>${quiz(QUIZ.ckq,'ckq')}`;
+}
+function ckVerdict(){
+  const C=CHECK,o=C.src,s=S.check; if(DONE.has('check'))s.i=C.parts.length;
+  const done=s.i>=C.parts.length, cur=C.parts[s.i], lab=k=>CKO.find(x=>x[0]===k)[1];
+  return `<div class="lab">Founding principles check · 2 of 2</div><h2>The verdict</h2>${o.pre||''}${o.pic?pic(...o.pic):''}
+   <figure class="ps"><div class="pslab">Original source · ${o.date}</div>${reader('r-check',o.text,'check')}<figcaption>— ${o.who}, ${o.work}, ${o.date}<p class="cite">${o.cite} <a href="${o.link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>
+   <div class="plainw"><div class="pslab">In plain words</div>${reader('r-check-pw',o.plain,'pw_check')}</div>${o.note||''}
+   ${quiz(QUIZ.cks,'cks')}
+   <h3>Your verdict</h3><p>Here is the claim again, one part at a time. Hold each part up to the founders' words. Does it line up?</p><p class="note">You are judging the match, not whether you like the idea or the speaker.</p>
+   ${C.parts.slice(0,s.i).map(v=>`<div class="outcome"><b>${v.t}</b><br><b style="color:var(--ok)">${lab(v.a)}.</b> ${v.why}</div>`).join('')}
+   ${done?`<div class="canvas" style="margin-top:14px"><b>Case closed:</b> ${C.closed}</div><h3>In fairness</h3><ul>${C.fair.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>Workbook:</b> fill in the Founding principles check line on this lesson's page.</p>`
+   :`<div class="sortq">${cur.t}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${CKO.map(([k,l])=>`<button class="opt" data-ck="${k}">${l}</button>`).join('')}</div><div class="fb" id="ckfb" aria-live="polite"></div>`}`;
+}
+if(typeof CHECK!=='undefined'){
+  S.check={i:0,t0:0};QUIZ.ckq=CHECK.q;QUIZ.cks=CHECK.sq;
+  const at=CHECK.before?STEPS.class.findIndex(x=>x.name===CHECK.before):STEPS.class.length-1;
+  STEPS.class.splice(at,0,{code:CHECK.codes[0],name:'Check a claim',html:ckClaim},{code:CHECK.codes[1],name:'The verdict',html:ckVerdict});
+  REQ.class.splice(at,0,
+   ()=>[...(CHECK.claims.some(c=>c.video)?[['video:check','Watch the clip']]:[]),...QUIZ.ckq.map((q,i)=>['q:ckq-'+i,`Answer question ${i+1}`])],
+   ()=>[['audio:check','Listen to the founders’ words'],['audio:pw_check','Listen to the plain-words version'],...QUIZ.cks.map((q,i)=>['q:cks-'+i,`Answer question ${i+1}`]),['check',CHECK.parts.length===2?'Judge both parts of the claim':'Judge all three parts of the claim']]);
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='ckseen'){markDone('video:check');t.disabled=true;t.textContent='✓ Clip watched';return}
+    if(t.dataset.ck){const s=S.check,v=CHECK.parts[s.i];
+      if(t.dataset.ck===v.a){s.i++;if(s.i>=CHECK.parts.length)markDone('check');else GAME.cheer();const y=scrollY;stopSpeech();render();window.scrollTo({top:y})}
+      else{GAME.miss('ck'+s.i);t.classList.add('wrong');$('ckfb').innerHTML=`<b style="color:var(--red)">Look again.</b> ${v.hint}`}}});
+}
+function wireCheck(){const b=$('ckseen');if(!b||DONE.has('video:check')||UNLOCKED)return;
+  if(!S.check.t0)S.check.t0=Date.now();const left=+b.dataset.secs*1000-(Date.now()-S.check.t0);
+  const on=()=>{if(b.isConnected&&!DONE.has('video:check')){b.disabled=false;$('cknote').textContent=''}};
+  if(left<=0)on();else{b.disabled=true;setTimeout(on,left)}}
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
 const RESETKEYS=['cb-L14-done','cb-L14-unlock','cb-L14'];
@@ -506,7 +555,7 @@ function gate(){
 function render(){
   const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
   $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
-  wireMedia(); gate();
+  wireMedia(); wireCheck(); gate();
   {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
   try{localStorage.setItem('cb-L14',JSON.stringify({step}))}catch(e){}
 }

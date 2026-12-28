@@ -332,6 +332,8 @@ function readCheck(){return `<label class="check"><input type="checkbox" id="rea
 const LESSON = {
   videos: { intro: "", recap: "" },   // Tyler's "Lesson 34 Intro" and "Lesson 34 Recap" YouTube IDs go here (slots show until then; not gated while empty)
   audio: {
+    check: "Lesson-34-check.mp3",      // Christopher: founding principles check
+    pw_check: "Lesson-34-plain-check.mp3",   // Earl: In plain words
     //MISSING intro: "Lesson-34.mp3",                 // Quentin: Lincoln reads the proclamation to his cabinet
     //MISSING art2: "Lesson-34-art2.mp3",             // Christopher: Article II, Section 2
     //MISSING pw_art2: "Lesson-34-plain-art2.mp3",    // Earl: In plain words
@@ -477,6 +479,9 @@ function ONCLICK(t){
     render();return true}
 }
 const BRAINBREAKS=[{after:6,title:"🦃 The pardon nobody objects to",blurb:"Article II gives the president the power to pardon. Every November, presidents use it on a turkey. Here are President Trump's 2026 birds, Feathers and Freedom. (Strictly speaking, it isn't a legal pardon, since turkeys haven't broken any federal law.)",yt:"AnoPLCUp1_4",credit:"USA TODAY, “Trump pardons turkeys ‘Feathers’ and ‘Freedom’ during 2026 Thanksgiving presidential ceremony.” Linked from YouTube; not part of the lesson."}];
+/* FOUNDING-CHECK start: edit founding-checks/checks_data.py and run founding-checks/apply.py, not this block */
+const CHECK={"title": "A pen and a phone", "intro": "<p>In January 2014, Congress was stuck on several bills. The president opened a cabinet meeting by describing another way to get things done.</p>", "claims": [{"date": "January 14, 2014", "video": {"yt": "EnmDqIvQD0s", "secs": 39, "title": "President Obama's cabinet meeting: I've got a pen and a phone", "label": "Key lines"}, "html": "We are not just going to be waiting for legislation in order to make sure that we're providing Americans the kind of help that they need. I've got a pen and I've got a phone, and I can use that pen to sign executive orders and take executive actions and administrative actions that move the ball forward. …", "who": "Barack Obama, president of the United States, at a cabinet meeting", "cite": "Clip from CNN on YouTube. Wording checked against the White House transcript and TV captions.", "link": "https://obamawhitehouse.archives.gov/the-press-office/2014/01/14/remarks-president-cabinet-meeting/"}], "q": [{"q": "What is the pen for?", "o": ["Signing executive orders and taking executive actions", "Signing treaties", "Writing a new constitution", "Signing bills Congress passed"], "a": 0, "why": "The point is to act without waiting for Congress to pass a bill.", "hint": "Look right after “I can use that pen to.”"}], "src": {"pic": ["Lesson-34-img-check-constitution.jpg", "First page of the Constitution with We the People in large script", "The first page of the Constitution, 1787.", "National Archives. Public domain, via Wikimedia Commons."], "date": "1787", "text": "All legislative Powers herein granted shall be vested in a Congress of the United States, which shall consist of a Senate and House of Representatives. … [The President] shall take Care that the Laws be faithfully executed.", "who": "The framers of the Constitution", "work": "United States Constitution, Article I, Section 1, and Article II, Section 3", "cite": "Text from the National Archives. The words in brackets replace “he.”", "link": "https://www.archives.gov/founding-docs/constitution-transcript", "pre": "<p>The Constitution gives these two jobs to two different branches.</p>", "plain": "Congress makes the laws. All of them. The president's job is to make sure those laws get carried out, honestly and fully."}, "sq": [{"q": "Who does the Constitution say can make laws?", "o": ["Congress", "The president", "The Supreme Court", "The cabinet"], "a": 0, "why": "“All legislative Powers” go to Congress. The president carries the laws out.", "hint": "“Legislative” means lawmaking."}], "parts": [{"t": "A president can “sign executive orders” that direct how things get done.", "a": "y", "why": "The president has to see that the laws are carried out, so a president can give orders to the executive branch about how to do it. Presidents have done this since George Washington.", "hint": "Who has the job of carrying out the laws?"}, {"t": "A president doesn't have to be “waiting for legislation.”", "a": "p", "why": "It depends on the action. A president can act right away under laws that already exist. But if something needs a new law, only Congress can make it, and a pen can't take its place.", "hint": "When does a president need Congress, and when not?"}], "closed": "Overall, <b>partly</b>. A president's pen can direct how laws are carried out. It can't write new ones.", "fair": ["Presidents of both parties use executive orders when Congress won't act.", "When a president goes too far, courts can step in. In 1952, the Supreme Court stopped President Harry Truman from taking over the nation's steel mills by executive order.", "Barack Obama is a Democrat."], "codes": ["2CCBBJ", "2CCWZV"]};
+/* FOUNDING-CHECK end */
 const STEPS={class:[
  {code:"2CC4WD",name:"Start",html:()=>`<div class="hero"><div><div class="lab">In class · about 50 minutes</div><p class="big">What can a president do alone, and who helps?</p><p>By the end of class you should be able to tell formal from informal presidential powers, compare treaties with executive agreements, explain executive orders and signing statements, and describe the cabinet, the Executive Office of the President and the line of succession.</p></div><div>${video("intro","Lesson 34 Intro: the president's toolkit (video coming soon)")}</div></div>`},
  {code:"2CCF7K",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
@@ -509,6 +514,50 @@ const REQ={class:[
 {const PH='<div class="player"><span class="note">🎧 Audio recording coming soon. Read along for now.</span></div>',ph=(f)=>(id,t,ak,...r)=>{const h=f(id,t,ak,...r);return LESSON.audio[ak]?h:h.replace(/<div class="player">[\s\S]*?<\/div>/,PH)};reader=ph(reader);paraReader=ph(paraReader);
  REQ.class=REQ.class.map(fn=>()=>fn().filter(([k])=>!k.startsWith('audio:')||LESSON.audio[k.slice(6)]));}
 
+/* ==== FOUNDING PRINCIPLES CHECK (shared) ====
+   A lesson defines const CHECK={codes:[a,b],title,intro,claims:[{date,html,who,cite,link,video:{src|yt,secs,title}}],q:[..],
+   src:{text,pre,who,work,date,cite,link,plain,pic},sq:[..],parts:[{t,a,why,hint}],closed,fair:[..],before?:stepName}.
+   It adds two screens before the last screen (or before the screen named in CHECK.before). a: y lines up, p partly, n doesn't, d founders disagreed. */
+const CKO=[["y","Lines up"],["p","Partly"],["n","Doesn’t line up"],["d","The founders disagreed"]];
+function ckClaim(){
+  const C=CHECK, w=DONE.has('video:check');
+  return `<div class="lab">Founding principles check · 1 of 2</div><h2>${C.title}</h2>${C.intro}
+   ${C.claims.map(c=>{const v=c.video;return `<figure class="ps"><div class="pslab">Modern claim · ${c.date}</div>
+   ${v?`<div class="video"><iframe ${v.yt?'data-vk="check" ':''}src="${v.yt?`https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0&enablejsapi=1`:esc(v.src)}" title="${esc(v.title)}, ${v.secs} seconds" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+   <p style="margin:12px 0 4px"><button class="btn" id="ckseen" data-secs="${v.secs}" ${w?'disabled':''}>${w?'✓ Clip watched':'I watched the whole clip'}</button> <span class="note" id="cknote">${w?'':`This button works after ${v.secs} seconds, the length of the clip.`}</span></p>
+   <details class="deeper" open><summary>${v.label||'Transcript'}</summary><div class="reader">${c.html}</div></details>`:`<div class="reader">${c.html}</div>`}
+   <figcaption>— ${c.who}<p class="cite">${c.cite} <a href="${c.link}" target="_blank" rel="noopener">Source</a></p></figcaption></figure>`}).join('')}
+   <h3>First, what was actually said?</h3><p class="note">We test the claim, not the person or a political party.</p>${quiz(QUIZ.ckq,'ckq')}`;
+}
+function ckVerdict(){
+  const C=CHECK,o=C.src,s=S.check; if(DONE.has('check'))s.i=C.parts.length;
+  const done=s.i>=C.parts.length, cur=C.parts[s.i], lab=k=>CKO.find(x=>x[0]===k)[1];
+  return `<div class="lab">Founding principles check · 2 of 2</div><h2>The verdict</h2>${o.pre||''}${o.pic?pic(...o.pic):''}
+   <figure class="ps"><div class="pslab">Original source · ${o.date}</div>${reader('r-check',o.text,'check')}<figcaption>— ${o.who}, ${o.work}, ${o.date}<p class="cite">${o.cite} <a href="${o.link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>
+   <div class="plainw"><div class="pslab">In plain words</div>${reader('r-check-pw',o.plain,'pw_check')}</div>${o.note||''}
+   ${quiz(QUIZ.cks,'cks')}
+   <h3>Your verdict</h3><p>Here is the claim again, one part at a time. Hold each part up to the founders' words. Does it line up?</p><p class="note">You are judging the match, not whether you like the idea or the speaker.</p>
+   ${C.parts.slice(0,s.i).map(v=>`<div class="outcome"><b>${v.t}</b><br><b style="color:var(--ok)">${lab(v.a)}.</b> ${v.why}</div>`).join('')}
+   ${done?`<div class="canvas" style="margin-top:14px"><b>Case closed:</b> ${C.closed}</div><h3>In fairness</h3><ul>${C.fair.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>Workbook:</b> fill in the Founding principles check line on this lesson's page.</p>`
+   :`<div class="sortq">${cur.t}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${CKO.map(([k,l])=>`<button class="opt" data-ck="${k}">${l}</button>`).join('')}</div><div class="fb" id="ckfb" aria-live="polite"></div>`}`;
+}
+if(typeof CHECK!=='undefined'){
+  S.check={i:0,t0:0};QUIZ.ckq=CHECK.q;QUIZ.cks=CHECK.sq;
+  const at=CHECK.before?STEPS.class.findIndex(x=>x.name===CHECK.before):STEPS.class.length-1;
+  STEPS.class.splice(at,0,{code:CHECK.codes[0],name:'Check a claim',html:ckClaim},{code:CHECK.codes[1],name:'The verdict',html:ckVerdict});
+  REQ.class.splice(at,0,
+   ()=>[...(CHECK.claims.some(c=>c.video)?[['video:check','Watch the clip']]:[]),...QUIZ.ckq.map((q,i)=>['q:ckq-'+i,`Answer question ${i+1}`])],
+   ()=>[['audio:check','Listen to the founders’ words'],['audio:pw_check','Listen to the plain-words version'],...QUIZ.cks.map((q,i)=>['q:cks-'+i,`Answer question ${i+1}`]),['check',CHECK.parts.length===2?'Judge both parts of the claim':'Judge all three parts of the claim']]);
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='ckseen'){markDone('video:check');t.disabled=true;t.textContent='✓ Clip watched';return}
+    if(t.dataset.ck){const s=S.check,v=CHECK.parts[s.i];
+      if(t.dataset.ck===v.a){s.i++;if(s.i>=CHECK.parts.length)markDone('check');else GAME.cheer();const y=scrollY;stopSpeech();render();window.scrollTo({top:y})}
+      else{GAME.miss('ck'+s.i);t.classList.add('wrong');$('ckfb').innerHTML=`<b style="color:var(--red)">Look again.</b> ${v.hint}`}}});
+}
+function wireCheck(){const b=$('ckseen');if(!b||DONE.has('video:check')||UNLOCKED)return;
+  if(!S.check.t0)S.check.t0=Date.now();const left=+b.dataset.secs*1000-(Date.now()-S.check.t0);
+  const on=()=>{if(b.isConnected&&!DONE.has('video:check')){b.disabled=false;$('cknote').textContent=''}};
+  if(left<=0)on();else{b.disabled=true;setTimeout(on,left)}}
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
 const RESETKEYS=['cb-L34-done','cb-L34-unlock','cb-L34'];
@@ -537,7 +586,7 @@ function gate(){
 function render(){
   const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
   $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
-  wireMedia(); gate();
+  wireMedia(); wireCheck(); gate();
   {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
   try{localStorage.setItem('cb-L34',JSON.stringify({step}))}catch(e){}
 }

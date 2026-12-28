@@ -333,6 +333,8 @@ const BRAINBREAKS=[{after:4,title:"The first ten amendments (1940)",blurb:"A 194
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 12 Intro" and "Lesson 12 Recap" YouTube IDs
   audio: {
+    check: "Lesson-12-check.mp3",      // Christopher: founding principles check
+    pw_check: "Lesson-12-plain-check.mp3",   // Earl: In plain words
     intro: "Lesson-12.mp3",      //            Quentin: rights and responsibilities
     jfk: "Lesson-12-jfk.mp4", // ORIGINAL VIDEO: JFK inaugural, "ask not" passage (31 s), cut from Tyler's USG-17-MI_WR.mp4
     reading1: "Lesson-12-reading-1.mp3",   //  Hope: main reading, part 1
@@ -402,6 +404,9 @@ const KEYTERMS=[
  ["due process","fair procedures before the government takes life, liberty, or property"],
  ["civil cases","lawsuits over money or property, not crimes"],
  ["Selective Service","the system young men must register with at 18 in case of a draft"]];
+/* FOUNDING-CHECK start: edit founding-checks/checks_data.py and run founding-checks/apply.py, not this block */
+const CHECK={"title": "Where does free speech come from?", "before": "Citizen Portfolio", "intro": "<p>In September 2025, after the activist Charlie Kirk was killed, some officials talked about punishing “hate speech.” A talk show host warned against it.</p>", "claims": [{"date": "September 2025", "html": "A human being with a soul, a free man, has a right to say what he believes. Not to hurt other people, but to express his views.", "who": "Tucker Carlson, host of <i>The Tucker Carlson Show</i>", "cite": "Quoted by Mediaite.", "link": "https://www.mediaite.com/media/tv/tucker-carlson-warns-charlie-kirk-murder-could-be-used-by-bad-actors-to-push-hate-speech-laws"}], "q": [{"q": "According to this quote, who has the right to speak?", "o": ["Only citizens over 18", "A free human being, simply for being one", "Only people on television", "Only people the government approves"], "a": 1, "why": "The quote ties the right to being a free human being, not to a law.", "hint": "Look at who “has a right” in the first sentence."}], "src": {"pic": ["Lesson-12-img-check-billofrights.jpg", "The Bill of Rights on parchment", "The Bill of Rights as Congress sent it to the states in 1789.", "National Archives. Public domain, via Wikimedia Commons."], "date": "1791", "text": "Congress shall make no law respecting an establishment of religion, or prohibiting the free exercise thereof; or abridging the freedom of speech, or of the press; or the right of the people peaceably to assemble, and to petition the Government for a redress of grievances.", "who": "The First Congress", "work": "First Amendment to the United States Constitution", "cite": "Text from the National Archives.", "link": "https://www.archives.gov/founding-docs/bill-of-rights-transcript", "pre": "<p>Now read the First Amendment closely, and notice who it is talking to.</p>", "plain": "This one gives Congress an order. Don't set up an official religion or stop folks from practicing theirs. Don't take away free speech or a free press. And don't stop people from gathering peacefully or asking the government to fix what's wrong."}, "sq": [{"q": "Who is the First Amendment telling what not to do?", "o": ["Churches", "Congress", "Voters", "Newspapers"], "a": 1, "why": "It doesn't hand out free speech. It says Congress may not take it away.", "hint": "Read the first word."}], "parts": [{"t": "A free person “has a right to say what he believes.”", "a": "y", "why": "The First Amendment calls it “the freedom of speech,” as something people already have. In 1792, James Madison wrote that a person “has a property in his opinions and the free communication of them.”", "hint": "Does the amendment protect this freedom or ban it?"}, {"t": "The right belongs to people already, so government doesn't get to hand it out. (the claim in plain words)", "a": "y", "why": "The amendment never says “Congress grants.” It says “Congress shall make no law … abridging,” which means Congress can't shrink a freedom that is already there.", "hint": "Can you “abridge,” or cut back, something people don't already have?"}, {"t": "The right is “not to hurt other people, but to express his views.”", "a": "p", "why": "The amendment lists no exceptions. But from the start, the law could punish some harmful words, such as lies that ruin a person's reputation, and today it doesn't protect true threats. Words that only offend people are protected.", "hint": "Does the amendment's text list this limit? Could the law punish any harmful words anyway?"}], "closed": "Overall, <b>it lines up</b>. The founders treated free speech as a right people already have, and wrote the First Amendment to protect it.", "fair": ["The host was criticizing officials from the same side of politics. One of them, Attorney General Pam Bondi, later said that only threats of violence were meant.", "Tucker Carlson is a conservative commentator and doesn't hold public office."], "codes": ["0FCGVY", "0FCFRW"]};
+/* FOUNDING-CHECK end */
 const STEPS={class:[
  {code:"0FCS3B",name:"Start",html:()=>`<div class="hero"><div><div class="lab">Today's big question</div><p class="big">What does the government owe you, and what do you owe in return?</p><p>By the end of class you should be able to explain the Bill of Rights in plain words and tell a required responsibility from a voluntary one.</p></div><div>${video("intro","Lesson 12 Intro: rights and responsibilities")}</div></div>`},
  {code:"0FC7HQ",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
@@ -430,6 +435,50 @@ const REQ={class:[
  ()=>LESSON.videos.recap?[['video:recap','Watch the recap video to the end']]:[]
 ]};
 
+/* ==== FOUNDING PRINCIPLES CHECK (shared) ====
+   A lesson defines const CHECK={codes:[a,b],title,intro,claims:[{date,html,who,cite,link,video:{src|yt,secs,title}}],q:[..],
+   src:{text,pre,who,work,date,cite,link,plain,pic},sq:[..],parts:[{t,a,why,hint}],closed,fair:[..],before?:stepName}.
+   It adds two screens before the last screen (or before the screen named in CHECK.before). a: y lines up, p partly, n doesn't, d founders disagreed. */
+const CKO=[["y","Lines up"],["p","Partly"],["n","Doesn’t line up"],["d","The founders disagreed"]];
+function ckClaim(){
+  const C=CHECK, w=DONE.has('video:check');
+  return `<div class="lab">Founding principles check · 1 of 2</div><h2>${C.title}</h2>${C.intro}
+   ${C.claims.map(c=>{const v=c.video;return `<figure class="ps"><div class="pslab">Modern claim · ${c.date}</div>
+   ${v?`<div class="video"><iframe ${v.yt?'data-vk="check" ':''}src="${v.yt?`https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0&enablejsapi=1`:esc(v.src)}" title="${esc(v.title)}, ${v.secs} seconds" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+   <p style="margin:12px 0 4px"><button class="btn" id="ckseen" data-secs="${v.secs}" ${w?'disabled':''}>${w?'✓ Clip watched':'I watched the whole clip'}</button> <span class="note" id="cknote">${w?'':`This button works after ${v.secs} seconds, the length of the clip.`}</span></p>
+   <details class="deeper" open><summary>${v.label||'Transcript'}</summary><div class="reader">${c.html}</div></details>`:`<div class="reader">${c.html}</div>`}
+   <figcaption>— ${c.who}<p class="cite">${c.cite} <a href="${c.link}" target="_blank" rel="noopener">Source</a></p></figcaption></figure>`}).join('')}
+   <h3>First, what was actually said?</h3><p class="note">We test the claim, not the person or a political party.</p>${quiz(QUIZ.ckq,'ckq')}`;
+}
+function ckVerdict(){
+  const C=CHECK,o=C.src,s=S.check; if(DONE.has('check'))s.i=C.parts.length;
+  const done=s.i>=C.parts.length, cur=C.parts[s.i], lab=k=>CKO.find(x=>x[0]===k)[1];
+  return `<div class="lab">Founding principles check · 2 of 2</div><h2>The verdict</h2>${o.pre||''}${o.pic?pic(...o.pic):''}
+   <figure class="ps"><div class="pslab">Original source · ${o.date}</div>${reader('r-check',o.text,'check')}<figcaption>— ${o.who}, ${o.work}, ${o.date}<p class="cite">${o.cite} <a href="${o.link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>
+   <div class="plainw"><div class="pslab">In plain words</div>${reader('r-check-pw',o.plain,'pw_check')}</div>${o.note||''}
+   ${quiz(QUIZ.cks,'cks')}
+   <h3>Your verdict</h3><p>Here is the claim again, one part at a time. Hold each part up to the founders' words. Does it line up?</p><p class="note">You are judging the match, not whether you like the idea or the speaker.</p>
+   ${C.parts.slice(0,s.i).map(v=>`<div class="outcome"><b>${v.t}</b><br><b style="color:var(--ok)">${lab(v.a)}.</b> ${v.why}</div>`).join('')}
+   ${done?`<div class="canvas" style="margin-top:14px"><b>Case closed:</b> ${C.closed}</div><h3>In fairness</h3><ul>${C.fair.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>Workbook:</b> fill in the Founding principles check line on this lesson's page.</p>`
+   :`<div class="sortq">${cur.t}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${CKO.map(([k,l])=>`<button class="opt" data-ck="${k}">${l}</button>`).join('')}</div><div class="fb" id="ckfb" aria-live="polite"></div>`}`;
+}
+if(typeof CHECK!=='undefined'){
+  S.check={i:0,t0:0};QUIZ.ckq=CHECK.q;QUIZ.cks=CHECK.sq;
+  const at=CHECK.before?STEPS.class.findIndex(x=>x.name===CHECK.before):STEPS.class.length-1;
+  STEPS.class.splice(at,0,{code:CHECK.codes[0],name:'Check a claim',html:ckClaim},{code:CHECK.codes[1],name:'The verdict',html:ckVerdict});
+  REQ.class.splice(at,0,
+   ()=>[...(CHECK.claims.some(c=>c.video)?[['video:check','Watch the clip']]:[]),...QUIZ.ckq.map((q,i)=>['q:ckq-'+i,`Answer question ${i+1}`])],
+   ()=>[['audio:check','Listen to the founders’ words'],['audio:pw_check','Listen to the plain-words version'],...QUIZ.cks.map((q,i)=>['q:cks-'+i,`Answer question ${i+1}`]),['check',CHECK.parts.length===2?'Judge both parts of the claim':'Judge all three parts of the claim']]);
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='ckseen'){markDone('video:check');t.disabled=true;t.textContent='✓ Clip watched';return}
+    if(t.dataset.ck){const s=S.check,v=CHECK.parts[s.i];
+      if(t.dataset.ck===v.a){s.i++;if(s.i>=CHECK.parts.length)markDone('check');else GAME.cheer();const y=scrollY;stopSpeech();render();window.scrollTo({top:y})}
+      else{GAME.miss('ck'+s.i);t.classList.add('wrong');$('ckfb').innerHTML=`<b style="color:var(--red)">Look again.</b> ${v.hint}`}}});
+}
+function wireCheck(){const b=$('ckseen');if(!b||DONE.has('video:check')||UNLOCKED)return;
+  if(!S.check.t0)S.check.t0=Date.now();const left=+b.dataset.secs*1000-(Date.now()-S.check.t0);
+  const on=()=>{if(b.isConnected&&!DONE.has('video:check')){b.disabled=false;$('cknote').textContent=''}};
+  if(left<=0)on();else{b.disabled=true;setTimeout(on,left)}}
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
 const RESETKEYS=['cb-L12-done','cb-L12-unlock','cb-L12'];
@@ -458,7 +507,7 @@ function gate(){
 function render(){
   const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
   $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
-  wireMedia(); gate();
+  wireMedia(); wireCheck(); gate();
   {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
   try{localStorage.setItem('cb-L12',JSON.stringify({step}))}catch(e){}
 }
