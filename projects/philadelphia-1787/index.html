@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philadelphia 1787</title>
+<meta name="claude:search" content="A playable classroom game of the 1787 Constitutional Convention. Students sign in with a name and PIN, draw a state, open secret orders, form blocs, vote state by state through twelve steps, sign or refuse the Constitution and build a newspaper front page. It looks like the green-tabled Assembly Room with parchment source quotes, a live delegate sidebar, messages and announcements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1e8,#101a16);--paper:light-dark(#ffffff,#17241f);--ink:light-dark(#18221d,#ecefe9);--soft:light-dark(#5b665f,#a8b4ad);
+--baize:light-dark(#24503c,#1b3d2e);--baize2:light-dark(#3f7a5c,#5aa07c);--wax:light-dark(#a3242b,#ff6f6f);--line:light-dark(#ddd6c4,#2c3a33);
+--parch:light-dark(#f5e9c8,#2e2a1c);--parchink:light-dark(#3b2c12,#efe2c0);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e3f4ea,#173326);--nobg:light-dark(#fbe6e8,#3a1c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+h3{font:700 18px "Libre Franklin",sans-serif;margin:18px 0 8px}
+button,.lab,.note,select,input,textarea,small,.tabs,.chip{font-family:"Libre Franklin",system-ui,sans-serif}
+p{margin:0 0 12px;max-width:70ch}
+img{max-width:100%;display:block}
+.top{background:var(--baize);color:#fff;padding:18px max(3vw,16px) 16px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.top .meta{font:600 14px "Libre Franklin",sans-serif;opacity:.85}
+.top .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.top .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.chipme{font:600 14px "Libre Franklin",sans-serif;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px}
+#ann{position:sticky;top:0;z-index:40;background:var(--wax);color:#fff;padding:12px max(3vw,16px);display:flex;justify-content:space-between;gap:12px;align-items:center;font:600 16px "Libre Franklin",sans-serif;animation:drop .35s ease-out}
+#ann[hidden]{display:none}#ann .from{opacity:.8;margin-right:8px}#ann button{all:unset;cursor:pointer;font-size:24px;padding:0 8px}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:none}}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:22px;max-width:1500px;margin:0 auto;padding:22px max(2vw,12px) 60px}
+#rail{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:2px}
+#rail button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:10px;color:var(--soft);font:500 14px/1.25 "Libre Franklin",sans-serif}
+#rail button b{display:block;font-weight:700}#rail button small{font-size:13px;opacity:.8}
+#rail .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;font-weight:700}
+#rail button.done .n{background:var(--baize2);border-color:var(--baize2);color:#fff}
+#rail button.on{background:var(--paper);color:var(--ink)}#rail button.on .n{border-color:var(--wax);color:var(--wax)}
+#rail button[disabled]{opacity:.4;cursor:not-allowed}#rail button:focus-visible{outline:3px solid var(--wax)}
+#stage{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px) clamp(16px,3vw,34px) 52px;min-height:560px;scroll-margin-top:12px}
+.sthead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.dots{display:flex;gap:6px}.dots span{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots .past{background:var(--baize2)}.dots .on{background:var(--wax)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+.scode{position:absolute;right:14px;bottom:10px;font:700 13px "Libre Franklin",monospace;letter-spacing:.08em;color:var(--soft)}
+.btn{font:700 16px "Libre Franklin",sans-serif;border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer;border:2px solid var(--baize);background:var(--baize);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{font-size:14px;padding:7px 12px;min-height:38px}.btn.big{font-size:18px;padding:14px 26px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.tile:focus-visible,.flip:focus-visible,.thumb:focus-visible{outline:3px solid var(--wax);outline-offset:2px}
+.lab{display:block;font-size:14px;font-weight:700;color:var(--wax);margin:10px 0 6px}
+.note{font-size:15px;color:var(--soft)}
+.vid{margin:0 0 18px}.vid video{width:100%;border-radius:14px;background:#000}.vid.slot{aspect-ratio:16/9;max-height:360px;border-radius:14px;background:var(--baize);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;padding:20px;font-family:"Libre Franklin",sans-serif}.vid.slot b{font-size:20px}.vid.slot span{max-width:52ch;opacity:.85;font-size:15px}
+.say{font-size:clamp(18px,2vw,20px);line-height:1.5}
+.spk{display:inline-block;font:700 12px "Libre Franklin",sans-serif;background:var(--baize);color:#fff;border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.between{justify-content:space-between}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:start;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fig{margin:0 0 14px}.fig img{border-radius:12px;width:100%}.fig.small img{max-height:340px;width:auto;max-width:100%}
+.fig figcaption{font:14px/1.4 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}.cr{opacity:.85;font-size:13px}
+.src{background:var(--parch);color:var(--parchink);border-radius:6px;padding:16px 18px;margin:14px 0;box-shadow:inset 0 0 0 1px rgba(120,90,30,.25),inset 0 0 30px rgba(150,110,40,.18)}
+.src.withimg{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}.src.withimg img{border-radius:6px;width:96px}
+.srclab{font:700 13px "Libre Franklin",sans-serif;color:#8a5a12}
+.src blockquote{margin:6px 0 8px;font:italic 19px/1.5 "IM Fell English",Georgia,serif}
+.srcby{font:13px "Libre Franklin",sans-serif;opacity:.85}
+.parch{background:var(--parch);color:var(--parchink);border-radius:6px;padding:18px 20px;margin:12px 0;box-shadow:inset 0 0 0 1px rgba(120,90,30,.25)}
+.parch.small{font-size:15px}.pre-t{font:19px/1.6 "IM Fell English",Georgia,serif}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.opt{text-align:left;cursor:pointer;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-left:6px solid var(--bc,var(--line));border-radius:12px;padding:12px 14px;min-height:56px;font:500 15px "Libre Franklin",sans-serif}
+.opt b{display:block;font-size:16px}.opt span{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.opt.on{border-color:var(--wax);background:color-mix(in srgb,var(--wax) 9%,var(--paper))}
+.chip{cursor:pointer;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;min-height:40px}
+.chip.on{background:var(--baize);border-color:var(--baize);color:#fff}.chip.ok{background:var(--okbg);border-color:var(--ok)}.chip.no{background:var(--nobg);border-color:var(--wax)}
+textarea,input,select{font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:22px;height:22px}input[type=range]{width:180px}
+.tally{margin:12px 0}.bar{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 30px;gap:10px;align-items:center;margin:6px 0;font:600 14px "Libre Franklin",sans-serif}
+.bt{height:16px;background:var(--line);border-radius:8px;overflow:hidden}.bt i{display:block;height:100%;background:var(--baize2);transition:width .3s}
+.bar.me .bl{color:var(--wax)}
+.real{background:var(--bg);border-left:4px solid var(--baize2);border-radius:6px;padding:10px 14px;font-size:16px}
+.plan{width:100%;height:auto;display:block;margin:10px 0}
+.plan .room{fill:light-dark(#e9e6dd,#1d2925);stroke:var(--line);stroke-width:3}
+.plan .dais{fill:var(--wax)}
+.plan .tb rect{fill:var(--baize);stroke:#0f2a1f;stroke-width:2}.plan .tb.npc rect{fill:light-dark(#7d9a8a,#3b5246)}
+.plan .tb.mine rect{stroke:#f2c14e;stroke-width:6}
+.plan .t-empty{fill:none;stroke:var(--soft);stroke-dasharray:8 6;stroke-width:2}
+.plan text{text-anchor:middle;font-family:"Libre Franklin",sans-serif}
+.plan .t-ab{font-size:24px;font-weight:800;fill:#fff}.plan .t-ab.small{font-size:16px}
+.plan .t-nm{font-size:13px;fill:#fff}.plan .t-nm.light{fill:#fff}.plan>.t-nm{fill:var(--soft)}
+.plan .t-tag{font-size:14px;font-weight:700;fill:#ffe9a8}
+.plan g:has(.t-empty) text{fill:var(--soft)}
+.deck{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.mini{font:800 15px "Libre Franklin",sans-serif;padding:10px 12px;border-radius:8px;background:var(--bg);border:2px solid var(--line)}.mini.hot{background:var(--wax);color:#fff;border-color:var(--wax)}
+.statecard{display:flex;gap:18px;align-items:center;background:var(--bg);border-radius:14px;padding:16px;margin-top:14px}
+.seal{flex:none;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d24a4f,var(--wax) 60%,#6e1419);color:#fff;display:grid;place-items:center;font:800 26px "Libre Franklin",sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
+.flip{cursor:pointer;min-height:140px;border-radius:14px;border:2px solid var(--line);background:var(--baize);color:#fff;font:700 18px "Libre Franklin",sans-serif;padding:14px;display:grid;place-items:center;text-align:center}
+.flip .bk{display:none;font:500 15px/1.45 "Libre Franklin",sans-serif}.flip.open{background:var(--bg);color:var(--ink)}.flip.open .fr{display:none}.flip.open .bk{display:block}
+.wax{cursor:pointer;display:block;margin:22px auto;width:150px;height:150px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#d24a4f,var(--wax) 60%,#6e1419);color:#fff;font:800 16px "Libre Franklin",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.letter{background:var(--parch);color:var(--parchink);padding:22px 24px;border-radius:6px;font-family:"IM Fell English",Georgia,serif;font-size:19px}
+.goal{border-left:4px solid var(--baize2);padding:6px 12px;margin:8px 0;background:rgba(255,255,255,.06)}
+.goal.sens{border-color:var(--soft);opacity:.9}.goal span{display:block;font:13px "Libre Franklin",sans-serif;color:var(--soft)}
+.goal.met{border-color:var(--ok)}.goal.miss{border-color:var(--wax)}
+.rank{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.rank li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.rank li.moved{border-color:var(--wax);animation:pop .4s ease-out}@keyframes pop{from{background:color-mix(in srgb,var(--wax) 18%,var(--bg))}}
+.rn{width:32px;height:32px;border-radius:50%;background:var(--baize);color:#fff;display:grid;place-items:center;font:800 15px "Libre Franklin",sans-serif}
+.rt b{display:block;font:700 16px "Libre Franklin",sans-serif}.rt small{display:block;color:var(--soft);font-size:14px}
+.mv{display:flex;gap:6px}.mv .chip{width:44px;height:44px;padding:0;font-size:18px}.mv .chip:disabled{opacity:.3;cursor:default}
+.posts{margin-top:10px}.post{background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}.post .st{font:700 12px "Libre Franklin",sans-serif;color:var(--wax)}
+.side.mineb{box-shadow:0 0 0 3px var(--bc)}.side ul{margin:6px 0 10px;padding-left:20px}.side{border-left:6px solid var(--bc);background:var(--bg);border-radius:10px;padding:12px 16px}
+.meters{display:grid;gap:8px;margin:12px 0}.meters>div{display:grid;grid-template-columns:120px minmax(0,1fr) 80px;gap:10px;align-items:center;font:700 14px "Libre Franklin",sans-serif}
+.m{height:18px;background:var(--line);border-radius:9px;overflow:hidden}.m i{display:block;height:100%;width:0;background:var(--wax);transition:width .3s}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.pool,.zone{border-radius:14px;padding:12px;min-height:180px;display:flex;flex-direction:column;gap:8px}
+.pool{background:var(--bg)}.zone{background:var(--baize);color:#fff}.zl{font:700 15px "Libre Franklin",sans-serif;margin-bottom:4px}.zi{display:flex;flex-direction:column;gap:8px}
+.tile{cursor:pointer;text-align:left;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:600 15px "Libre Franklin",sans-serif;min-height:44px}
+.tile.on{border-color:var(--wax)}.tile.ok{background:var(--okbg);border-color:var(--ok)}.tile.no{background:var(--nobg);border-color:var(--wax)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:14px}.match>div{display:flex;flex-direction:column;gap:8px}
+.bp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.blueprint{position:sticky;top:12px;background:#1f4f7a;color:#e8f2ff;border-radius:10px;padding:18px;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;font-family:"Libre Franklin",sans-serif}
+.bph{font-weight:800;font-size:17px}.bpl{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(255,255,255,.4);padding:8px 0}.bpl b{text-align:right}
+.q{font:700 16px "Libre Franklin",sans-serif;margin:12px 0 0}
+.debrief{background:var(--bg);border-radius:12px;padding:6px 18px 12px;margin-top:14px}
+.props{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.sigcount{font:700 16px "Libre Franklin",sans-serif;margin:14px 0}.sigcount b{font:400 64px/1 "IM Fell English",serif;color:var(--wax);display:block}.sigcount span{font-weight:500;color:var(--soft)}
+.sigs{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0}.sig{font:italic 26px "IM Fell English",serif}.sig small{font:11px "Libre Franklin",sans-serif;margin-left:4px;opacity:.7}
+.tmap{width:min(100%,380px);display:block;margin:10px auto}.tm{fill:var(--line);stroke:var(--paper);stroke-width:3;transition:fill .3s}.tm.yes{fill:var(--ok)}.tm.no{fill:var(--wax)}.tm.div{fill:#c59b2a}.tm.ri{fill:none;stroke:var(--soft);stroke-dasharray:6 5}
+.tmap text{text-anchor:middle;font:800 20px "Libre Franklin",sans-serif;fill:var(--ink)}
+.rlist{font:15px "Libre Franklin",sans-serif;padding-left:22px}.rlist .no{color:var(--wax)}.nine{display:block;font-weight:800;color:var(--ok)}
+.badge{background:#f2c14e;color:#3a2a00;border-radius:999px;padding:6px 12px;font:700 13px "Libre Franklin",sans-serif}
+.gazette{background:#f7f1e1;color:#1c160a;padding:26px;border-radius:4px;margin:16px 0;position:relative;box-shadow:0 6px 24px rgba(0,0,0,.18);font-family:"IM Fell English",Georgia,serif}
+.gz-mast{text-align:center;font-size:clamp(30px,5vw,54px);border-bottom:3px double #1c160a;padding-bottom:6px}
+.gz-sub{text-align:center;font:600 13px "Libre Franklin",sans-serif;border-bottom:1px solid #1c160a;padding:6px 0;margin-bottom:14px}
+.gz-h{text-align:center;font-size:clamp(24px,3.4vw,38px);margin:6px 0 16px}
+.gz-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;font-size:18px}.gz-body figcaption{font:12px "Libre Franklin",sans-serif;margin-top:4px}
+.gz-sig{font-style:italic;font-size:22px;border-top:1px solid #1c160a;padding-top:8px}.gz-by{font:13px "Libre Franklin",sans-serif}
+.gz-code{position:absolute;right:10px;bottom:6px;font:700 12px "Libre Franklin",sans-serif;letter-spacing:.08em}
+.thumb{cursor:pointer;padding:0;border:3px solid var(--line);border-radius:8px;background:none;width:96px;height:72px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.thumb.on{border-color:var(--wax)}
+#side{position:sticky;top:12px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px;max-height:calc(100vh - 24px);overflow:auto}
+.tabs{display:flex;gap:4px;margin-bottom:10px}.tabs button{flex:1;white-space:nowrap;font-size:13px!important;cursor:pointer;background:none;border:0;border-bottom:3px solid transparent;padding:8px 4px;font:700 14px "Libre Franklin",sans-serif;color:var(--soft);min-height:40px}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--wax)}
+.badge-n{background:var(--wax);color:#fff;border-radius:999px;padding:1px 7px;font-size:12px}
+.plist{list-style:none;padding:0;margin:0}.plist li{display:flex;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line);font:14px/1.3 "Libre Franklin",sans-serif}.plist li.me{background:color-mix(in srgb,var(--wax) 8%,transparent);border-radius:8px}
+.av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--baize);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
+.plist small{color:var(--soft)}.dot{margin-left:auto;flex:none;width:12px;height:12px;border-radius:50%}
+.msgs{max-height:320px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.msg{background:var(--bg);border-radius:12px;padding:7px 11px;font:14px/1.4 "Libre Franklin",sans-serif;max-width:92%;align-self:flex-start}.msg small{display:block;color:var(--soft);font-size:12px}.msg.out{align-self:flex-end;background:color-mix(in srgb,var(--baize2) 22%,var(--paper))}
+.inbox{display:flex;flex-direction:column}.conv{all:unset;cursor:pointer;display:block;padding:9px 6px;border-bottom:1px solid var(--line);font:14px/1.35 "Libre Franklin",sans-serif}.conv:hover{background:var(--bg)}.conv:focus-visible{outline:3px solid var(--wax)}.conv .cn{display:flex;justify-content:space-between;gap:8px}.conv small{display:block;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.conv.new b{color:var(--wax)}.ch{margin:6px 0 8px}
+.compose input{flex:1;width:auto}.compose .chip{font-size:13px;padding:5px 10px;min-height:36px;text-align:left}
+.feed{list-style:none;padding:0;margin:0;font:14px/1.4 "Libre Franklin",sans-serif}.feed li{padding:8px 0;border-bottom:1px solid var(--line)}.feed small{display:block;color:var(--soft)}.feed li.ann{color:var(--wax);font-weight:700}
+.dlg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+.dlg .box{background:var(--paper);color:var(--ink);border-radius:18px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:22px}.dlg.wide .box{max-width:1300px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.mlog{max-height:220px;overflow:auto;font:14px "Libre Franklin",sans-serif}.mlog .hid{opacity:.45;text-decoration:line-through}
+.proj{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:20px}
+.si{max-width:1000px;margin:30px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.err{color:var(--wax);font:700 15px "Libre Franklin",sans-serif;min-height:1em}
+.live .planwrap{margin-bottom:6px}
+.rise{background:var(--bg);border-radius:14px;padding:14px 18px;border-left:6px solid var(--wax)}.rise .q.big{font:700 clamp(18px,2vw,21px)/1.3 "Libre Franklin",sans-serif;margin:2px 0 6px}
+.sfeed{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.speech{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.speech.mine{border-color:var(--wax)}
+#stage .speech{background:var(--bg)}
+.sp-h{display:flex;gap:10px;align-items:center;font:14px/1.3 "Libre Franklin",sans-serif}.sp-h small{color:var(--soft)}
+.pos{display:inline-block;margin-left:6px;background:var(--baize);color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.why{font:italic 18px/1.4 "IM Fell English",Georgia,serif;margin:8px 0 6px}
+.sp-a .chip{min-height:34px;padding:4px 11px;font-size:13px}.rx.on{background:var(--baize);border-color:var(--baize);color:#fff}.rx.no.on{background:var(--wax);border-color:var(--wax)}
+.reply{margin:6px 0 0 18px;padding:6px 10px;border-left:3px solid var(--line);font:14px/1.4 "Libre Franklin",sans-serif}.reply small{color:var(--wax);font-weight:700}
+.ansbox{display:flex;gap:8px;margin-top:8px}.ansbox[hidden]{display:none}.ansbox input{flex:1}
+.ftop,.ftabs{margin:4px 0 8px}.ftabs .chip{min-height:32px;padding:3px 10px;font-size:12px}.inf{background:var(--wax);color:#fff}
+.note-q{margin:10px 0;padding:8px 14px;border-left:4px solid var(--baize2);font:italic 17px/1.4 "IM Fell English",Georgia,serif}.note-q small{display:block;font:12px "Libre Franklin",sans-serif;color:var(--soft);font-style:normal;margin-top:4px}
+.ourc{font-size:15px}.ourc .pre-t{font-size:16px}.sigl{font:italic 18px "IM Fell English",serif}
+.lead{font:15px "Libre Franklin",sans-serif;padding-left:22px}.lead .me{color:var(--wax)}
+.ourwrap{margin-top:16px}
+.seals{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:14px 0}
+.sealc{background:var(--bg);border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;font-family:"Libre Franklin",sans-serif;opacity:.75}
+.sealc.got{opacity:1;background:var(--parch);color:var(--parchink)}.sealc small{font-size:13px;color:var(--soft)}.sealc.got small{color:inherit;opacity:.8}
+.wx{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line);color:var(--soft)}.sealc.got .wx{background:radial-gradient(circle at 35% 30%,#d24a4f,var(--wax) 60%,#6e1419);color:#fff;font-size:24px}
+.sealc code{font:800 17px "Libre Franklin",monospace;letter-spacing:.06em;background:#fff;color:#3b2c12;border-radius:6px;padding:3px 8px}.lk{font-size:13px;color:var(--soft)}
+.sc{background:var(--baize);color:#fff}.codes{display:grid;grid-template-columns:1fr 1fr;gap:6px;font:14px "Libre Franklin",sans-serif}
+.closedbar{background:var(--nobg);color:var(--ink);border-left:5px solid var(--wax);border-radius:10px;padding:10px 14px;margin-bottom:12px;font:600 15px "Libre Franklin",sans-serif}
+#rail .st-closed small{color:var(--wax)}#rail .st-locked .n{font-size:12px}
+.rule{background:var(--parch);color:var(--parchink);border-radius:8px;padding:12px 16px;margin:12px 0}
+.tl{border-collapse:collapse;width:100%;font:14px "Libre Franklin",sans-serif}.tl th,.tl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}.tl th{color:var(--wax)}
+.scroll{overflow-x:auto}.sch{display:grid;grid-template-columns:1fr 1fr;gap:6px;font:13px "Libre Franklin",sans-serif}.sch input{padding:4px 6px;font-size:14px}
+.wbnote{margin-top:18px;background:#fff7d6;color:#3b2c12;border:2px dashed #c9a227;border-radius:12px;padding:10px 14px;font:15px/1.45 "Libre Franklin",sans-serif}.wbnote b{display:block;color:#8a5a12}
+@media(max-width:1180px){.app{grid-template-columns:200px minmax(0,1fr)}#side{grid-column:1/-1;position:static;max-height:none}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}#rail{position:static;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory}#rail button{flex:none;scroll-snap-align:start;max-width:200px}
+.hero,.two,.board,.match,.bp,.gz-body,.si,.tgrid,.proj{grid-template-columns:minmax(0,1fr)}.src.withimg{grid-template-columns:64px minmax(0,1fr)}.src.withimg img{width:64px}.bar{grid-template-columns:minmax(0,120px) minmax(0,1fr) 26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body *{visibility:hidden}.gazette,.gazette *{visibility:visible}.gazette{position:absolute;left:0;top:0;width:100%;box-shadow:none}}
+.todo{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-size:1.05rem}.todo span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#a3262a;color:#fff;font-size:.95rem}.todo.did span{background:#2f6b4f}.todo.did span{font-size:0}.todo.did span::after{content:"\2713";font-size:.95rem}
+.whybox{background:#f3efe4;border-left:4px solid #b08a3e;padding:8px 12px;margin:6px 0 10px;font-size:.92rem}.whybox p{max-width:none}.whybox ul{margin:4px 0;padding-left:18px}.whybox li{margin:3px 0}
+.gradebox{background:#fff;border:1px solid #d9cfb8;border-radius:12px;padding:10px 14px;margin:10px 0}.gradebox h3{margin:0 0 6px}.gb-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dashed #d9cfb8}
+.cpanel{border:1px solid #d9cfb8;border-radius:12px;padding:10px 14px;margin:0 0 14px;background:#fffdf7}.cpt{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 10px}.cpt td,.cpt th{padding:4px 6px;border-bottom:1px solid #eee;text-align:left}.cp-addbox textarea{width:100%}.lk.got{color:#2f6b4f;font-weight:600}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><div class="meta">The Constitutional Convention · a class game · Lessons 10–21</div><h1>Philadelphia 1787</h1></div>
+  <div class="acts"><span id="who"></span><button class="btn ghost sm" id="pbtn">Projector</button><button class="btn ghost sm" id="tbtn">Teacher tools</button></div>
+</header>
+<div id="ann" hidden role="status" aria-live="polite"></div>
+<section id="signin" hidden></section>
+<div class="app" id="app" hidden>
+  <nav id="rail" aria-label="Steps"></nav>
+  <main id="stage"></main>
+  <aside id="side" aria-label="Live sidebar"></aside>
+</div>
+<script src="js/data.js"></script>
+<script src="js/hub.js"></script>
+<script src="js/engine.js"></script>
+<script>
+P87.hub.ready.then(() => { const s = document.createElement('script'); s.src = 'js/app.js'; document.body.appendChild(s); })
+  .catch((e) => { document.body.insertAdjacentHTML('beforeend', '<p style="padding:20px;font:16px sans-serif">Could not load the class game: ' + String(e.message || e).replace(/</g, '&lt;') + '. Check your internet and reload.</p>'); });
+</script>
+</body>
+</html>
