@@ -333,6 +333,8 @@ const PLAIN={art5:"Here's how you change the Constitution. First, somebody propo
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 23 (Home) Intro" and "Lesson 23 (Home) Recap" YouTube IDs
   audio: {
+    check: "Lesson-23-Home-check.mp3",      // Christopher: founding principles check
+    pw_check: "Lesson-23-Home-plain-check.mp3",   // Earl: In plain words
     intro: "Lesson-23-Home.mp3",      // Quentin: changing the rules
     art5: "Lesson-23-Home-article-v.mp3",       // Christopher: Article V
     pw_art5: "Lesson-23-Home-plain-art5.mp3",  // Earl: plain-words summary
@@ -421,6 +423,9 @@ function ONCLICK(t){
   if(t.id==='agnext'){Object.assign(s,{g:s.g+1,ok:null,bad:[]});if(s.g>=GATES.length)markDone('gauntlet');render();window.scrollTo({top:0});return true}
   if(t.id==='agreset'){S.ag={am:null,g:0,ok:null,bad:[]};render();return true}
 }
+/* FOUNDING-CHECK start: edit founding-checks/checks_data.py and run founding-checks/apply.py, not this block */
+const CHECK={"title": "Living or dead?", "intro": "<p>In 2013, a Supreme Court justice spoke at Southern Methodist University in Dallas. The justice told a story about schoolchildren who call the Constitution a “living document.” People who say that usually mean its meaning can grow with the times.</p>", "claims": [{"date": "January 28, 2013", "html": "It's not a living document. It's dead, dead, dead.", "who": "Antonin Scalia, associate justice of the Supreme Court", "cite": "Reported by the <i>Dallas Morning News</i>, reprinted by SMU.", "link": "https://www.smu.edu/news/archives/2013/antonin-scalia-dmn-29jan2013"}], "q": [{"q": "Scalia didn't mean the Constitution is useless. What did Scalia mean?", "o": ["It can never be amended", "Its words keep the meaning they had when they were adopted", "Nobody follows it", "It should be thrown out"], "a": 1, "why": "This view is called originalism. If people want the Constitution to say something new, they should amend it.", "hint": "What is the opposite of a document whose meaning grows with the times?"}], "src": {"pic": ["Lesson-23-Home-img-check-marshall.jpg", "Portrait of Chief Justice John Marshall", "Chief Justice John Marshall, painted by Henry Inman in 1832.", "Public domain, via Wikimedia Commons."], "date": "1819", "text": "This provision is made in a constitution, intended to endure for ages to come, and consequently, to be adapted to the various crises of human affairs.", "who": "Chief Justice John Marshall", "work": "McCulloch v. Maryland", "cite": "Text from The Founders' Constitution, University of Chicago Press.", "link": "https://press-pubs.uchicago.edu/founders/documents/a1_8_18s14.html", "pre": "<p>In 1819, Chief Justice John Marshall explained why the Constitution gives Congress some room to choose how it does its job. “This provision” is the Necessary and Proper Clause.</p>", "plain": "The folks who wrote this meant for it to last a very long time. So it has to be able to handle all kinds of troubles that nobody could see coming."}, "sq": [{"q": "Marshall said the Constitution was meant to last for ages. What would it need to do along the way?", "o": ["Be rewritten by judges", "Be replaced every 19 years", "Be adapted to new crises", "Stay in a locked case"], "a": 2, "why": "“Adapted to the various crises of human affairs” is Marshall's phrase.", "hint": "Look at the last part of the sentence."}], "parts": [{"t": "If people want the Constitution to say something new, they should amend it. (the claim in plain words)", "a": "y", "why": "Article V, which you read in this lesson, is the founders' own way to change the words. It is slow and hard on purpose.", "hint": "Which article did you study in this lesson?"}, {"t": "Its meaning is fixed, and it doesn't “live” or grow.", "a": "d", "why": "In 1789, Thomas Jefferson wrote that every constitution “naturally expires at the end of 19 years.” Madison disagreed with him. Marshall wanted one that lasts for ages and is “adapted” to new crises. The founders didn't settle this.", "hint": "Compare Marshall's word “adapted” with “dead, dead, dead.” Would everyone in the founding generation agree?"}], "closed": "On the big question, <b>the founders disagreed</b>. Judges still do.", "fair": ["Scalia was exaggerating to be funny and make a point.", "Originalists read Marshall differently. They say Marshall meant that Congress may choose new tools, not that judges may change what the words mean.", "President Reagan, a Republican, appointed Antonin Scalia. The Senate confirmed him 98 to 0."], "codes": ["1EH65R", "1EH7D4"]};
+/* FOUNDING-CHECK end */
 const STEPS={class:[
  {code:"1EHS7V",name:"Start",html:()=>`<div class="hero"><div><div class="lab">At home · about 45 minutes</div><p class="big">How do you change the rules of the whole country?</p><p>By the end of this lesson you should be able to explain the two steps of Article V, the difference between formal and informal change, and two debates the founders left open.</p></div><div>${video("intro","Lesson 23 (Home) Intro: changing the rules")}</div></div>`},
  {code:"1EHR2B",name:"Recap",html:()=>`<div class="lab">Quick recap · last class</div><h2>Power-grab defense</h2><p>Last class you stopped nine power grabs with checks and balances. Five quick questions.</p>${quiz(QUIZ.recap,'recap')}`},
@@ -448,6 +453,50 @@ const REQ={class:[
  ()=>LESSON.videos.recap?[['video:recap','Watch the recap video to the end']]:[]
 ]};
 
+/* ==== FOUNDING PRINCIPLES CHECK (shared) ====
+   A lesson defines const CHECK={codes:[a,b],title,intro,claims:[{date,html,who,cite,link,video:{src|yt,secs,title}}],q:[..],
+   src:{text,pre,who,work,date,cite,link,plain,pic},sq:[..],parts:[{t,a,why,hint}],closed,fair:[..],before?:stepName}.
+   It adds two screens before the last screen (or before the screen named in CHECK.before). a: y lines up, p partly, n doesn't, d founders disagreed. */
+const CKO=[["y","Lines up"],["p","Partly"],["n","Doesn’t line up"],["d","The founders disagreed"]];
+function ckClaim(){
+  const C=CHECK, w=DONE.has('video:check');
+  return `<div class="lab">Founding principles check · 1 of 2</div><h2>${C.title}</h2>${C.intro}
+   ${C.claims.map(c=>{const v=c.video;return `<figure class="ps"><div class="pslab">Modern claim · ${c.date}</div>
+   ${v?`<div class="video"><iframe ${v.yt?'data-vk="check" ':''}src="${v.yt?`https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0&enablejsapi=1`:esc(v.src)}" title="${esc(v.title)}, ${v.secs} seconds" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+   <p style="margin:12px 0 4px"><button class="btn" id="ckseen" data-secs="${v.secs}" ${w?'disabled':''}>${w?'✓ Clip watched':'I watched the whole clip'}</button> <span class="note" id="cknote">${w?'':`This button works after ${v.secs} seconds, the length of the clip.`}</span></p>
+   <details class="deeper" open><summary>${v.label||'Transcript'}</summary><div class="reader">${c.html}</div></details>`:`<div class="reader">${c.html}</div>`}
+   <figcaption>— ${c.who}<p class="cite">${c.cite} <a href="${c.link}" target="_blank" rel="noopener">Source</a></p></figcaption></figure>`}).join('')}
+   <h3>First, what was actually said?</h3><p class="note">We test the claim, not the person or a political party.</p>${quiz(QUIZ.ckq,'ckq')}`;
+}
+function ckVerdict(){
+  const C=CHECK,o=C.src,s=S.check; if(DONE.has('check'))s.i=C.parts.length;
+  const done=s.i>=C.parts.length, cur=C.parts[s.i], lab=k=>CKO.find(x=>x[0]===k)[1];
+  return `<div class="lab">Founding principles check · 2 of 2</div><h2>The verdict</h2>${o.pre||''}${o.pic?pic(...o.pic):''}
+   <figure class="ps"><div class="pslab">Original source · ${o.date}</div>${reader('r-check',o.text,'check')}<figcaption>— ${o.who}, ${o.work}, ${o.date}<p class="cite">${o.cite} <a href="${o.link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>
+   <div class="plainw"><div class="pslab">In plain words</div>${reader('r-check-pw',o.plain,'pw_check')}</div>${o.note||''}
+   ${quiz(QUIZ.cks,'cks')}
+   <h3>Your verdict</h3><p>Here is the claim again, one part at a time. Hold each part up to the founders' words. Does it line up?</p><p class="note">You are judging the match, not whether you like the idea or the speaker.</p>
+   ${C.parts.slice(0,s.i).map(v=>`<div class="outcome"><b>${v.t}</b><br><b style="color:var(--ok)">${lab(v.a)}.</b> ${v.why}</div>`).join('')}
+   ${done?`<div class="canvas" style="margin-top:14px"><b>Case closed:</b> ${C.closed}</div><h3>In fairness</h3><ul>${C.fair.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>Workbook:</b> fill in the Founding principles check line on this lesson's page.</p>`
+   :`<div class="sortq">${cur.t}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${CKO.map(([k,l])=>`<button class="opt" data-ck="${k}">${l}</button>`).join('')}</div><div class="fb" id="ckfb" aria-live="polite"></div>`}`;
+}
+if(typeof CHECK!=='undefined'){
+  S.check={i:0,t0:0};QUIZ.ckq=CHECK.q;QUIZ.cks=CHECK.sq;
+  const at=CHECK.before?STEPS.class.findIndex(x=>x.name===CHECK.before):STEPS.class.length-1;
+  STEPS.class.splice(at,0,{code:CHECK.codes[0],name:'Check a claim',html:ckClaim},{code:CHECK.codes[1],name:'The verdict',html:ckVerdict});
+  REQ.class.splice(at,0,
+   ()=>[...(CHECK.claims.some(c=>c.video)?[['video:check','Watch the clip']]:[]),...QUIZ.ckq.map((q,i)=>['q:ckq-'+i,`Answer question ${i+1}`])],
+   ()=>[['audio:check','Listen to the founders’ words'],['audio:pw_check','Listen to the plain-words version'],...QUIZ.cks.map((q,i)=>['q:cks-'+i,`Answer question ${i+1}`]),['check',CHECK.parts.length===2?'Judge both parts of the claim':'Judge all three parts of the claim']]);
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='ckseen'){markDone('video:check');t.disabled=true;t.textContent='✓ Clip watched';return}
+    if(t.dataset.ck){const s=S.check,v=CHECK.parts[s.i];
+      if(t.dataset.ck===v.a){s.i++;if(s.i>=CHECK.parts.length)markDone('check');else GAME.cheer();const y=scrollY;stopSpeech();render();window.scrollTo({top:y})}
+      else{GAME.miss('ck'+s.i);t.classList.add('wrong');$('ckfb').innerHTML=`<b style="color:var(--red)">Look again.</b> ${v.hint}`}}});
+}
+function wireCheck(){const b=$('ckseen');if(!b||DONE.has('video:check')||UNLOCKED)return;
+  if(!S.check.t0)S.check.t0=Date.now();const left=+b.dataset.secs*1000-(Date.now()-S.check.t0);
+  const on=()=>{if(b.isConnected&&!DONE.has('video:check')){b.disabled=false;$('cknote').textContent=''}};
+  if(left<=0)on();else{b.disabled=true;setTimeout(on,left)}}
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
 const RESETKEYS=['cb-L23H-done','cb-L23H-unlock','cb-L23H'];
@@ -476,7 +525,7 @@ function gate(){
 function render(){
   const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
   $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
-  wireMedia(); gate();
+  wireMedia(); wireCheck(); gate();
   {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
   try{localStorage.setItem('cb-L23H',JSON.stringify({step}))}catch(e){}
 }

@@ -334,6 +334,8 @@ const BRAINBREAKS=[{after:6,title:"I'm Just a Bill",blurb:"The most famous civic
 const LESSON = {
   videos: { intro: "", recap: "" },   // "Lesson 10 Intro" and "Lesson 10 Recap" YouTube IDs
   audio: {
+    check: "Lesson-10-check.mp3",      // Christopher: founding principles check
+    pw_check: "Lesson-10-plain-check.mp3",   // Earl: In plain words
     intro: "Lesson-10.mp3",      // Quentin: three help-wanted ads
     fed78: "Lesson-10-federalist.mp3",      // Christopher: Federalist 78, sword and purse
     pw_fed78: "Lesson-10-plain-fed78.mp3",  // Earl: plain-words summary
@@ -420,6 +422,9 @@ const KEYTERMS=[
  ["judicial review","the courts' power to strike down laws that violate the Constitution"],
  ["impeachment","Congress charging and possibly removing an official"],
  ["natural-born citizen","a citizen from birth"]];
+/* FOUNDING-CHECK start: edit founding-checks/checks_data.py and run founding-checks/apply.py, not this block */
+const CHECK={"title": "Name the three branches", "intro": "<p>Here are two people who had just been elected to Congress. Each one tried to name the three parts of the government off the top of their head. See if you can do better.</p>", "claims": [{"date": "November 2020", "html": "Our government wasn't set up for one group to have all three branches of government. … You know, the House, the Senate, and the executive.", "who": "Tommy Tuberville, senator-elect from Alabama, in a newspaper interview", "cite": "Reported by <i>USA Today</i> from an <i>Alabama Daily News</i> interview.", "link": "https://news.yahoo.com/sen-elect-tommy-tuberville-botches-225708676.html"}, {"date": "November 2018", "html": "… all three chambers of government: the presidency, the Senate, and the House.", "who": "Alexandria Ocasio-Cortez, representative-elect from New York, in an online video call", "cite": "Quoted by <i>Essence</i>.", "link": "https://www.essence.com/news/rep-elect-alexandria-ocasio-cortez-claps-back-at-republicans-drooling-for-footage-to-catch-her-slipping"}], "q": [{"q": "What do both lists leave out?", "o": ["The courts", "The Senate", "The president", "The House"], "a": 0, "why": "Neither one mentions the courts.", "hint": "Compare each list with the three job postings from this lesson."}], "src": {"pic": ["Lesson-10-img-check-constitution.jpg", "First page of the Constitution with We the People in large script", "The first page of the Constitution, 1787.", "National Archives. Public domain, via Wikimedia Commons."], "date": "1787", "text": "All legislative Powers herein granted shall be vested in a Congress of the United States, which shall consist of a Senate and House of Representatives. The executive Power shall be vested in a President of the United States of America. The judicial Power of the United States, shall be vested in one supreme Court, and in such inferior Courts as the Congress may from time to time ordain and establish.", "who": "The framers of the Constitution", "work": "United States Constitution, opening lines of Articles I, II and III", "cite": "Text from the National Archives.", "link": "https://www.archives.gov/founding-docs/constitution-transcript", "pre": "<p>The Constitution names the three branches in the opening lines of its first three articles.</p>", "plain": "Article One: Congress makes the laws, and Congress has two parts, the Senate and the House. Article Two: the president carries out the laws. Article Three: the courts judge cases, with one Supreme Court at the top."}, "sq": [{"q": "The Senate and the House together make up…", "o": ["Two branches", "One branch, called Congress", "The executive branch", "The judicial branch"], "a": 1, "why": "Article I puts both of them in one Congress. That leaves room for the third branch: the courts.", "hint": "Read the first sentence again."}], "parts": [{"t": "The three branches are “the House, the Senate, and the executive.”", "a": "n", "why": "The House and Senate are two halves of one branch. The third branch is the courts.", "hint": "Count the branches in Articles I, II and III."}, {"t": "“All three chambers of government” are “the presidency, the Senate, and the House.”", "a": "n", "why": "Only Congress has chambers, and it has two. This list leaves out the courts too.", "hint": "Which article is missing from this list?"}, {"t": "“Our government wasn't set up for one group to have all three branches.”", "a": "p", "why": "The founders did split up power so that no one could hold it all. But nothing in the Constitution stops one party from winning the House, the Senate and the presidency in the same election.", "hint": "The founders divided power. Did they ban one party from winning everything?"}], "closed": "Neither list lines up. Both leave out the courts, and you just corrected two people elected to Congress.", "fair": ["Both were speaking off the cuff within weeks of being elected. A slip like this can happen to anyone.", "Ocasio-Cortez said critics were waiting to “chop up word slips.”", "Tommy Tuberville is a Republican, and Alexandria Ocasio-Cortez is a Democrat. The same mistake comes from both sides."], "codes": ["0ENJCG", "0ELQ7F"]};
+/* FOUNDING-CHECK end */
 const STEPS={class:[
  {code:"0EBK4M",name:"Start",html:()=>`<div class="hero"><div><div class="lab">Today's big question</div><p class="big">Why split one government into three branches?</p><p>By the end of class you should be able to name the three branches, say what each one does, and give an example of each branch checking another.</p></div><div>${video("intro","Lesson 10 Intro: help wanted")}</div></div>`},
  {code:"0E7RNW",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Bring back the big ideas</h2>${quiz(QUIZ.flash,'flash')}`},
@@ -449,6 +454,50 @@ const REQ={class:[
  ()=>LESSON.videos.recap?[['video:recap','Watch the recap video to the end']]:[]
 ]};
 
+/* ==== FOUNDING PRINCIPLES CHECK (shared) ====
+   A lesson defines const CHECK={codes:[a,b],title,intro,claims:[{date,html,who,cite,link,video:{src|yt,secs,title}}],q:[..],
+   src:{text,pre,who,work,date,cite,link,plain,pic},sq:[..],parts:[{t,a,why,hint}],closed,fair:[..],before?:stepName}.
+   It adds two screens before the last screen (or before the screen named in CHECK.before). a: y lines up, p partly, n doesn't, d founders disagreed. */
+const CKO=[["y","Lines up"],["p","Partly"],["n","Doesn’t line up"],["d","The founders disagreed"]];
+function ckClaim(){
+  const C=CHECK, w=DONE.has('video:check');
+  return `<div class="lab">Founding principles check · 1 of 2</div><h2>${C.title}</h2>${C.intro}
+   ${C.claims.map(c=>{const v=c.video;return `<figure class="ps"><div class="pslab">Modern claim · ${c.date}</div>
+   ${v?`<div class="video"><iframe ${v.yt?'data-vk="check" ':''}src="${v.yt?`https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0&enablejsapi=1`:esc(v.src)}" title="${esc(v.title)}, ${v.secs} seconds" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+   <p style="margin:12px 0 4px"><button class="btn" id="ckseen" data-secs="${v.secs}" ${w?'disabled':''}>${w?'✓ Clip watched':'I watched the whole clip'}</button> <span class="note" id="cknote">${w?'':`This button works after ${v.secs} seconds, the length of the clip.`}</span></p>
+   <details class="deeper" open><summary>${v.label||'Transcript'}</summary><div class="reader">${c.html}</div></details>`:`<div class="reader">${c.html}</div>`}
+   <figcaption>— ${c.who}<p class="cite">${c.cite} <a href="${c.link}" target="_blank" rel="noopener">Source</a></p></figcaption></figure>`}).join('')}
+   <h3>First, what was actually said?</h3><p class="note">We test the claim, not the person or a political party.</p>${quiz(QUIZ.ckq,'ckq')}`;
+}
+function ckVerdict(){
+  const C=CHECK,o=C.src,s=S.check; if(DONE.has('check'))s.i=C.parts.length;
+  const done=s.i>=C.parts.length, cur=C.parts[s.i], lab=k=>CKO.find(x=>x[0]===k)[1];
+  return `<div class="lab">Founding principles check · 2 of 2</div><h2>The verdict</h2>${o.pre||''}${o.pic?pic(...o.pic):''}
+   <figure class="ps"><div class="pslab">Original source · ${o.date}</div>${reader('r-check',o.text,'check')}<figcaption>— ${o.who}, ${o.work}, ${o.date}<p class="cite">${o.cite} <a href="${o.link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>
+   <div class="plainw"><div class="pslab">In plain words</div>${reader('r-check-pw',o.plain,'pw_check')}</div>${o.note||''}
+   ${quiz(QUIZ.cks,'cks')}
+   <h3>Your verdict</h3><p>Here is the claim again, one part at a time. Hold each part up to the founders' words. Does it line up?</p><p class="note">You are judging the match, not whether you like the idea or the speaker.</p>
+   ${C.parts.slice(0,s.i).map(v=>`<div class="outcome"><b>${v.t}</b><br><b style="color:var(--ok)">${lab(v.a)}.</b> ${v.why}</div>`).join('')}
+   ${done?`<div class="canvas" style="margin-top:14px"><b>Case closed:</b> ${C.closed}</div><h3>In fairness</h3><ul>${C.fair.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>Workbook:</b> fill in the Founding principles check line on this lesson's page.</p>`
+   :`<div class="sortq">${cur.t}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${CKO.map(([k,l])=>`<button class="opt" data-ck="${k}">${l}</button>`).join('')}</div><div class="fb" id="ckfb" aria-live="polite"></div>`}`;
+}
+if(typeof CHECK!=='undefined'){
+  S.check={i:0,t0:0};QUIZ.ckq=CHECK.q;QUIZ.cks=CHECK.sq;
+  const at=CHECK.before?STEPS.class.findIndex(x=>x.name===CHECK.before):STEPS.class.length-1;
+  STEPS.class.splice(at,0,{code:CHECK.codes[0],name:'Check a claim',html:ckClaim},{code:CHECK.codes[1],name:'The verdict',html:ckVerdict});
+  REQ.class.splice(at,0,
+   ()=>[...(CHECK.claims.some(c=>c.video)?[['video:check','Watch the clip']]:[]),...QUIZ.ckq.map((q,i)=>['q:ckq-'+i,`Answer question ${i+1}`])],
+   ()=>[['audio:check','Listen to the founders’ words'],['audio:pw_check','Listen to the plain-words version'],...QUIZ.cks.map((q,i)=>['q:cks-'+i,`Answer question ${i+1}`]),['check',CHECK.parts.length===2?'Judge both parts of the claim':'Judge all three parts of the claim']]);
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='ckseen'){markDone('video:check');t.disabled=true;t.textContent='✓ Clip watched';return}
+    if(t.dataset.ck){const s=S.check,v=CHECK.parts[s.i];
+      if(t.dataset.ck===v.a){s.i++;if(s.i>=CHECK.parts.length)markDone('check');else GAME.cheer();const y=scrollY;stopSpeech();render();window.scrollTo({top:y})}
+      else{GAME.miss('ck'+s.i);t.classList.add('wrong');$('ckfb').innerHTML=`<b style="color:var(--red)">Look again.</b> ${v.hint}`}}});
+}
+function wireCheck(){const b=$('ckseen');if(!b||DONE.has('video:check')||UNLOCKED)return;
+  if(!S.check.t0)S.check.t0=Date.now();const left=+b.dataset.secs*1000-(Date.now()-S.check.t0);
+  const on=()=>{if(b.isConnected&&!DONE.has('video:check')){b.disabled=false;$('cknote').textContent=''}};
+  if(left<=0)on();else{b.disabled=true;setTimeout(on,left)}}
 window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
 /* ==== END LESSON CONTENT ==== */
 const RESETKEYS=['cb-L10-done','cb-L10-unlock','cb-L10'];
@@ -477,7 +526,7 @@ function gate(){
 function render(){
   const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
   $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
-  wireMedia(); gate();
+  wireMedia(); wireCheck(); gate();
   {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
   try{localStorage.setItem('cb-L10',JSON.stringify({step}))}catch(e){}
 }
