@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 42: Order in the Court</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: warm, clear, a little adventurous; seniors, not kids
+   IDEA a field guide to founding a community: each lesson is a page you work through, starting on an island
+   PICTURE the island camp drawn large; it changes (water, cove, wall, store) as students decide
+   COLOUR deep sea teal ground band, sand paper, signal red accent for choices that matter
+   TYPE Libre Franklin (civic signage) + Source Serif 4 for reading
+   LAYOUT top band with title + part switch; step rail left on laptops, dots on phones; one stage card */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6ea,#0e1a1d);--paper:light-dark(#ffffff,#152427);--ink:light-dark(#14211f,#ecf1ee);
+--soft:light-dark(#5a6a66,#a9b9b4);--sea:light-dark(#0d5c63,#0b4a50);--sea2:light-dark(#5fb3b0,#3d8f8c);
+--sand:light-dark(#f1dfb6,#3a3423);--red:light-dark(#c6283a,#ff6b78);--line:light-dark(#e2d8c2,#28393c);
+--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e3f4ea,#173326);--nobg:light-dark(#fbe6e8,#3a1c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,.lab,.rail,.meter,.chip{font-family:"Libre Franklin",system-ui,sans-serif}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--sea2)}
+.top{background:var(--sea);color:#fff;padding:22px max(4vw,16px) 18px}
+.top .meta{font:600 15px "Libre Franklin",sans-serif;opacity:.85;margin-bottom:6px}
+.parts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.parts button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+.parts button[aria-pressed=true]{background:#fff;color:var(--sea);border-color:#fff}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+.rail{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.rail button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;font-size:15px;color:var(--soft)}
+.rail button .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;font-weight:700}
+.rail button.done .n{background:var(--sea2);border-color:var(--sea2);color:#fff}
+.rail button.on{background:var(--paper);color:var(--ink);font-weight:700}
+.rail button.on .n{border-color:var(--red);color:var(--red)}
+.rail button:focus-visible{outline:3px solid var(--red)}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);min-height:520px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{font-weight:700;font-size:16px;border-radius:12px;padding:12px 20px;min-height:44px;cursor:pointer;border:2px solid var(--sea);background:var(--sea);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lab{font-size:14px;font-weight:700;color:var(--red);margin-bottom:6px}
+.note{font-size:15px;color:var(--soft)}
+.slot{border:2px dashed var(--sea2);border-radius:14px;padding:18px;background:color-mix(in srgb,var(--sea2) 8%,transparent)}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b2f33;color:#cfe;display:grid;place-items:center;text-align:center;padding:16px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.scene{width:100%;height:auto;display:block;border-radius:14px}
+.big{font-size:clamp(20px,2.4vw,24px);line-height:1.35;font-weight:600}
+.reader{background:var(--bg);border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
+.reader .s{border-radius:4px;transition:background .2s}
+.reader .s.hl{background:color-mix(in srgb,var(--sea2) 35%,transparent)}
+.player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.player audio{width:min(100%,360px)}
+.q{margin:18px 0 8px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--paper);font-family:"Libre Franklin",sans-serif;font-size:16px;min-height:22px}
+.opt:hover{border-color:var(--sea2)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.picked{border-color:var(--sea2);background:color-mix(in srgb,var(--sea2) 14%,transparent)}
+.opt.wrong{border-color:var(--red);background:var(--nobg)}
+.fb{margin-top:8px;font-size:16px;min-height:1.4em}
+.sim{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.meters{display:grid;gap:8px;margin-top:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sea2);transition:width .5s}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sand);color:var(--ink);margin:0 6px 6px 0}
+.outcome{border-left:4px solid var(--red);padding:10px 14px;background:var(--bg);border-radius:0 10px 10px 0;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.card{cursor:pointer;border:2px solid var(--line);border-radius:14px;padding:16px;min-height:150px;background:var(--bg);display:flex;flex-direction:column;justify-content:center;font-family:"Libre Franklin",sans-serif}
+.card .t{font-size:20px;font-weight:800}
+.card .d{display:none;font-family:"Source Serif 4",serif;font-size:16px}
+.card.flip{background:var(--paper);border-color:var(--sea2)}
+.card.flip .t{font-size:15px;color:var(--sea2)}
+.card.flip .d{display:block}
+.sortq{font:800 22px "Libre Franklin",sans-serif;margin:8px 0 14px;min-height:2.4em}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;font-size:15px}
+.tally div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.tally ul{margin:4px 0 0;padding-left:18px}
+.ps{margin:14px 0;padding:18px 20px 16px;border-radius:6px;background:light-dark(#f6ecd2,#2e2718);border:1px solid light-dark(#d9c49a,#5a4b2e);box-shadow:inset 0 0 0 4px light-dark(#fbf4e2,#262013)}
+.pslab{font:800 13px "Libre Franklin",sans-serif;color:light-dark(#7a4b12,#e7c27d);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.oa .pslab::before{clip-path:none;border-radius:50%;width:16px;height:16px;box-shadow:inset 0 0 0 4px light-dark(#f6ecd2,#2e2718)}
+.pslab::before{content:"";width:18px;height:22px;background:currentColor;clip-path:polygon(0 0,70% 0,100% 25%,100% 100%,0 100%)}
+.ps .reader{background:transparent;border:0;padding:4px 0 0 0;font-size:19px;font-style:italic;line-height:1.6}
+.ps .reader::before{content:"\201C";font:700 54px/0 "Source Serif 4",serif;color:light-dark(#b0864a,#c9a465);vertical-align:-.42em;margin-right:4px}
+.ps .reader::after{content:"\201D";font:700 54px/0 "Source Serif 4",serif;color:light-dark(#b0864a,#c9a465);vertical-align:-.42em;margin-left:2px}
+.ps figcaption{margin-top:10px;font:600 15px "Libre Franklin",sans-serif}
+.ps figcaption .cite{margin:4px 0 0;font-weight:400}
+blockquote{margin:0;padding:18px 20px;background:var(--sand);border-radius:14px;font-size:19px;line-height:1.5}
+.cite{font-size:14px;color:var(--soft);margin-top:8px}
+.gloss{border-bottom:2px dotted var(--sea2);cursor:help}
+.tip{display:block;font:15px "Libre Franklin",sans-serif;color:var(--sea2);margin-top:4px}
+textarea{width:100%;min-height:150px;font:16px/1.5 "Source Serif 4",serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.takeaways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
+.takeaways div{background:var(--bg);border-radius:14px;padding:16px;border-top:6px solid var(--sea2)}
+.takeaways b{font:800 18px "Libre Franklin",sans-serif;display:block;margin-bottom:4px}
+.canvas{background:var(--sea);color:#fff;border-radius:14px;padding:16px 18px;font-family:"Libre Franklin",sans-serif}
+.gate{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font:600 15px "Libre Franklin",sans-serif}
+.gate ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.gate li::before{content:"\25CB";display:inline-block;width:1.4em;color:var(--red)}
+.gate li.ok{color:var(--soft)}.gate li.ok::before{content:"\2713";color:var(--ok)}
+.gate.all{border-color:var(--ok);background:var(--okbg)}
+.rail button:disabled{opacity:.45;cursor:not-allowed}
+.check{display:flex;gap:10px;align-items:center;font:600 16px "Libre Franklin",sans-serif;margin-top:14px;cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--sea)}
+.code{position:fixed;right:10px;bottom:8px;font:600 12px "Libre Franklin",monospace;letter-spacing:.06em;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 7px;z-index:5;user-select:all}
+.osx{margin:14px 0;padding:18px 20px;border-radius:10px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--sea2)}
+.oslab{font:800 13px "Libre Franklin",sans-serif;color:var(--sea2);margin-bottom:8px}
+.osr p{margin:0 0 12px}
+.osx figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.deeper summary{cursor:pointer;font:700 16px "Libre Franklin",sans-serif;color:var(--sea2);min-height:44px;display:flex;align-items:center}
+.ktw{position:relative;display:inline}
+.kt{all:unset;cursor:pointer;font-weight:600;border-bottom:2px solid var(--sea2);border-radius:3px;padding:0 2px;transition:background .4s,color .4s}
+.kt.lit{background:color-mix(in srgb,var(--red) 18%,transparent);border-color:var(--red)}
+.kt:focus-visible{outline:3px solid var(--red)}
+.kdef{position:absolute;left:0;top:1.6em;z-index:6;width:max-content;max-width:min(280px,70vw);background:var(--ink);color:var(--bg);font:500 15px/1.4 "Libre Franklin",sans-serif;padding:10px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dots{display:none}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.rail{display:none}.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--red)}.dots i.done{background:var(--sea2)}}
+@media(max-width:700px){.hero,.sim{grid-template-columns:minmax(0,1fr)}.bins,.tally{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--sea:light-dark(#43101c,#2a0a12);--sea2:light-dark(#a3283f,#ff9fb0)} .bench{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:12px 0}.seat{border-radius:12px 12px 4px 4px;background:var(--line);padding:8px 2px;text-align:center;font:800 11px "Libre Franklin",sans-serif;min-height:60px}.seat span{display:block;font-size:24px}.seat.pet{background:light-dark(#cfe6ff,#1f4568)}.seat.res{background:light-dark(#ffe0b8,#6a4315)}.seat.me{outline:3px solid var(--sea2)}.ask{border-radius:16px;border:2px solid var(--line);background:var(--paper);padding:14px 16px;margin:12px 0}.ask b.j{display:block;font:800 14px "Libre Franklin",sans-serif;color:var(--red);margin-bottom:4px}.reply{display:grid;gap:8px;margin-top:10px}.reply .opt{text-align:left}.cs{margin-top:10px;border-radius:12px;padding:12px 14px;background:var(--okbg);font:600 15px/1.5 "Libre Franklin",sans-serif}.cs.no{background:var(--nobg)}@media(max-width:560px){.bench{grid-template-columns:repeat(5,1fr)}} @media(max-width:620px){.bins,.tally{grid-template-columns:1fr 1fr!important}}
+.rlist{margin:6px 0;padding-left:22px}.rlist li{margin:8px 0}.rlab{display:block;font-family:"Libre Franklin",sans-serif;color:var(--red)}
+.pic{margin:12px 0 18px}.pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:light-dark(#eef0f4,#1c2333)}.pic figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}
+.plainw{margin:-6px 0 18px;padding:12px 16px;border-left:4px solid #b7791f;background:light-dark(#fff8eb,#2a2215);border-radius:0 8px 8px 0}.plainw .pslab{font:700 12px/1 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b7791f;margin-bottom:8px}
+.dsec{margin:14px 0 20px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.dsec figcaption{font:400 13px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:8px}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pics2 .pic img{max-height:260px}@media(max-width:560px){.pics2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- ===== Citizen Basics game layer: XP, levels, streaks, badges, brain breaks. Shared by every lesson. ===== -->
+<style>
+#hud{position:fixed;top:10px;right:10px;z-index:50;display:flex;align-items:center;gap:8px;background:light-dark(rgba(255,255,255,.94),rgba(20,30,32,.94));color:var(--ink,#222);border:1px solid var(--line,#ddd);border-radius:999px;padding:6px 8px 6px 12px;font:700 13px "Libre Franklin",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+#hud .lv{white-space:nowrap}#hud .bar{width:84px;height:8px;border-radius:6px;background:var(--line,#ddd);overflow:hidden}#hud .bar i{display:block;height:100%;background:linear-gradient(90deg,#f5b700,#f08a24);transition:width .5s}
+#hud .xp{min-width:52px;text-align:right}#hud .st{color:#e8590c}#hud button{all:unset;cursor:pointer;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:15px}#hud button:focus-visible{outline:2px solid var(--red,#c00)}
+.gpop{position:fixed;z-index:60;pointer-events:none;font:800 18px "Libre Franklin",sans-serif;color:#e8890c;text-shadow:0 1px 0 #fff,0 0 8px rgba(255,255,255,.8);animation:gup 1.1s ease-out forwards}
+@keyframes gup{0%{opacity:0;transform:translate(-50%,0) scale(.7)}15%{opacity:1;transform:translate(-50%,-8px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-56px) scale(1)}}
+.gbit{position:fixed;z-index:59;pointer-events:none;font-size:18px;animation:gbit .9s ease-out forwards}
+@keyframes gbit{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}
+.gtoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:61;background:#1d2b2e;color:#fff;border-radius:14px;padding:12px 18px;font:700 15px "Libre Franklin",sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center;animation:gin .35s ease-out}
+.gtoast button{all:unset;cursor:pointer;background:#f5b700;color:#222;border-radius:10px;padding:6px 12px}
+@keyframes gin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.gmodal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;animation:gfade .25s}
+.gmodal .box{background:var(--paper,#fff);color:var(--ink,#222);border-radius:18px;max-width:640px;width:100%;padding:22px;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.4)}
+.gmodal .big{font-size:56px;line-height:1.1}.gmodal h2{margin:8px 0}.gmodal video,.gmodal iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+@keyframes gfade{from{opacity:0}to{opacity:1}}
+.gsum{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}.gsum div{border:2px solid var(--line,#ddd);border-radius:14px;padding:10px 16px;font:700 15px "Libre Franklin",sans-serif}.gsum b{display:block;font-size:24px}
+.gbadges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.gbadges span{border-radius:999px;padding:4px 12px;background:light-dark(#fff4d6,#3a3218);font:700 13px "Libre Franklin",sans-serif}.gbadges span.off{opacity:.35;filter:grayscale(1)}
+.gtime{display:inline-block;margin-left:8px;font:700 12px "Libre Franklin",sans-serif;color:var(--muted,#777);vertical-align:middle}
+@media(max-width:620px){#hud{top:auto;bottom:10px;right:10px}#hud .bar{width:56px}}
+@media(prefers-reduced-motion:reduce){.gpop,.gtoast,.gmodal{animation:none}.gbit{display:none}}
+</style>
+<script>
+const GAME=(()=>{
+  const LK='L42', SK='cb-game-v1';
+  const LEVELS=[[0,'Resident','🏠'],[150,'Neighbor','🤝'],[400,'Citizen','🪪'],[750,'Voter','🗳️'],[1200,'Juror','⚖️'],[1800,'Volunteer','🙋'],[2600,'Council Member','🏛️'],[3600,'Mayor','🏙️'],[4800,'State Representative','⭐'],[6200,'State Senator','🌟'],[8000,'Governor','🤠'],[10000,'Member of Congress','🦅'],[12500,'U.S. Senator','🏛️'],[15500,'Justice','👩‍⚖️'],[19000,'President','🇺🇸'],[23000,'Founder','📜']];
+  const BADGES={first:['🎓','First lesson finished'],five:['📚','Five lessons finished'],ten:['🏅','Ten lessons finished'],flawless:['💎','Flawless: a lesson with no wrong answers'],streak10:['🔥','Hot streak: 10 right in a row'],cards50:['🃏','Card shark: 50 word cards flipped'],breaks3:['🧠','Brain breaker: 3 brain breaks opened']};
+  let G={xp:0,streak:0,best:0,cards:0,breaks:0,sound:true,badges:[],L:{}};
+  try{Object.assign(G,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
+  const me=()=>G.L[LK]||(G.L[LK]={k:[],miss:0,xp:0,fin:false,bb:[]});
+  const save=()=>{try{localStorage.setItem(SK,JSON.stringify(G))}catch(e){}};
+  const lv=x=>{let i=0;while(i<LEVELS.length-1&&x>=LEVELS[i+1][0])i++;return i};
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let X=innerWidth/2,Y=innerHeight/2;
+  addEventListener('pointerdown',e=>{X=e.clientX;Y=e.clientY},true);
+  let AC=null;
+  function tone(notes){if(!G.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;notes.forEach(([f,d,s],i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+s);g.gain.linearRampToValueAtTime(.09,t+s+.015);g.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(g).connect(AC.destination);o.start(t+s);o.stop(t+s+d+.05)})}catch(e){}}
+  let lastC=0;const chime=()=>{lastC=Date.now();tone([[784,.18,0],[1175,.28,.08]])};
+  const fanfare=()=>tone([[523,.2,0],[659,.2,.12],[784,.2,.24],[1047,.5,.36]]);
+  function pop(text,x=X,y=Y){const d=document.createElement('div');d.className='gpop';d.textContent=text;d.style.left=x+'px';d.style.top=(y-18)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1150)}
+  function burst(n=10,x=X,y=Y,set='⭐✨🎉💫'){if(reduce())return;const em=[...set];for(let i=0;i<n;i++){const b=document.createElement('span');b.className='gbit';b.textContent=em[i%em.length];const a=Math.random()*Math.PI*2,r=40+Math.random()*70;b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--dx',Math.cos(a)*r+'px');b.style.setProperty('--dy',Math.sin(a)*r-20+'px');b.style.setProperty('--r',(Math.random()*120-60)+'deg');document.body.appendChild(b);setTimeout(()=>b.remove(),950)}}
+  function toast(html,ms=3200){document.querySelectorAll('.gtoast').forEach(t=>t.remove());const t=document.createElement('div');t.className='gtoast';t.setAttribute('role','status');t.innerHTML=html;document.body.appendChild(t);if(ms)setTimeout(()=>t.remove(),ms);return t}
+  function modal(html){const m=document.createElement('div');m.className='gmodal';m.innerHTML=`<div class="box" role="dialog" aria-modal="true">${html}<p style="margin-top:14px"><button class="btn" data-gclose>Back to the lesson</button></p></div>`;m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-gclose]')){m.querySelectorAll('video,audio').forEach(v=>v.pause());m.remove()}});document.body.appendChild(m);m.querySelector('[data-gclose]').focus();return m}
+  function hud(){let h=document.getElementById('hud');if(!h){h=document.createElement('div');h.id='hud';document.body.appendChild(h)}
+    const i=lv(G.xp),[a,name,ic]=LEVELS[i],nx=LEVELS[i+1],pct=nx?Math.round(100*(G.xp-a)/(nx[0]-a)):100;
+    h.innerHTML=`<span class="lv" title="Level ${i+1}: ${name}">${ic} Lv ${i+1}</span><span class="bar" title="${nx?`${nx[0]-G.xp} XP to ${nx[1]}`:'Top level!'}"><i style="width:${pct}%"></i></span><span class="xp">${G.xp} XP</span>${G.streak>=2?`<span class="st" title="Right on the first try, in a row">🔥${G.streak}</span>`:''}<button data-gme title="My level and badges" aria-label="My level and badges">🏆</button><button data-gsnd title="Sound ${G.sound?'on':'off'}" aria-label="Sound ${G.sound?'on':'off'}">${G.sound?'🔊':'🔇'}</button>`}
+  function badge(id){if(G.badges.includes(id))return;G.badges.push(id);save();const [ic,l]=BADGES[id];setTimeout(()=>{toast(`<span style="font-size:26px">${ic}</span> Badge earned: ${l}`,4200);fanfare()},900)}
+  function add(n,label){if(!n)return;const before=lv(G.xp);G.xp+=n;me().xp+=n;save();pop(`+${n} XP${label?' '+label:''}`);hud();
+    const after=lv(G.xp);if(after>before){const [,name,ic]=LEVELS[after];setTimeout(()=>{fanfare();burst(24,innerWidth/2,innerHeight/2,'🎉⭐🎊✨');modal(`<div class="big">${ic}</div><h2>Level up!</h2><p class="big" style="font-size:20px">You're now <b>Level ${after+1}: ${name}</b></p>`)},700)}}
+  const val=k=>/^[qp]:/.test(k)?10:/^card:/.test(k)?2:/^(audio|video|read):/.test(k)?5:/^sort:/.test(k)?20:k==='finished'?0:30;
+  const missed=new Set();
+  return {
+    done(k){const L=me();if(L.k.includes(k))return;L.k.push(k);let n=val(k),label='';
+      if(/^[qp]:/.test(k)){if(!missed.has(k)){n+=5;G.streak++;G.best=Math.max(G.best,G.streak);label=G.streak>=3?`· 🔥${G.streak}`:'';
+          if([3,5,10,15,20].includes(G.streak)){const sv=G.streak;setTimeout(()=>{toast(`🔥 ${sv} in a row! +${sv} bonus XP`);add(sv,'· streak')},650)}
+          if(G.streak>=10)badge('streak10')}
+        chime();burst(8)}
+      else if(/^card:/.test(k)){G.cards++;if(G.cards>=50)badge('cards50')}
+      else if(/^(sort|audio|video)/.test(k)||val(k)===30){chime();burst(12)}
+      save();add(n,label)},
+    miss(k){if(k)missed.add(k);me().miss++;G.streak=0;save();hud()},
+    cheer(){if(Date.now()-lastC<400)return;chime();burst(6)},
+    toggleSound(){G.sound=!G.sound;save();hud();if(G.sound)chime()},
+    finish(){const L=me();if(L.fin)return;L.fin=true;save();add(50,'· lesson done');fanfare();burst(30,innerWidth/2,innerHeight/3,'🎉🎊⭐✨🏆');
+      const n=Object.values(G.L).filter(l=>l.fin).length;badge('first');if(n>=5)badge('five');if(n>=10)badge('ten');
+      if(L.miss===0){setTimeout(()=>add(25,'· flawless'),900);badge('flawless')}},
+    summary(){const L=me(),i=lv(G.xp),[,name,ic]=LEVELS[i];return `<div class="gsum"><div><b>+${L.xp}</b>XP this lesson</div><div><b>${ic} ${i+1}</b>${name}</div><div><b>${G.xp}</b>total XP</div><div><b>🔥${G.best}</b>best streak</div></div><div class="gbadges">${Object.entries(BADGES).map(([id,[b,l]])=>`<span class="${G.badges.includes(id)?'':'off'}" title="${l}">${b} ${l.split(':')[0]}</span>`).join('')}</div>`},
+    /* brain breaks: lesson may define BRAINBREAKS=[{after:stepIndex, title, blurb, src|yt, credit}] -> unlocks once step `after` is complete */
+    step(stepIdx,ok){const BB=window.__BB;if(!BB||!ok)return;const L=me();BB.forEach((b,i)=>{if(b.after===stepIdx&&!L.bb.includes(i)){L.bb.push(i);save();setTimeout(()=>{const t=toast(`🎁 Brain break unlocked! <button data-gbb="${i}">Open it</button>`,9000);fanfare()},500)}})},
+    openBreak(i){const b=(window.__BB||[])[i];if(!b)return;const media=b.src?`<video controls playsinline preload="metadata" src="${b.src}" ${b.poster?`poster="${b.poster}"`:''}></video>`:b.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${b.yt}?rel=0" title="${b.title}" allow="encrypted-media" allowfullscreen></iframe>`:'';
+      modal(`<div class="lab">🎁 Brain break</div><h2>${b.title}</h2><p>${b.blurb||''}</p>${media}${b.fact?`<p class="big" style="font-size:18px">${b.fact}</p>`:''}<p class="note">${b.credit||''}</p>`);
+      const L=me(),k='bb:'+i;if(!L.k.includes(k)){L.k.push(k);G.breaks++;save();add(10,'· brain break');if(G.breaks>=3)badge('breaks3')}},
+    me(){const i=lv(G.xp),[,name,ic]=LEVELS[i],nx=LEVELS[i+1];modal(`<div class="big">${ic}</div><h2>Level ${i+1}: ${name}</h2><p>${G.xp} XP${nx?` · ${nx[0]-G.xp} XP to ${nx[2]} ${nx[1]}`:' · Top level!'}</p>${this.summary()}<p class="note">Earn XP by answering questions (bonus for getting it on the first try), flipping word cards, listening to sources, finishing activities, and finishing lessons. Your XP follows you from lesson to lesson.</p>`)},
+    hud, time(el){/* rough minutes for a screen: reading at ~150 wpm plus 20 s per question */const w=(el.innerText||'').split(/\s+/).length,q=el.querySelectorAll('.qb').length;return Math.max(1,Math.round(w/150+q/3))}
+  };
+})();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gsnd],[data-gme],[data-gbb]');if(!b)return;e.stopPropagation();
+  if(b.hasAttribute('data-gsnd'))GAME.toggleSound();
+  if(b.hasAttribute('data-gme'))GAME.me();
+  if(b.hasAttribute('data-gbb')){b.closest('.gtoast')?.remove();GAME.openBreak(+b.dataset.gbb)}},true);
+addEventListener('DOMContentLoaded',()=>GAME.hud());
+</script>
+<!-- ===== end game layer ===== -->
+
+<header class="top">
+  <div class="meta" id="meta">Unit 2 · The Three Branches · Lesson 42</div><form id="unlock" hidden style="margin:6px 0"><input id="ucode" type="password" aria-label="Teacher code" style="font-size:16px;padding:6px 10px;border-radius:8px;border:0"> <button class="btn ghost" style="color:#fff;border-color:#fff;min-height:36px;padding:6px 12px">Unlock</button> <button type="button" id="ureset" class="btn ghost" style="color:#fff;border-color:#fff;min-height:36px;padding:6px 12px">Reset my progress</button></form>
+  <h1>Order in the court</h1>
+  
+</header>
+<div class="wrap">
+  <nav class="rail" id="rail" aria-label="Steps"></nav>
+  <main>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <section class="stage" id="stage" aria-live="polite"></section>
+  </main>
+</div>
+
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+
+function video(k,label){const id=LESSON.videos[k];return `<div class="video">${id?`<iframe data-vk="${k}" src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0&enablejsapi=1" title="${esc(label)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`:`<div><b style="font:800 18px Libre Franklin">Teacher video</b><br><span class="note" style="color:#cfe">${esc(label)}</span></div>`}</div>`}
+/* ---------- island scene (SVG) ---------- */
+/* ---------- read-aloud: MP3 if provided, otherwise browser voice with sentence highlight ---------- */
+function reader(id, text, audioKey, opt){
+  const sents = text.match(/(?:\b(?:No|Mr|Mrs|Dr|St)\.\s|[^.!?])+[.!?]+["”’]?\s*/g) || [text];
+  const tu=new Set(), tm=(h)=>{((opt&&opt.terms)||[]).forEach(([t,d],k)=>{if(tu.has(k))return;const re=new RegExp('\\b'+t.replace(/[-]/g,'\\-')+'\\b','i');const m=h.match(re);if(!m)return;tu.add(k);h=h.replace(re,`<span class="ktw"><button class="kt" data-kt="${k}">${m[0]}</button><span class="kdef" hidden><b>${esc(t)}</b>: ${esc(d)}</span></span>`)});return h};
+  const sp=i=>`<span class="s" data-i="${i}">${tm(esc(sents[i]))}</span>`;
+  let body=sents.map((s,i)=>sp(i)).join('');
+  if(opt&&opt.list){ tu.clear(); /* opt.list = [[sentence idx,...],...], opt.labels = [html,...]: render those sentences as a bulleted list */
+    const first=opt.list[0][0], last=opt.list[opt.list.length-1].slice(-1)[0], r=(a,b)=>Array.from({length:Math.max(0,b-a)},(_,k)=>sp(a+k)).join('');
+    body=`<p style="margin:0 0 8px">${r(0,first)}</p><ul class="rlist">${opt.list.map((g,j)=>`<li>${opt.labels&&opt.labels[j]?`<b class="rlab">${opt.labels[j]}</b> `:''}${g.map(sp).join('')}</li>`).join('')}</ul><p style="margin:8px 0 0">${r(last+1,sents.length)}</p>`;
+  }
+  const mp3 = LESSON.audio[audioKey];
+  return `<div class="player">${mp3?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${audioKey}" src="${esc(mp3)}"></audio>`:
+    `<button class="btn" data-say="${id}" data-ak="${audioKey}">▶ Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div>
+    <div class="reader" id="${id}">${body}</div>`;
+}
+function pic(src,alt,cap,credit){
+  return `<figure class="pic"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap} <span class="cite">${credit}</span></figcaption></figure>`;
+}
+function source(id,text,ak,who,work,date,fc,link){
+  const pw=(typeof PLAIN!=='undefined'&&PLAIN[ak])?`<div class="plainw"><div class="pslab">In plain words</div>${reader(id+'-pw',PLAIN[ak],'pw_'+ak)}</div>`:'';
+  return `<figure class="ps"><div class="pslab">Original source · ${date}</div>${reader(id,text,ak)}<figcaption>— ${who}, ${work}, ${date}<p class="cite">${fc} <a href="${link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>${pw}`;
+}
+function paraReader(id,text,ak){
+  const mp3=LESSON.audio[ak]; let n=0, pos=0; const used=new Set();
+  const body=text.split(/\n\s*\n/).map(pa=>`<p>${(pa.match(/(?:\b(?:No|Mr|Mrs|Dr|St)\.\s|[^.!?])+[.!?]+["\u201d\u2019)]?\s*/g)||[pa]).map(s=>{
+    let html=esc(s);
+    KEYTERMS.forEach(([t,d],k)=>{if(used.has(k))return;const re=new RegExp('\\b'+t.replace(/[-]/g,'\\-')+'\\b','i');const m=html.match(re);if(!m)return;used.add(k);
+      const at=pos+s.indexOf(m[0]);
+      html=html.replace(re,`<span class="ktw"><button class="kt" data-kt="${k}" data-at="${at}">${m[0]}</button><span class="kdef" hidden><b>${esc(t)}</b>: ${esc(d)}</span></span>`)});
+    const out=`<span class="s" data-i="${n++}" data-c0="${pos}">${html}</span>`; pos+=s.length; return out}).join('')}</p>`).join('');
+  return `<div class="player">${mp3?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${ak}" data-sync="${id}" data-len="${pos}" src="${esc(mp3)}"></audio>`:`<button class="btn" data-say="${id}" data-ak="${ak}" data-voice="female">\u25b6 Listen</button><button class="btn ghost" data-stop="${id}">Stop</button><span class="note">Browser voice</span>`}</div><p class="note" style="margin:0 0 8px">Key words light up as you listen. Tap any of them for a quick definition.</p><div class="reader osr" id="${id}">${body}</div>`;
+}
+function speak(id,ak){
+  if(!('speechSynthesis' in window)){alert0('This browser cannot read aloud. Read along on your own.');return}
+  speechSynthesis.cancel();
+  const spans=[...$(id).querySelectorAll('.s')];
+  const voices=speechSynthesis.getVoices();
+  const fem=($(id).dataset.voice||document.querySelector(`[data-say="${id}"]`)?.dataset.voice)==='female';
+  const F=/Samantha|Victoria|Karen|Moira|Tessa|Serena|Allison|Ava|Susan|Zira|Aria|Jenny|Michelle|Female|Google US English/i;
+  const v=(fem&&(voices.find(v=>/^en/.test(v.lang)&&v.localService&&F.test(v.name))||voices.find(v=>/^en/.test(v.lang)&&F.test(v.name))))||voices.find(v=>/Google US English/.test(v.name))||voices.find(v=>/en-US/.test(v.lang)&&/Natural|Samantha|Aria|Jenny/.test(v.name))||voices.find(v=>/^en/.test(v.lang));
+  spans.forEach((sp,i)=>{const u=new SpeechSynthesisUtterance(sp.textContent);if(v)u.voice=v;u.rate=.97;
+    u.onstart=()=>{spans.forEach(x=>x.classList.remove('hl'));sp.classList.add('hl');sp.querySelectorAll('.kt').forEach(b=>b.classList.add('lit'))};
+    u.onend=()=>{if(i===spans.length-1){sp.classList.remove('hl');markDone('audio:'+ak)}};speechSynthesis.speak(u)});
+}
+function alert0(m){const f=document.createElement('p');f.className='note';f.textContent=m;$('stage').prepend(f)}
+
+/* ---------- quiz block (retry until right) ---------- */
+function quiz(qs, key){
+  return qs.map((q,qi)=>`<div class="qb" data-q="${key}-${qi}"><p class="q">${qi+1}. ${q.q}</p><div class="opts">${q.o.map((o,oi)=>{const d=DONE.has(`q:${key}-${qi}`);return `<button class="opt ${d&&oi===q.a?'right':''}" data-qk="${key}" data-qi="${qi}" data-oi="${oi}" ${d?'disabled':''}>${o}</button>`}).join('')}</div><div class="fb" id="fb-${key}-${qi}">${DONE.has(`q:${key}-${qi}`)?`<b style="color:var(--ok)">Yes.</b> ${q.why}`:''}</div></div>`).join('');
+}
+const QUIZ = {};
+function answer(btn){
+  const q=QUIZ[btn.dataset.qk][+btn.dataset.qi], oi=+btn.dataset.oi, fb=$(`fb-${btn.dataset.qk}-${btn.dataset.qi}`);
+  if(oi===q.a){btn.classList.add('right');btn.parentNode.querySelectorAll('.opt').forEach(b=>b.disabled=true);fb.innerHTML=`<b style="color:var(--ok)">Yes.</b> ${q.why}`;markDone(`q:${btn.dataset.qk}-${btn.dataset.qi}`)}
+  else{GAME.miss(`q:${btn.dataset.qk}-${btn.dataset.qi}`);btn.classList.add('wrong');fb.innerHTML=`<b style="color:var(--red)">Not quite.</b> ${q.hint||'Try another answer.'}`}
+}
+/* ---------- reusable pieces ---------- */
+/* original historical audio: origAudio(key, {src:"file or https URL .mp3" | yt:"YouTube id", who, what, date, intro, transcript, credit, link})
+   gate key: 'audio:'+key (mp3) or 'video:'+key (YouTube). No file yet -> transcript shown with a note. */
+function origAudio(k,o){
+  const vid=o.src&&/\.mp4$/i.test(o.src);
+  const media=vid?`<video controls preload="metadata" playsinline controlslist="noplaybackrate nodownload" data-ak="${k}" src="${esc(o.src)}" ${o.poster?`poster="${esc(o.poster)}"`:""} style="width:100%;max-width:640px;border-radius:10px;background:#000;display:block"></video>`:o.src?`<audio controls preload="metadata" controlslist="noplaybackrate nodownload" data-ak="${k}" src="${esc(o.src)}"></audio>`:o.yt?`<div class="video" style="max-width:560px"><iframe data-vk="${k}" src="https://www.youtube-nocookie.com/embed/${esc(o.yt)}?rel=0&enablejsapi=1" title="${esc(o.what)}" allow="encrypted-media" allowfullscreen></iframe></div>`:`<p class="note">Recording coming soon. Read the transcript for now.</p>`;
+  return `<figure class="ps oa"><div class="pslab">Original ${vid?'video':'audio'} · ${o.date}</div><p style="font:600 16px 'Libre Franklin',sans-serif;margin:0 0 10px">${o.intro}</p>${media}
+   <details class="deeper" ${o.src||o.yt?'':'open'}><summary>Transcript</summary><div class="reader" style="font-style:italic">${o.transcript}</div></details>
+   <figcaption>— ${o.who}, ${o.what}, ${o.date}<p class="cite">${o.credit||''} ${o.link?`<a href="${o.link}" target="_blank" rel="noopener">Source</a>`:''}</p></figcaption></figure>`;
+}
+
+const S={sorts:{}};
+/* flip cards: CARDS=[{t,d}] ; workbook fill-in prompt is lesson text */
+function cards(list){return `<div class="cards">${list.map((c,i)=>`<button class="card ${DONE.has('card:'+i)?'flip':''}" data-card="${i}"><span class="t">${c.t}</span><span class="d">${c.d}</span></button>`).join('')}</div>`}
+/* sorter: items=[[text,binKey,why]], bins=[[key,label]] ; done key = 'sort:'+key */
+function sorter(key,items,bins,doneMsg,wrongMsg){
+  const s=S.sorts[key]||(S.sorts[key]={i:0,placed:{}}), done=s.i>=items.length, cur=items[s.i];
+  return `${done?`<p class="big">${doneMsg||'All sorted.'}</p>`:`<div class="sortq">${cur[0]}</div><div class="bins" style="grid-template-columns:repeat(${bins.length===6?3:Math.min(bins.length,4)},minmax(0,1fr))">${bins.map(([k,l])=>`<button class="opt" data-sk="${key}" data-bin="${k}">${l}</button>`).join('')}</div><div class="fb" id="sfb-${key}">${s.last?`<b style="color:var(--ok)">Right.</b> ${s.last}`:''}</div>`}
+   <div class="tally" style="grid-template-columns:repeat(${bins.length===6?3:Math.min(bins.length,4)},minmax(0,1fr))">${bins.map(([k,l])=>`<div><b>${l}</b><ul>${(s.placed[k]||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+   ${done?`<button class="btn ghost" data-sreset="${key}" style="margin-top:14px">Sort again</button>`:''}`;
+}
+const SORTS={}; /* lesson registers: SORTS[key]={items,wrong} */
+function readCheck(){return `<label class="check"><input type="checkbox" id="readck" ${DONE.has('read:textbook')?'checked disabled':''}> I read the whole reading</label>`}
+
+/* ==== LESSON CONTENT ==== */
+//@title Lesson 42: Order in the Court
+//@meta Unit 2 · The Three Branches · Lesson 42
+//@h1 Order in the court
+//@key L42
+//@css :root{--sea:light-dark(#43101c,#2a0a12);--sea2:light-dark(#a3283f,#ff9fb0)} .bench{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:12px 0}.seat{border-radius:12px 12px 4px 4px;background:var(--line);padding:8px 2px;text-align:center;font:800 11px "Libre Franklin",sans-serif;min-height:60px}.seat span{display:block;font-size:24px}.seat.pet{background:light-dark(#cfe6ff,#1f4568)}.seat.res{background:light-dark(#ffe0b8,#6a4315)}.seat.me{outline:3px solid var(--sea2)}.ask{border-radius:16px;border:2px solid var(--line);background:var(--paper);padding:14px 16px;margin:12px 0}.ask b.j{display:block;font:800 14px "Libre Franklin",sans-serif;color:var(--red);margin-bottom:4px}.reply{display:grid;gap:8px;margin-top:10px}.reply .opt{text-align:left}.cs{margin-top:10px;border-radius:12px;padding:12px 14px;background:var(--okbg);font:600 15px/1.5 "Libre Franklin",sans-serif}.cs.no{background:var(--nobg)}@media(max-width:560px){.bench{grid-template-columns:repeat(5,1fr)}} @media(max-width:620px){.bins,.tally{grid-template-columns:1fr 1fr!important}}
+const LESSON = {
+  videos: { intro: "", recap: "" },   // YouTube IDs for Tyler's Intro and Recap videos go here (slots show until then; not gated while empty)
+  audio: {
+    check: "Lesson-42-check.mp3",      // Christopher: founding principles check
+    pw_check: "Lesson-42-plain-check.mp3",   // Earl: In plain words
+    intro: "Lesson-42.mp3",  // Quentin: opening story
+    harlan: "Lesson-42-harlan.mp3",  // Christopher: Harlan's dissent in Plessy
+    pw_harlan: "Lesson-42-plain-harlan.mp3",  // Earl: in plain words
+    hughes: "Lesson-42-hughes.mp3",  // Christopher: Hughes on dissents
+    pw_hughes: "Lesson-42-plain-hughes.mp3",  // Earl: in plain words
+    reading1: "Lesson-42-reading-1.mp3",  // Hope: main reading, part 1
+    reading2: "Lesson-42-reading-2.mp3",  // Hope: main reading, part 2
+  },
+  unlockCode: "civics"
+};
+const IMG_HAVE=["Lesson-42-img-bench.jpg", "Lesson-42-img-courtroom.jpg", "Lesson-42-img-harlan.jpg", "Lesson-42-img-hughes.jpg", "Lesson-42-img-scotus.jpg"];
+function PIC(f,alt,cap,cr){return IMG_HAVE.includes(f)?pic(f,alt,cap,cr):`<div class="slot" style="margin:12px 0 18px"><b>🖼️ Image slot</b> · ${alt}<br><span class="note">${cap}</span></div>`}
+QUIZ.flash=[
+ {q:"How many justices must vote to hear a case?",o:["Two","Four","Five","Nine"],a:1,why:"The rule of four. (Lesson 41)",hint:"The rule has the number in its name."},
+ {q:"What does stare decisis mean?",o:["Let the decision stand","Let the buyer beware","We command","The law is dead"],a:0,why:"It's the habit of following precedent. (Lesson 41)",hint:"Think of precedent."},
+ {q:"Where do the justices vote on a case?",o:["On live television","In the Senate","In a private conference","In the Oval Office"],a:2,why:"Only the nine justices are in the room. (Lesson 41)",hint:"No reporters allowed."},
+ {q:"Which ruling did Brown v. Board of Education overturn for public schools?",o:["Marbury v. Madison","Plessy v. Ferguson","Gibbons v. Ogden","McCulloch v. Maryland"],a:1,why:"Plessy had allowed separate but equal. (Lesson 41)",hint:"1896."},
+ {q:"Who argues cases at the Supreme Court for the national government?",o:["The Speaker of the House","The chief justice","The solicitor general","The secretary of state"],a:2,why:"(Lesson 41)",hint:"A lawyer whose title ends in “general.”"}
+];
+const INTRO="In 1896, eight justices of the Supreme Court voted together in Plessy v. Ferguson. They said a state could separate train passengers by race. One justice refused to sign. His name was John Marshall Harlan. He came from Kentucky, and his family had once enslaved people. He had even opposed ending slavery. But by 1896 his mind had changed, and he wrote a dissent, an opinion explaining why the other justices were wrong. It had no legal force. It didn't help Homer Plessy, who still had to pay a fine. Many newspapers barely noticed. But lawyers kept reading it. Thurgood Marshall is said to have turned to its words for strength while he fought segregation in court. Fifty-eight years later, a unanimous Supreme Court came around to Harlan's side. In this lesson, you join the bench. You'll question the lawyers, cast your vote, and learn why the losing side takes the time to write at all.";
+const CARDS=[
+ {t:"Majority opinion",d:"The opinion that states the Court's ruling and the reasons most justices agreed on. Lower courts must follow it."},
+ {t:"Concurring opinion",d:"Agrees with the ruling but gives different reasons."},
+ {t:"Dissenting opinion",d:"Written by a justice who disagrees with the ruling."},
+ {t:"Judicial activism",d:"A court's willingness to strike down laws or set new policy through its rulings."},
+ {t:"Judicial restraint",d:"A court's habit of deferring to elected branches and precedent."},
+ {t:"Originalist",d:"A justice who reads the Constitution by its original meaning."},
+ {t:"Living Constitution",d:"The view that the Constitution's meaning grows with the times."}
+];
+const READING1="Nine justices sit on a full Court, so it takes five to make a majority. After the vote, someone has to explain the decision in writing. If the chief justice is in the majority, the chief justice decides who writes the opinion. If not, the senior justice in the majority chooses. The majority opinion states the Court's ruling and the reasons most justices agreed on. Lower courts must follow it.\n\nJustices can also write for themselves. A concurring opinion agrees with the ruling but gives different reasons. A dissenting opinion is written by a justice who disagrees with the ruling. A dissent doesn't change the outcome of the case. The winner still wins. So why write one? Because a dissent speaks to the future. In Plessy v. Ferguson in 1896, Justice John Marshall Harlan was the only dissenter. In 1954, the Court came around to his view in Brown v. Board of Education, and his lonely opinion became the law of the land.\n\nMost people picture nine justices split down party lines. In fact, in a typical year more of the Court's decisions are unanimous than are split five to four. And justices who disagree sharply on paper can still respect each other. Antonin Scalia and Ruth Bader Ginsburg were often on opposite sides, and they were close friends who loved opera and spent New Year's Eve together.";
+const READING2="How should a justice read the Constitution? An originalist reads it by its original meaning, asking what the words meant to the people who approved them. Other justices hold a living Constitution view. They see a document whose meaning grows with the times. Originalists say their way keeps judges from inventing new rules. Supporters of a living Constitution say the founders chose broad words so they could fit new problems.\n\nPeople also argue about how bold a court should be. Judicial activism is a willingness to strike down laws or set new policy through rulings. Judicial restraint is the habit of deferring to the elected branches and to precedent. Judges who practice restraint usually let a law stand unless it clearly breaks the Constitution. Activism is not a label for just one party. Critics on all sides use it when a court strikes down a law they like.\n\nIdeology matters before a justice ever joins the Court. The president picks someone whose record looks right, and the Senate checks that person's ideology and record through confirmation hearings and a vote. After that, a justice serves for life and never faces voters. So justices can make rulings that are unpopular with voters, and sometimes with the very president who chose them. Hamilton thought that was the point. A judge who has to worry about the next election, or the next paycheck, can't be fully independent.";
+QUIZ.r1=[
+ {q:"How many justices must agree to make a majority on a full Court?",o:["Three", "Seven", "Nine", "Five"],a:3,why:"Five of nine is more than half.",hint:"The first sentence."},
+ {q:"Does a dissent change the outcome of the case?",o:["No", "Only in criminal cases", "Yes, if two justices sign it", "Yes, it cancels the ruling"],a:0,why:"The dissent is a message to the future.",hint:"The second paragraph. Does the winner still win?"},
+ {q:"Lower courts must follow the Supreme Court's ___.",o:["majority opinion", "conference notes", "press releases", "dissents"],a:0,why:"Dissents and concurrences don't bind lower courts.",hint:"The end of the first paragraph."}
+];
+QUIZ.r2=[
+ {q:"Is “judicial activism” a label used by only one party?",o:["Yes, only Democrats", "No, critics on all sides use it", "Only judges use it", "Yes, only Republicans"],a:1,why:"People tend to use it when they don't like a ruling.",hint:"The second paragraph."},
+ {q:"What do judges who practice restraint usually defer to?",o:["Opinion polls", "Foreign courts", "Elected lawmakers and precedent", "Their own party"],a:2,why:"Restraint means letting elected lawmakers decide whenever possible.",hint:"The second paragraph. Look for “deferring to.”"},
+ {q:"Who checks a justice's ideology before the justice joins the Court?",o:["The solicitor general", "The House", "The Senate, through confirmation", "The governor"],a:2,why:"Hearings and a vote come before the job.",hint:"The third paragraph."}
+];
+const KEYTERMS=[
+ ["majority opinion","the Court's official ruling and reasons"],
+ ["concurring opinion","same result, different reasons"],
+ ["dissenting opinion","an opinion from the losing side"],
+ ["dissenter","a justice who disagrees with the ruling"],
+ ["unanimous","everyone agreeing"],
+ ["originalist","reads the Constitution by its original meaning"],
+ ["living Constitution","the view that its meaning grows with the times"],
+ ["Judicial activism","willingness to strike down laws or set policy"],
+ ["Judicial restraint","deferring to elected branches and precedent"],
+ ["deferring","giving in to another's judgment"],
+ ["ideology","a person's political beliefs"],
+ ["confirmation","the Senate's vote to approve a nominee"]
+];
+const HARLAN="Our constitution is color-blind, and neither knows nor tolerates classes among citizens. In respect of civil rights, all citizens are equal before the law. The humblest is the peer of the most powerful.";
+const HUGHES="A dissent in a court of last resort is an appeal to the brooding spirit of the law, to the intelligence of a future day, when a later decision may possibly correct the error into which the dissenting judge believes the court to have been betrayed.";
+const PLAIN={
+ harlan:"The Constitution doesn't see color. It doesn't sort people into higher and lower groups. When it comes to your rights, everybody stands on the same level. The poorest person in the country counts just as much as the richest.",
+ hughes:"When you lose at the highest court in the land, there's nobody left to appeal to. Nobody but the future. So you write it down, and you hope that someday smarter judges will read it, see the mistake, and fix it."
+};
+QUIZ.src=[
+ {q:"What did Harlan say the Constitution does not tolerate?",o:["Classes among citizens","Lawyers","Trains","Written opinions"],a:0,why:"Harlan stood alone in 1896. In 1954 the whole Court rejected separate schools.",hint:"Look at the first sentence."},
+ {q:"According to Hughes, a dissent is an appeal to…",o:["The president","The voters in the next election","The intelligence of a future day","A higher court"],a:2,why:"A dissent is written for the future.",hint:"There's no court above the top one."}
+];
+/* ---------- moot court ---------- */
+/* fictional case, fictional justices */
+const ARG=[
+ {j:"Justice Adeyemi asks the student's lawyer",q:"“Counselor, the city says it needs to keep kids safe. Why isn't that a good enough reason?”",o:[
+  ["“Safety matters, Your Honor. But this rule bans every teen from every park meeting, even a peaceful one with a permit. It goes much further than it needs to.”",1,"Strong answer. You agreed with the goal, then showed the rule is too broad. Courts care a lot about that."],
+  ["“Because the mayor is mean.”",0,"The justices decide cases on law, not on personalities. Talk about the rule."],
+  ["“Because most people in town hate the rule.”",0,"Courts don't count votes. If a rule is just unpopular, that's a job for an election."]]},
+ {j:"Justice Brandt asks the city's lawyer",q:"“The First Amendment protects the right to assemble. Where does it say ‘adults only’?”",o:[
+  ["“It doesn't matter what it says.”",0,"Never tell the Supreme Court that the Constitution doesn't matter."],
+  ["“It doesn't, Your Honor. But this Court has let cities set reasonable limits on the time and place of meetings, and elected leaders should have room to do that here.”",1,"That's an argument from precedent and judicial restraint: let elected officials decide when you can."],
+  ["“Teenagers aren't citizens yet.”",0,"They are. Most became citizens at birth."]]},
+ {j:"Justice Calloway asks both lawyers",q:"“If we rule your way, what rule should the other courts follow in the next case?”",o:[
+  ["“Just this one. Never use it again.”",0,"The Supreme Court takes cases to settle the law for everyone. Lower courts need a rule."],
+  ["“Let every judge decide by feeling.”",0,"That's the opposite of precedent. Hamilton called it arbitrary discretion."],
+  ["“A city may limit meetings with clear, narrow rules, but it can't ban a whole group of citizens from meeting at all.”",1,"Now the Court has a rule it could write down. That's what a majority opinion is for."]]}
+];
+const OPS=[
+ ["“We hold that the city may not ban all citizens under 18 from meeting in its parks. The rule is struck down.”","maj","It announces the ruling with “we hold.” That's the majority opinion."],
+ ["“I agree that the rule must fall. But I would rest on a simpler reason: the city never gave notice before passing it.”","con","Same result, different reason. That's a concurring opinion."],
+ ["“The people elected a city council to make this choice. I would let the rule stand, and I respectfully disagree.”","dis","Disagrees with the result. That's a dissenting opinion."],
+ ["“Five members of this Court agree on the reasoning below, and lower courts must follow it.”","maj","Five votes and binding on lower courts. Only the majority opinion can say that."],
+ ["“I fear today's decision is a mistake. I write in the hope that a later Court will correct it.”","dis","Hughes would recognize this one. A dissent is written for the future."],
+ ["“I join the result, but not the Court's view of why.”","con","Joining the result for other reasons makes it a concurrence."]
+];
+const WAYS=[
+ ["“What did ‘assemble’ mean to the people who approved the First Amendment in 1791?”","org","Original meaning, so this is an originalist's question."],
+ ["“The founders never saw a group chat. The idea of assembly has to grow with the times.”","liv","Meaning that grows with the times is the living Constitution view."],
+ ["“Unless the law clearly breaks the Constitution, elected leaders should decide.”","res","Deferring to elected leaders is judicial restraint."],
+ ["“If lawmakers won't fix this problem, the Court should step in and set a new rule.”","act","Setting new policy through a ruling is what people mean by judicial activism."]
+];
+SORTS.ops={items:OPS,wrong:'Ask two questions. Does the writer agree with the result? Does the writer speak for the Court?'};
+SORTS.ways={items:WAYS,wrong:'Two of these are about how to read the Constitution. Two are about how bold a court should be.'};
+S.mc={r:0,bad:[],n:'',ok:0,vote:null,as:false,asn:''};
+const VB=['pet','pet','res','pet','res','res','pet','res'];
+function mcHTML(){
+  const s=S.mc,fin=DONE.has('moot');
+  const pic=PIC('Lesson-42-img-bench.jpg','The Supreme Court courtroom seen from its entrance, with the justices’ raised bench at the far end','The real Supreme Court’s bench. Nine justices sit in these chairs at the far end while lawyers argue from a stand in front of them.','Photo: Carol M. Highsmith Archive, Library of Congress. No known restrictions.');
+  if(!fin&&s.r<ARG.length){const A=ARG[s.r];return `<div class="lab">Moot court · argument ${s.r+1} of ${ARG.length}</div><h2><i>Rivera v. City of Maple Falls</i></h2>${s.r?'':pic}<p>This case and its justices are made up, but the process is real. Sixteen-year-old Ana Rivera got a permit to hold a student meeting in a city park. Maple Falls had just passed a rule: no one under 18 may attend any meeting in a park. Ana was sent home, and she sued. The question: <b>does the rule violate the First Amendment right to assemble?</b></p>
+    <div class="ask"><b class="j">${A.j}</b>${A.q}<div class="reply">${A.o.map((o,i)=>`<button class="opt ${s.bad.includes(i)?'wrong':''}" data-mca="${i}" ${s.bad.includes(i)?'disabled':''}>${o[0]}</button>`).join('')}</div></div>${s.n?`<div class="cs ${s.ok?'':'no'}">${s.n}</div>`:''}`}
+  if(!fin&&!s.vote)return `<div class="lab">Moot court · the conference</div><h2>Your vote breaks the tie</h2><div class="cs">${s.n}</div><p>The lawyers have gone. In the private conference, the other eight justices have voted, and it's four to four. You're the ninth justice.</p><div class="bench">${VB.map((v,i)=>`<div class="seat ${v}"><span>🧑‍⚖️</span>${v==='pet'?'Rivera':'City'}</div>`).join('')}<div class="seat me"><span>🫵</span>You</div></div><div class="reply"><button class="opt" data-mcv="pet">Vote for Rivera: the rule goes too far and must be struck down</button><button class="opt" data-mcv="res">Vote for the city: let the elected council's rule stand</button></div>`;
+  const v=s.vote||'pet',w=v==='pet';
+  const tail=fin||s.as?`<div class="cs">✅ Right. When the chief justice is in the majority, the chief justice decides who writes. This time, the job goes to you.</div><p>${w?'The rule is struck down. Your side wrote the precedent, and four justices can still explain in a dissent why they think you got it wrong.':'The rule stands. Your side practiced restraint and left the choice to the voters of Maple Falls. Four justices can dissent, and a future Court may read them.'} There was no secret right answer here. Both votes had good arguments behind them. That's why cases like this reach the top.</p>`:`<div class="ask"><b class="j">One last job</b>The chief justice voted with you. Who decides which justice writes the majority opinion?<div class="reply"><button class="opt" data-mcw="0">The president</button><button class="opt" data-mcw="1">The chief justice</button><button class="opt" data-mcw="0">The losing side</button></div></div>${s.asn?`<div class="cs no">${s.asn}</div>`:''}`;
+  return `<div class="lab">Moot court · the decision</div><h2>Five to four for ${w?'Rivera':'the city'}</h2><div class="bench">${VB.map(x=>`<div class="seat ${x}"><span>🧑‍⚖️</span>${x==='pet'?'Rivera':'City'}</div>`).join('')}<div class="seat ${v} me"><span>🧑‍⚖️</span>You</div></div>${tail}`;
+}
+function opHTML(){return `<div class="lab">In the clerk's office</div><h2>Who wrote this?</h2><p>The opinions in <i>Rivera v. City of Maple Falls</i> came back with the covers torn off. Say the Court ruled for Rivera. Which kind of opinion is each line from?</p>${sorter('ops',OPS,[['maj','Majority opinion'],['con','Concurring opinion'],['dis','Dissenting opinion']],'Every opinion is back in its folder. The majority rules, a concurrence agrees for other reasons, and a dissent disagrees.')}
+  <h3 style="margin-top:24px">How do they think?</h3><p>Now sort four lines from the justices' conference.</p>${sorter('ways',WAYS,[['org','Originalist'],['liv','Living Constitution'],['act','Judicial activism'],['res','Judicial restraint']],'You can now name how a justice reads the Constitution and how bold a court is willing to be.')}`}
+function ONCLICK(t){
+  const s=S.mc,y=scrollY;
+  if(t.dataset.mca){const A=ARG[s.r],o=A.o[+t.dataset.mca];s.n=o[2];s.ok=o[1];if(o[1]){GAME.done('p:mc-'+s.r);s.r++;s.bad=[]}else{GAME.miss('p:mc-'+s.r);s.bad.push(+t.dataset.mca)}render();window.scrollTo({top:o[1]?0:y});return true}
+  if(t.dataset.mcv){s.vote=t.dataset.mcv;render();window.scrollTo({top:0});return true}
+  if(t.dataset.mcw){if(t.dataset.mcw==='1'){s.as=true;GAME.done('p:mc-w');markDone('moot')}else{GAME.miss('p:mc-w');s.asn="Courts run their own business. Who leads the Supreme Court, and voted with the majority?"}render();window.scrollTo({top:y});return true}
+}
+const BRAINBREAKS=[{after:6,title:"🐘 Odd couple of the Court",blurb:"Antonin Scalia and Ruth Bader Ginsburg disagreed on some of the biggest cases of their time. They also traveled the world together. Once, in India, they rode an elephant.",yt:"b-Gwg8t7j3s",credit:"CNN. Linked from YouTube; not part of the lesson."}];
+/* ---------- screen helpers ---------- */
+const sRead=(code,n,of,h,pics,text,ak,qk)=>({code,name:'Reading, part '+n,html:()=>`<div class="lab">Reading, part ${n} of ${of}</div><h2>${h}</h2><p>Listen and read along. Then answer the questions below.</p>${pics()}${paraReader('r-'+ak,text,ak)}<h3 style="margin-top:22px">Check your reading</h3>${quiz(QUIZ[qk],qk)}`});
+const rRead=(n,ak,qk)=>()=>[['audio:'+ak,`Listen to part ${n} all the way through`],...rQ(qk)];
+const rQ=k=>QUIZ[k].map((q,i)=>['q:'+k+'-'+i,`Answer question ${i+1}`]);
+const gl=a=>'<p class="note">'+a.map(([w,d])=>`<span class="gloss">${w}</span><span class="tip">${d}</span>`).join(' ')+'</p>';
+/* FOUNDING-CHECK start: edit founding-checks/checks_data.py and run founding-checks/apply.py, not this block */
+const CHECK={"title": "Are there “Obama judges” and “Trump judges”?", "intro": "<p>In November 2018, a federal judge ruled against the president, and the president called that person an “Obama judge.” The next day, the chief justice did something rare and answered in public.</p>", "claims": [{"date": "November 21, 2018", "html": "We do not have Obama judges or Trump judges, Bush judges or Clinton judges. What we have is an extraordinary group of dedicated judges doing their level best to do equal right to those appearing before them.", "who": "John Roberts, chief justice of the United States, in a written statement", "cite": "Quoted by <i>PBS News</i>.", "link": "https://www.pbs.org/newshour/politics/chief-justice-john-roberts-pushes-back-on-president-trumps-criticism-of-obama-judge"}], "q": [{"q": "What is the chief justice's point about judges?", "o": ["They always agree with each other", "They should be elected", "They work for the president who picked them", "They try to treat everyone who comes before them equally"], "a": 3, "why": "“Equal right” is part of the oath every federal judge takes.", "hint": "Look at the end of the quote."}], "src": {"pic": ["Lesson-42-img-check-hamilton.jpg", "Portrait of Alexander Hamilton", "Alexander Hamilton, painted by John Trumbull in 1806.", "Public domain, via Wikimedia Commons."], "date": "1788", "text": "That inflexible and uniform adherence to the rights of the Constitution, and of individuals, which we perceive to be indispensable in the courts of justice, can certainly not be expected from judges who hold their offices by a temporary commission. Periodical appointments, however regulated, or by whomsoever made, would, in some way or other, be fatal to their necessary independence.", "who": "Alexander Hamilton (as Publius)", "work": "The Federalist No. 78", "cite": "Text from the Avalon Project, Yale Law School.", "link": "https://avalon.law.yale.edu/18th_century/fed78.asp", "pre": "<p>Presidents pick judges, so how did the founders hope to keep judges from working for presidents? Alexander Hamilton explained why judges serve during “good behavior” and not for a few years at a time.</p>", "plain": "We need judges who stick to the Constitution every single time and protect everybody's rights. You won't get that from someone with a short-term job. If judges have to be picked again and again, no matter who does the picking, they won't stay independent."}, "sq": [{"q": "Why did Hamilton want judges to serve during good behavior?", "o": ["So they would be wealthy", "So they would be popular", "So presidents could replace them often", "So they would stay independent"], "a": 3, "why": "Hamilton said that regular re-appointments would be “fatal to their necessary independence.”", "hint": "Read the last two words."}], "parts": [{"t": "Judges shouldn't belong to the president who picked them.", "a": "y", "why": "Hamilton wanted judges to hold their jobs during good behavior so that they would stay independent, even from the president who chose them.", "hint": "What did Hamilton want judges to have?"}, {"t": "Judges should give equal right to everyone who comes before them.", "a": "y", "why": "Hamilton called for “inflexible and uniform adherence” to the Constitution and the rights of individuals. Uniform means the same for everybody.", "hint": "What does “uniform” mean?"}], "closed": "Both parts line up with what Hamilton wanted judges to be. Whether every judge lives up to it is a fair question, and it's one reason the Senate looks so hard at each nominee.", "fair": ["The president answered the same day: “Sorry Chief Justice John Roberts, but you do indeed have ‘Obama judges.’”", "People who study courts find that judges picked by presidents of different parties do vote differently in some kinds of cases, and agree in many others.", "John Roberts was chosen by George W. Bush, a Republican. Judges don't represent a party. Donald Trump is a Republican."], "codes": ["2GCK7V", "2GCK9X"]};
+/* FOUNDING-CHECK end */
+const STEPS={class:[
+ {code:"2GCVNQ",name:"Start",html:()=>`<div class="hero"><div><div class="lab">In class · about 50 minutes</div><p class="big">Why would a justice who already lost sit down and write?</p><p>By the end of class you should be able to tell a majority, concurring and dissenting opinion apart, and explain judicial activism and judicial restraint.</p></div><div>${video("intro","Lesson 42 Intro: order in the court (video coming soon)")}</div></div>`},
+ {code:"2GCTNU",name:"Flashback",html:()=>`<div class="lab">Flashback · 5 questions</div><h2>Warm up</h2>${quiz(QUIZ.flash,'flash')}`},
+ {code:"2GCT2B",name:"Read and listen",html:()=>`<div class="lab">Read and listen</div><h2>Eight to one</h2>${PIC('Lesson-42-img-harlan.jpg','Photo of Justice John Marshall Harlan','Justice John Marshall Harlan, the lone dissenter in Plessy v. Ferguson.','Photo: Brady-Handy Collection, Library of Congress. Public domain.')}${reader('r-intro',INTRO,'intro',{terms:[['dissent','an opinion that disagrees with the ruling'],['Homer Plessy','the man arrested for sitting in a whites-only train car'],['unanimous','everyone agreeing']]})}`},
+ {code:"2GCPWZ",name:"Name it",html:()=>`<div class="lab">Key words · tap each card</div><h2>Words for what justices write, and how they think</h2><p>Tap each card, then fill in the matching blanks on this lesson's workbook page.</p>${cards(CARDS)}`},
+ sRead("2GCN38",1,2,"Three kinds of opinions",()=>PIC('Lesson-42-img-courtroom.jpg','Inside the Supreme Court courtroom','The courtroom of the Supreme Court in Washington, D.C., where decisions are announced.','Photo: Carol M. Highsmith Archive, Library of Congress. No known restrictions.'),READING1,'reading1','r1'),
+ sRead("2GC6GT",2,2,"How justices think",()=>PIC('Lesson-42-img-scotus.jpg','The U.S. Supreme Court Building','The Supreme Court Building in Washington, D.C.','Photo: Joe Ravi, CC BY-SA 3.0, via Wikimedia Commons.'),READING2,'reading2','r2'),
+ {code:"2GCETX",name:"Moot court",html:mcHTML},
+ {code:"2GCMVR",name:"Sort the opinions",html:opHTML},
+ {code:"2GCZ6W",name:"In their own words",html:()=>`<div class="lab">Original sources</div><h2>Writing for a future day</h2><p>Here are three sentences from Justice John Marshall Harlan's dissent in <i>Plessy v. Ferguson</i>.</p>${PIC('Lesson-42-img-harlan.jpg','Photo of Justice John Marshall Harlan','Justice John Marshall Harlan.','Photo: Brady-Handy Collection, Library of Congress. Public domain.')}
+   ${source('r-harlan',HARLAN,'harlan','Justice John Marshall Harlan, dissenting','<i>Plessy v. Ferguson</i>','1896','Text from the National Archives.','https://www.archives.gov/milestone-documents/plessy-v-ferguson')}
+   ${gl([['tolerates','allows'],['in respect of','when it comes to'],['humblest','lowest in rank'],['peer','equal']])}
+   ${PIC('Lesson-42-img-hughes.jpg','Portrait of Charles Evans Hughes','Charles Evans Hughes, who served on the Court twice and became chief justice in 1930.','Photo, 1931, Library of Congress. Public domain.')}<p>In 1928, Charles Evans Hughes, a former justice who would soon be chief justice, explained why dissents matter.</p>
+   ${source('r-hughes',HUGHES,'hughes','Charles Evans Hughes','<i>The Supreme Court of the United States</i>','1928','From Hughes’s lectures at Columbia University, published in 1928.','').replace(/ <a href=""[^>]*>.*?<\/a>/,'')}
+   ${gl([['court of last resort','the highest court, with no appeal after it'],['brooding','thinking deeply'],['betrayed','led into a mistake']])}${quiz(QUIZ.src,'src')}`},
+ {code:"2GCGRE",name:"Wrap-up",html:()=>`<div class="lab">Wrap-up</div><h2>Win, lose or agree for other reasons</h2><p>An informed citizen can say this: <b>five justices make a majority, and the majority opinion is the one lower courts must follow. Concurring opinions agree for different reasons. Dissenting opinions disagree, and sometimes the future proves them right, as with Harlan in Plessy. Justices differ on how to read the Constitution and on activism and restraint, and life terms let them make unpopular rulings.</b></p>
+   <div class="takeaways"><div><b>⚖️ Majority</b>The ruling courts must follow</div><div><b>🤝 Concurring</b>Same result, other reasons</div><div><b>✍️ Dissenting</b>A letter to the future</div></div>
+   <p>Next: who can push back when the Court rules?</p>
+   <h3>Recap video</h3><div style="max-width:560px;margin:0 0 18px">${video("recap","Lesson 42 Recap: order in the court (video coming soon)")}</div><div class="canvas"><b>Before you leave:</b> Fill in this lesson's workbook page, then take the check-in in Canvas: <b>Lesson 42 Check-in</b>.</div>`}
+]};
+const REQ={class:[
+ ()=>LESSON.videos.intro?[['video:intro','Watch the video to the end']]:[],
+ ()=>rQ('flash'),
+ ()=>[['audio:intro','Listen all the way through']],
+ ()=>CARDS.map((c,i)=>['card:'+i,`Open “${c.t}”`]),
+ rRead(1,'reading1','r1'),rRead(2,'reading2','r2'),
+ ()=>[['moot','Argue, vote and finish the case']],
+ ()=>[['sort:ops','Sort all six opinions'],['sort:ways','Sort the four lines']],
+ ()=>[['audio:harlan','Listen to Harlan all the way through'],['audio:pw_harlan','Listen to Harlan in plain words'],['audio:hughes','Listen to Hughes all the way through'],['audio:pw_hughes','Listen to Hughes in plain words'],...rQ('src')],
+ ()=>LESSON.videos.recap?[['video:recap','Watch the recap video to the end']]:[]
+]};
+
+/* AUDIO_PENDING: audio still waiting on ElevenLabs credits shows a placeholder (no browser voice) and isn't gated. Recorded files switch on automatically via audiosync.py. */
+{const PH='<div class="player"><span class="note">🎧 Audio recording coming soon. Read along for now.</span></div>',ph=(f)=>(id,t,ak,...r)=>{const h=f(id,t,ak,...r);return LESSON.audio[ak]?h:h.replace(/<div class="player">[\s\S]*?<\/div>/,PH)};reader=ph(reader);paraReader=ph(paraReader);
+ REQ.class=REQ.class.map(fn=>()=>fn().filter(([k])=>!k.startsWith('audio:')||LESSON.audio[k.slice(6)]));}
+
+/* ==== FOUNDING PRINCIPLES CHECK (shared) ====
+   A lesson defines const CHECK={codes:[a,b],title,intro,claims:[{date,html,who,cite,link,video:{src|yt,secs,title}}],q:[..],
+   src:{text,pre,who,work,date,cite,link,plain,pic},sq:[..],parts:[{t,a,why,hint}],closed,fair:[..],before?:stepName}.
+   It adds two screens before the last screen (or before the screen named in CHECK.before). a: y lines up, p partly, n doesn't, d founders disagreed. */
+const CKO=[["y","Lines up"],["p","Partly"],["n","Doesn’t line up"],["d","The founders disagreed"]];
+function ckClaim(){
+  const C=CHECK, w=DONE.has('video:check');
+  return `<div class="lab">Founding principles check · 1 of 2</div><h2>${C.title}</h2>${C.intro}
+   ${C.claims.map(c=>{const v=c.video;return `<figure class="ps"><div class="pslab">Modern claim · ${c.date}</div>
+   ${v?`<div class="video"><iframe ${v.yt?'data-vk="check" ':''}src="${v.yt?`https://www.youtube-nocookie.com/embed/${esc(v.yt)}?rel=0&enablejsapi=1`:esc(v.src)}" title="${esc(v.title)}, ${v.secs} seconds" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+   <p style="margin:12px 0 4px"><button class="btn" id="ckseen" data-secs="${v.secs}" ${w?'disabled':''}>${w?'✓ Clip watched':'I watched the whole clip'}</button> <span class="note" id="cknote">${w?'':`This button works after ${v.secs} seconds, the length of the clip.`}</span></p>
+   <details class="deeper" open><summary>${v.label||'Transcript'}</summary><div class="reader">${c.html}</div></details>`:`<div class="reader">${c.html}</div>`}
+   <figcaption>— ${c.who}<p class="cite">${c.cite} <a href="${c.link}" target="_blank" rel="noopener">Source</a></p></figcaption></figure>`}).join('')}
+   <h3>First, what was actually said?</h3><p class="note">We test the claim, not the person or a political party.</p>${quiz(QUIZ.ckq,'ckq')}`;
+}
+function ckVerdict(){
+  const C=CHECK,o=C.src,s=S.check; if(DONE.has('check'))s.i=C.parts.length;
+  const done=s.i>=C.parts.length, cur=C.parts[s.i], lab=k=>CKO.find(x=>x[0]===k)[1];
+  return `<div class="lab">Founding principles check · 2 of 2</div><h2>The verdict</h2>${o.pre||''}${o.pic?pic(...o.pic):''}
+   <figure class="ps"><div class="pslab">Original source · ${o.date}</div>${reader('r-check',o.text,'check')}<figcaption>— ${o.who}, ${o.work}, ${o.date}<p class="cite">${o.cite} <a href="${o.link}" target="_blank" rel="noopener">Read the full text</a></p></figcaption></figure>
+   <div class="plainw"><div class="pslab">In plain words</div>${reader('r-check-pw',o.plain,'pw_check')}</div>${o.note||''}
+   ${quiz(QUIZ.cks,'cks')}
+   <h3>Your verdict</h3><p>Here is the claim again, one part at a time. Hold each part up to the founders' words. Does it line up?</p><p class="note">You are judging the match, not whether you like the idea or the speaker.</p>
+   ${C.parts.slice(0,s.i).map(v=>`<div class="outcome"><b>${v.t}</b><br><b style="color:var(--ok)">${lab(v.a)}.</b> ${v.why}</div>`).join('')}
+   ${done?`<div class="canvas" style="margin-top:14px"><b>Case closed:</b> ${C.closed}</div><h3>In fairness</h3><ul>${C.fair.map(f=>`<li>${f}</li>`).join('')}</ul><p><b>Workbook:</b> fill in the Founding principles check line on this lesson's page.</p>`
+   :`<div class="sortq">${cur.t}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${CKO.map(([k,l])=>`<button class="opt" data-ck="${k}">${l}</button>`).join('')}</div><div class="fb" id="ckfb" aria-live="polite"></div>`}`;
+}
+if(typeof CHECK!=='undefined'){
+  S.check={i:0,t0:0};QUIZ.ckq=CHECK.q;QUIZ.cks=CHECK.sq;
+  const at=CHECK.before?STEPS.class.findIndex(x=>x.name===CHECK.before):STEPS.class.length-1;
+  STEPS.class.splice(at,0,{code:CHECK.codes[0],name:'Check a claim',html:ckClaim},{code:CHECK.codes[1],name:'The verdict',html:ckVerdict});
+  REQ.class.splice(at,0,
+   ()=>[...(CHECK.claims.some(c=>c.video)?[['video:check','Watch the clip']]:[]),...QUIZ.ckq.map((q,i)=>['q:ckq-'+i,`Answer question ${i+1}`])],
+   ()=>[['audio:check','Listen to the founders’ words'],['audio:pw_check','Listen to the plain-words version'],...QUIZ.cks.map((q,i)=>['q:cks-'+i,`Answer question ${i+1}`]),['check',CHECK.parts.length===2?'Judge both parts of the claim':'Judge all three parts of the claim']]);
+  document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='ckseen'){markDone('video:check');t.disabled=true;t.textContent='✓ Clip watched';return}
+    if(t.dataset.ck){const s=S.check,v=CHECK.parts[s.i];
+      if(t.dataset.ck===v.a){s.i++;if(s.i>=CHECK.parts.length)markDone('check');else GAME.cheer();const y=scrollY;stopSpeech();render();window.scrollTo({top:y})}
+      else{GAME.miss('ck'+s.i);t.classList.add('wrong');$('ckfb').innerHTML=`<b style="color:var(--red)">Look again.</b> ${v.hint}`}}});
+}
+function wireCheck(){const b=$('ckseen');if(!b||DONE.has('video:check')||UNLOCKED)return;
+  if(!S.check.t0)S.check.t0=Date.now();const left=+b.dataset.secs*1000-(Date.now()-S.check.t0);
+  const on=()=>{if(b.isConnected&&!DONE.has('video:check')){b.disabled=false;$('cknote').textContent=''}};
+  if(left<=0)on();else{b.disabled=true;setTimeout(on,left)}}
+window.__BB=typeof BRAINBREAKS!=='undefined'?BRAINBREAKS:null;
+/* ==== END LESSON CONTENT ==== */
+const RESETKEYS=['cb-L42-done','cb-L42-unlock','cb-L42'];
+function resetAll(){try{RESETKEYS.forEach(k=>localStorage.removeItem(k))}catch(e){}}
+if(/[?&#]reset=1/.test(location.search+location.hash)){resetAll()}
+document.addEventListener('click',e=>{if(e.target.id==='ureset'){resetAll();location.reload()}});
+let DONE=new Set(), UNLOCKED=false;
+try{DONE=new Set(JSON.parse(localStorage.getItem('cb-L42-done')||'[]'));UNLOCKED=localStorage.getItem('cb-L42-unlock')==='1'}catch(e){}
+function save(){try{localStorage.setItem('cb-L42-done',JSON.stringify([...DONE]))}catch(e){}}
+function markDone(k){if(DONE.has(k))return;DONE.add(k);save();GAME.done(k);gate()}
+const reqs=(pt,i)=>REQ[pt][i]();
+const met=(pt,i)=>UNLOCKED||reqs(pt,i).every(([k])=>DONE.has(k));
+function reach(pt){let i=0;while(i<STEPS[pt].length-1&&met(pt,i))i++;return i}
+
+const part='class'; let step=0;
+try{const sv=JSON.parse(localStorage.getItem('cb-L42')||'{}');if(Number.isInteger(sv.step))step=sv.step}catch(e){}
+function gate(){
+  const list=STEPS[part], r=reach(part);
+  $('rail').innerHTML=list.map((s,i)=>`<button data-go="${i}" class="${i===step?'on':''} ${i!==step&&met(part,i)&&i<r?'done':''}" ${i===step?'aria-current="step"':''} ${i>r?'disabled':''}><span class="n">${i+1}</span>${s.name}</button>`).join('');
+  $('dots').innerHTML=list.map((s,i)=>`<i class="${i===step?'on':i<r?'done':''}"></i>`).join('');
+  const items=reqs(part,step), ok=met(part,step), g=$('gate'), nx=$('next');
+  if(g){g.hidden=!items.length;g.className='gate'+(ok?' all':'');g.innerHTML=ok?'✓ All done on this page. You can move on.':`To unlock the next page: ${items.filter(([k])=>DONE.has(k)).length} of ${items.length} done<ul>${items.map(([k,l])=>`<li class="${DONE.has(k)?'ok':''}">${l}</li>`).join('')}</ul>`}
+  if(nx)nx.disabled=!ok;
+  GAME.step(step,ok);
+}
+function render(){
+  const list=STEPS[part]; step=Math.max(0,Math.min(step,list.length-1,reach(part)));
+  $('stage').innerHTML=list[step].html()+`<div class="code" title="Screen code">${list[step].code}</div><div class="gate" id="gate" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="prev" ${step===0?'disabled':''}>Back</button>${step<list.length-1?`<button class="btn" id="next">Next: ${list[step+1].name}</button>`:`<button class="btn" id="next" data-finish="1">Finish lesson ✓</button>`}</div>`;
+  wireMedia(); wireCheck(); gate();
+  {const lab=$('stage').querySelector('.lab');if(lab&&!lab.querySelector('.gtime')){lab.insertAdjacentHTML('beforeend',`<span class="gtime" title="About how long this screen takes">⏱ ~${GAME.time($('stage'))} min</span>`)}}
+  try{localStorage.setItem('cb-L42',JSON.stringify({step}))}catch(e){}
+}
+/* audio: no skipping ahead until a clip has been heard once */
+function wireMedia(){
+  document.querySelectorAll('audio[data-ak],video[data-ak]').forEach(a=>{
+    const k='audio:'+a.dataset.ak; let max=0;
+    a.addEventListener('timeupdate',()=>{if(!a.seeking&&a.currentTime>max&&a.currentTime-max<2)max=a.currentTime});
+    a.addEventListener('seeking',()=>{if(!DONE.has(k)&&!UNLOCKED&&a.currentTime>max+.5)a.currentTime=max});
+    a.addEventListener('ratechange',()=>{if(a.playbackRate>1.5)a.playbackRate=1.5});
+    a.addEventListener('ended',()=>markDone(k));
+    if(a.dataset.sync){const box=$(a.dataset.sync),len=+a.dataset.len,ss=[...box.querySelectorAll('.s')],kts=[...box.querySelectorAll('.kt')];
+      a.addEventListener('timeupdate',()=>{if(!a.duration)return;const c=len*a.currentTime/a.duration;
+        let cur=null;ss.forEach(s=>{if(+s.dataset.c0<=c)cur=s});if(cur&&!cur.classList.contains('hl')&&!a.paused){const r=cur.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)cur.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}ss.forEach(s=>s.classList.toggle('hl',s===cur&&!a.paused));
+        kts.forEach(b=>{if(+b.dataset.at<=c)b.classList.add('lit')})});
+      a.addEventListener('pause',()=>ss.forEach(s=>s.classList.remove('hl')));}
+  });
+  document.querySelectorAll('iframe[data-vk]').forEach(f=>f.addEventListener('load',()=>{try{
+    f.contentWindow.postMessage(JSON.stringify({event:'listening',id:f.dataset.vk,channel:'widget'}),'*');
+    f.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange'],id:f.dataset.vk,channel:'widget'}),'*')}catch(e){}}));
+}
+/* YouTube reports "ended" (state 0) through postMessage */
+window.addEventListener('message',e=>{
+  if(!/youtube(-nocookie)?\.com$/.test(new URL(e.origin||'http://x').hostname))return;
+  let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}
+  const st=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);
+  if(st===0){const f=[...document.querySelectorAll('iframe[data-vk]')].find(f=>f.contentWindow===e.source);if(f)markDone('video:'+f.dataset.vk)}
+});
+let metaClicks=0,metaT=0;
+$('meta').addEventListener('click',()=>{const n=Date.now();metaClicks=n-metaT<600?metaClicks+1:1;metaT=n;if(metaClicks>=3){$('unlock').hidden=false;$('ucode').focus()}});
+$('unlock').addEventListener('submit',e=>{e.preventDefault();if($('ucode').value===LESSON.unlockCode){UNLOCKED=true;try{localStorage.setItem('cb-L42-unlock','1')}catch(_){}$('unlock').hidden=true;render()}else $('ucode').value=''});
+document.addEventListener('change',e=>{if(e.target.id==='readck'&&e.target.checked){markDone('read:textbook');e.target.disabled=true}});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t)return;
+  if(typeof ONCLICK==='function'){const r0=document.querySelectorAll('.right').length;if(ONCLICK(t)){if(document.querySelectorAll('.right').length>r0)GAME.cheer();return}}
+  if(t.dataset.go){if(+t.dataset.go>reach(part))return;step=+t.dataset.go;stopSpeech();render();window.scrollTo({top:0});return}
+  if(t.id==='next'&&t.dataset.finish){if(!met(part,step))return;stopSpeech();DONE.add('finished');save();GAME.finish();
+    $('stage').innerHTML=`<div style="text-align:center;padding:48px 12px"><div style="font-size:64px" aria-hidden="true">✅</div><h2>Lesson complete!</h2><p class="big">You finished <b>${esc(document.title)}</b></p><p style="margin:0 auto">Make sure this lesson's workbook page is filled in. Then go back to Canvas and take this lesson's check-in.</p>${GAME.summary()}<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn ghost" id="reopen">Back to the lesson</button></div></div>`;
+    $('rail').querySelectorAll('button').forEach(b=>b.classList.add('done'));window.scrollTo({top:0});return}
+  if(t.id==='reopen'){render();return}
+  if(t.id==='next'){if(!met(part,step))return;step++;stopSpeech();render();window.scrollTo({top:0});return}
+  if(t.id==='prev'){step--;stopSpeech();render();window.scrollTo({top:0});return}
+  if(t.dataset.kt){const d=t.nextElementSibling;const open=d.hidden;document.querySelectorAll('.kdef').forEach(x=>x.hidden=true);d.hidden=!open;t.classList.add('lit');return}
+  if(t.dataset.say){speak(t.dataset.say,t.dataset.ak);return}
+  if(t.dataset.stop){stopSpeech();return}
+  if(t.dataset.qk){answer(t);return}
+  if(t.dataset.card){t.classList.toggle('flip');markDone('card:'+t.dataset.card);return}
+  if(t.dataset.sk){const key=t.dataset.sk,cfg=SORTS[key],s=S.sorts[key],cur=cfg.items[s.i];if(t.dataset.bin===cur[1]){GAME.cheer();(s.placed[cur[1]]=s.placed[cur[1]]||[]).push(cur[0]);s.last=cur[2];s.i++;if(s.i>=cfg.items.length)markDone('sort:'+key);render()}else{GAME.miss();t.classList.add('wrong');$('sfb-'+key).innerHTML=`<b style="color:var(--red)">Think again.</b> ${cfg.wrong||'Try the other choice.'}`}return}
+  if(t.dataset.sreset){S.sorts[t.dataset.sreset]={i:0,placed:{}};render();return}
+});
+function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.s.hl').forEach(x=>x.classList.remove('hl'))}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+render();
+}
+</script>
+</body>
+</html>
